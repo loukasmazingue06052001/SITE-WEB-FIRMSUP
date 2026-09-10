@@ -17,43 +17,43 @@ const STEPS = [
   {
     num: "01",
     title: "Audit",
-    subtitle: "30 minutes pour identifier les 3 tâches qui vous coûtent le plus cher. Vous repartez avec le diagnostic, que vous travailliez avec nous ou non.",
-    body: "On analyse vos processus et on identifie les 3 tâches qui vous coûtent le plus de temps. Sans engagement.",
-    detail: "Durée : 30 minutes · Format : visio ou téléphone · Résultat : un diagnostic clair avec les 3 automatisations prioritaires.",
+    subtitle: "30 minutes pour identifier les 3 tâches qui vous coûtent le plus. Le diagnostic vous est remis, que vous travailliez avec nous ou non.",
+    body: "Nous analysons vos processus et identifions les 3 tâches qui mobilisent le plus de temps. Sans engagement.",
+    detail: "Durée : 30 minutes · Format : visioconférence ou téléphone · Résultat : un diagnostic et les 3 automatisations prioritaires.",
     color: "#2ECC8A",
   },
   {
     num: "02",
-    title: "Le plan de bataille",
-    subtitle: "On vous montre exactement ce qu'on va installer, sur quels outils, et ce que ça vous rapporte - avant que vous ayez signé quoi que ce soit.",
-    body: "Vous repartez de l'audit avec un plan écrit : l'ordre d'installation des 9 systèmes, le socle qui va les héberger, la liste de vos outils qu'on branche dessus, le gain de temps chiffré et le prix. Pas de « on verra en route ». Vous validez, ou pas.",
-    detail: "Durée : 3 à 5 jours · Format : un document clair, sans jargon · Résultat : un plan validé avec un chiffrage précis et zéro zone d'ombre.",
+    title: "Le plan de mise en place",
+    subtitle: "Vous savez précisément ce qui sera mis en place, sur quels outils, et le gain attendu, avant toute signature.",
+    body: "À l'issue de l'audit, vous disposez d'un plan écrit : l'ordre de mise en place des 9 systèmes, le socle retenu, la liste des outils à connecter, le gain de temps chiffré et le prix. Rien n'est laissé à préciser plus tard. Vous décidez ensuite de valider ou non.",
+    detail: "Durée : 3 à 5 jours · Format : un document écrit, sans jargon · Résultat : un plan chiffré, validé par vous.",
     color: "#6C3CE1",
   },
   {
     num: "03",
-    title: "L'installation",
-    subtitle: "On branche les systèmes sur vos outils existants. Vous continuez à travailler normalement pendant qu'on construit.",
-    body: "On configure, on connecte, on teste en conditions réelles sur vos vrais dossiers. Rien n'est mis en production tant que ça n'a pas tourné correctement devant vous. Vous n'avez ni logiciel à apprendre, ni équipe à former, ni habitude à changer.",
-    detail: "Durée : 2 à 4 semaines selon le nombre de systèmes · Format : on travaille, vous validez à chaque jalon · Résultat : vos systèmes tournent, sur vos outils, avec vos données.",
+    title: "La mise en place",
+    subtitle: "Les systèmes sont connectés à vos outils existants. Votre activité se poursuit normalement pendant la mise en place.",
+    body: "Nous configurons, connectons et testons les systèmes sur vos dossiers réels. Rien n'est mis en service avant d'avoir fonctionné correctement devant vous. Aucun logiciel à apprendre, aucune équipe à former, aucune habitude à changer.",
+    detail: "Durée : 2 à 4 semaines selon le nombre de systèmes · Format : vous validez chaque étape · Résultat : vos systèmes fonctionnent sur vos outils, avec vos données.",
     color: "#4A22B0",
   },
   {
     num: "04",
-    title: "Le pilotage",
-    subtitle: "Une fois lancé, on surveille, on corrige et on améliore. Vous, vous regardez les heures revenir.",
-    body: "Un système d'automatisation, ce n'est pas un meuble qu'on livre et qu'on oublie. Vos process bougent, vos outils se mettent à jour, vos volumes changent. On surveille les erreurs, on ajuste les réglages, et vos 9 systèmes restent alignés sur votre activité.",
-    detail: "Durée : en continu · Format : rapport mensuel + interlocuteur unique · Résultat : des systèmes qui restent alignés sur votre activité, mois après mois.",
+    title: "Le suivi",
+    subtitle: "Une fois les systèmes en service, nous les surveillons, les corrigeons et les améliorons.",
+    body: "Un système d'automatisation demande un suivi : vos processus évoluent, vos outils sont mis à jour, vos volumes changent. Nous surveillons les erreurs et ajustons les réglages pour que vos 9 systèmes restent adaptés à votre activité.",
+    detail: "Durée : en continu · Format : rapport mensuel et interlocuteur unique · Résultat : des systèmes adaptés à votre activité dans la durée.",
     color: "#2ECC8A",
   },
 ]
 
 /* ── Bloc 2 : quel socle pour qui ── */
 const SOCLES = [
-  { name: "Notion", who: "Petites structures, artisans, indépendants", why: "Souple, peu cher, on modèle exactement votre métier" },
-  { name: "HubSpot", who: "PME avec une équipe commerciale", why: "Le meilleur rapport puissance/simplicité, version gratuite solide" },
-  { name: "Salesforce", who: "Structures qui l'ont déjà, ou gros volumes", why: "Ultra-puissant, on se branche sur l'existant" },
-  { name: "Airtable · Odoo · Pipedrive", who: "Si vous en avez déjà un qui tourne", why: "On ne migre pas : on l'utilise comme socle" },
+  { name: "Notion", who: "Petites structures, artisans, indépendants", why: "Souple, économique, adapté précisément à votre métier" },
+  { name: "HubSpot", who: "PME dotées d'une équipe commerciale", why: "Bon équilibre entre fonctionnalités et simplicité, version gratuite complète" },
+  { name: "Salesforce", who: "Entreprises déjà équipées, ou volumes importants", why: "Très complet ; nous utilisons votre installation existante" },
+  { name: "Airtable · Odoo · Pipedrive", who: "Si vous en utilisez déjà un", why: "Pas de migration : il devient votre socle" },
 ]
 
 /* ── Bloc 3 : bandeau logos ── */
@@ -62,28 +62,28 @@ const LOGOS = ["Gmail", "Outlook", "HubSpot", "Salesforce", "Notion", "Slack", "
 /* ── Bloc 4 : la liste des outils ── */
 const TOOL_CATEGORIES = [
   { cat: "CRM & gestion", tools: ["HubSpot", "Salesforce", "Pipedrive", "Notion", "Airtable", "Odoo", "Monday", "Zoho", "Sellsy", "Axonaut", "Teamleader"] },
-  { cat: "Mail & agenda", tools: ["Gmail", "Outlook", "Google Agenda", "Calendly", "Cal.com"] },
-  { cat: "Messagerie & téléphonie", tools: ["WhatsApp Business", "Slack", "Microsoft Teams", "Aircall", "Ringover", "SMS", "LinkedIn"] },
-  { cat: "Devis, facturation & compta", tools: ["Pennylane", "Sellsy", "Axonaut", "Sage", "EBP", "Cegid", "Tiime", "Indy", "QuickBooks"] },
-  { cat: "Paiement & banque", tools: ["Stripe", "Qonto", "GoCardless", "PayPal", "Shine"] },
-  { cat: "Documents & signature", tools: ["Yousign", "DocuSign", "Google Drive", "Dropbox", "SharePoint", "OneDrive"] },
-  { cat: "Support client", tools: ["Zendesk", "Intercom", "Crisp", "Freshdesk"] },
-  { cat: "Métier & e-commerce", tools: ["Batigest", "Obat", "Shopify", "WooCommerce", "Prestashop"] },
+  { cat: "E-mail et agenda", tools: ["Gmail", "Outlook", "Google Agenda", "Calendly", "Cal.com"] },
+  { cat: "Messagerie et téléphonie", tools: ["WhatsApp Business", "Slack", "Microsoft Teams", "Aircall", "Ringover", "SMS", "LinkedIn"] },
+  { cat: "Devis, facturation et comptabilité", tools: ["Pennylane", "Sellsy", "Axonaut", "Sage", "EBP", "Cegid", "Tiime", "Indy", "QuickBooks"] },
+  { cat: "Paiement et banque", tools: ["Stripe", "Qonto", "GoCardless", "PayPal", "Shine"] },
+  { cat: "Documents et signature", tools: ["Yousign", "DocuSign", "Google Drive", "Dropbox", "SharePoint", "OneDrive"] },
+  { cat: "Assistance client", tools: ["Zendesk", "Intercom", "Crisp", "Freshdesk"] },
+  { cat: "Logiciels métier et commerce en ligne", tools: ["Batigest", "Obat", "Shopify", "WooCommerce", "Prestashop"] },
 ]
 
 /* ── Bloc 5 : propriété ── */
 const OWNERSHIP = [
-  { strong: "Tout tourne sur vos comptes.", text: "Votre Gmail, votre HubSpot, votre Notion, votre Stripe. On n'installe rien sur une plateforme à nous dont vous deviendriez dépendant. Les systèmes vivent chez vous, pas chez nous." },
-  { strong: "Vos données restent vos données.", text: "Elles ne transitent pas par un serveur Firmsup, on ne les revend pas, on ne les utilise pas ailleurs. Vous gardez la main sur tous les accès, et vous pouvez nous les retirer en un clic." },
-  { strong: "Si vous partez, tout continue de tourner.", text: "Vous récupérez la documentation complète de vos systèmes et les accès administrateur. Rien ne s'éteint le jour où on arrête de travailler ensemble - ce serait une prise d'otage, pas un partenariat." },
+  { strong: "Tout fonctionne sur vos comptes.", text: "Gmail, HubSpot, Notion, Stripe : rien n'est installé sur une plateforme Firmsup dont vous deviendriez dépendant." },
+  { strong: "Vos données vous appartiennent.", text: "Elles ne transitent pas par un serveur Firmsup, ne sont ni revendues ni réutilisées. Vous contrôlez tous les accès et pouvez nous les retirer à tout moment." },
+  { strong: "Si vous arrêtez, les systèmes continuent de fonctionner.", text: "Vous récupérez leur documentation complète et les accès administrateur." },
 ]
 
 /* ── Bloc 6 : périmètre ── */
 const NOT_DOING = [
-  { strong: "On ne fait pas de publicité.", text: "Ni Google Ads, ni Meta, ni LinkedIn Ads." },
-  { strong: "On ne fait pas de SEO ni de création de contenu.", text: "On ne vous fera pas remonter dans Google." },
-  { strong: "On ne fait pas de prospection de masse.", text: "Pas de cold emailing à 10 000 adresses achetées." },
-  { strong: "On ne remplace personne.", text: "Vos équipes gardent leur travail - elles arrêtent juste de faire la partie ingrate." },
+  { strong: "Pas de publicité en ligne.", text: "Ni Google Ads, ni Meta, ni LinkedIn Ads." },
+  { strong: "Pas de référencement naturel ni de création de contenu.", text: "Ces prestations relèvent d'autres spécialistes." },
+  { strong: "Pas de prospection de masse.", text: "Aucun envoi d'e-mails à des fichiers d'adresses achetés." },
+  { strong: "Aucun remplacement de personnel.", text: "Vos équipes conservent leur poste et sont déchargées des tâches répétitives." },
 ]
 
 /* ── Styles factorisés ── */
@@ -134,12 +134,12 @@ export default function CommentCaMarchePage() {
 
         {/* ═══ HERO ═══ */}
         <section style={{ maxWidth: 860, margin: "0 auto", padding: "clamp(100px, 10vw, 140px) clamp(16px, 5vw, 80px) clamp(32px, 4vw, 48px)", textAlign: "center" }}>
-          <p className="ccm-header-child" style={eyebrowStyle}>Notre process</p>
+          <p className="ccm-header-child" style={eyebrowStyle}>Notre méthode</p>
           <h1 className="ccm-header-child" style={{ fontFamily: "var(--font-texgyre)", fontWeight: 800, fontSize: "clamp(32px, 4.5vw, 64px)", color: "#16113A", lineHeight: "108%", marginBottom: 20 }}>
-            De l&apos;audit à l&apos;automatisation<br />en 4 étapes
+            De l&apos;audit au suivi,<br />en 4 étapes
           </h1>
           <p className="ccm-header-child" style={{ ...bodyStyle, maxWidth: 520, margin: "0 auto" }}>
-            Un process clair, sans jargon technique. Vous savez à chaque moment où on en est.
+            Une méthode claire, sans jargon technique. Vous savez à tout moment où en est le projet.
           </p>
         </section>
 
@@ -173,32 +173,32 @@ export default function CommentCaMarchePage() {
           <div style={{ maxWidth: 860, margin: "0 auto", padding: "clamp(60px, 8vw, 110px) clamp(16px, 5vw, 80px)" }}>
             <div className="ccm-reveal">
               <p style={eyebrowStyle}>Vos outils, pas les nôtres</p>
-              <h2 style={h2Style}>Vous ne changez pas d&apos;outils.<br />On s&apos;adapte aux vôtres.</h2>
+              <h2 style={h2Style}>Vous gardez vos outils.<br />Les systèmes s&apos;y adaptent.</h2>
               <p style={{ fontFamily: "var(--font-poppins)", fontSize: 16.5, fontStyle: "italic", color: "#16113A", lineHeight: "165%", marginBottom: 20 }}>
-                La plupart des projets d&apos;automatisation échouent pour une raison bête : on demande à l&apos;entreprise de tout migrer. Nous, on fait l&apos;inverse.
+                La plupart des projets d&apos;automatisation échouent pour une raison simple : ils imposent à l&apos;entreprise de changer d&apos;outils. Notre approche est inverse.
               </p>
               <p style={{ ...bodyStyle, marginBottom: 14 }}>
-                Vos outils fonctionnent. Vos équipes les connaissent. Votre historique est dedans. Il n&apos;y a aucune raison de tout jeter - et c&apos;est même la meilleure façon de faire capoter un projet.
+                Vos outils fonctionnent, vos équipes les maîtrisent et votre historique s&apos;y trouve. Les remplacer n&apos;apporte rien et met le projet en risque.
               </p>
               <p style={{ ...bodyStyle, marginBottom: 0 }}>
-                <strong style={{ color: "#16113A" }}>On garde tout, et on connecte.</strong> Vos systèmes viennent se brancher sur ce que vous utilisez déjà, en arrière-plan. Personne ne change ses habitudes.
+                <strong style={{ color: "#16113A" }}>Nous conservons vos outils et y connectons les systèmes,</strong> en arrière-plan. Personne ne change ses habitudes.
               </p>
             </div>
 
             {/* Le socle */}
             <div className="ccm-reveal" style={{ marginTop: 56 }}>
               <h3 style={{ fontFamily: "var(--font-texgyre)", fontWeight: 700, fontSize: "clamp(21px, 2.4vw, 28px)", color: "#16113A", marginBottom: 16 }}>
-                Le socle : une seule source de vérité
+                Le socle : un point central pour vos données
               </h3>
               <p style={{ ...bodyStyle, marginBottom: 14 }}>
-                Le problème n&apos;est pas vos outils. C&apos;est qu&apos;ils ne se parlent pas. Un client dans Gmail, son devis dans un Excel, sa facture dans le logiciel de compta, ses échanges dans WhatsApp - et personne n&apos;a la vue complète.
+                Vos outils ne sont pas en cause : ils ne communiquent pas entre eux. Un client dans Gmail, son devis dans un tableur, sa facture dans le logiciel comptable, ses échanges dans WhatsApp : personne n&apos;a de vue d&apos;ensemble.
               </p>
               <p style={{ ...bodyStyle, marginBottom: 20 }}>
-                On choisit avec vous <strong style={{ color: "#16113A" }}>un socle central</strong> - souvent <strong style={{ color: "#16113A" }}>Notion</strong>, <strong style={{ color: "#16113A" }}>HubSpot</strong> ou <strong style={{ color: "#16113A" }}>Salesforce</strong> selon votre taille et votre budget - qui devient la mémoire de l&apos;entreprise. Tous vos outils y déversent leurs informations, et les systèmes IA travaillent à partir de là.
+                Nous choisissons avec vous <strong style={{ color: "#16113A" }}>un socle</strong>, souvent <strong style={{ color: "#16113A" }}>Notion</strong>, <strong style={{ color: "#16113A" }}>HubSpot</strong> ou <strong style={{ color: "#16113A" }}>Salesforce</strong> selon votre taille et votre budget, qui centralise les informations de l&apos;entreprise. Tous vos outils l&apos;alimentent, et les systèmes travaillent à partir de lui.
               </p>
               <div style={{ background: "#EDE8FC", borderLeft: "3px solid #6C3CE1", borderRadius: "0 12px 12px 0", padding: "16px 20px" }}>
                 <p style={{ fontFamily: "var(--font-poppins)", fontSize: 14.5, color: "#16113A", lineHeight: "165%", margin: 0 }}>
-                  <strong>Concrètement :</strong> vous continuez à envoyer vos mails depuis Gmail et vos devis depuis votre logiciel habituel. Mais tout arrive au même endroit, à jour, sans que personne ne recopie quoi que ce soit.
+                  <strong>Concrètement,</strong> vous continuez à envoyer vos e-mails depuis Gmail et vos devis depuis votre logiciel habituel. Toutes les informations sont réunies au même endroit, à jour, sans ressaisie.
                 </p>
               </div>
             </div>
@@ -206,7 +206,7 @@ export default function CommentCaMarchePage() {
             {/* Quel socle pour qui */}
             <div className="ccm-reveal" style={{ marginTop: 56 }}>
               <h3 style={{ fontFamily: "var(--font-texgyre)", fontWeight: 700, fontSize: "clamp(21px, 2.4vw, 28px)", color: "#16113A", marginBottom: 24 }}>
-                Quel socle pour qui
+                Quel socle pour quelle entreprise
               </h3>
               <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                 {SOCLES.map((s) => (
@@ -226,7 +226,7 @@ export default function CommentCaMarchePage() {
 
           {/* Bandeau logos - défilement continu */}
           <div className="ccm-reveal" style={{ textAlign: "center", marginBottom: 24 }}>
-            <p style={{ ...eyebrowStyle, marginBottom: 8 }}>Ils sont déjà branchés</p>
+            <p style={{ ...eyebrowStyle, marginBottom: 8 }}>Exemples d&apos;outils compatibles</p>
           </div>
           <div className="ccm-reveal" style={{ overflow: "hidden", position: "relative", marginBottom: "clamp(48px, 6vw, 72px)", maskImage: "linear-gradient(90deg, transparent, black 8%, black 92%, transparent)", WebkitMaskImage: "linear-gradient(90deg, transparent, black 8%, black 92%, transparent)" }}>
             <div className="animate-marquee-left" style={{ display: "flex", gap: 14, width: "max-content", animationDuration: "38s" }}>
@@ -258,7 +258,7 @@ export default function CommentCaMarchePage() {
 
           {/* Liste complète */}
           <div className="ccm-reveal" style={{ textAlign: "center", marginBottom: 40 }}>
-            <h2 style={h2Style}>Plus de 100 outils déjà branchés.<br />Le vôtre est probablement dedans.</h2>
+            <h2 style={h2Style}>Plus de 100 outils compatibles</h2>
           </div>
 
           <div className="ccm-reveal" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 20 }}>
@@ -278,13 +278,13 @@ export default function CommentCaMarchePage() {
               Votre outil n&apos;est pas dans la liste ?
             </h3>
             <p style={{ ...bodyStyle, marginBottom: 12 }}>
-              C&apos;est probablement qu&apos;on ne l&apos;a pas encore écrit. On se branche sur tout outil disposant d&apos;une API - et pour les autres, il y a presque toujours une solution : export automatisé, connecteur sur mesure, ou passerelle intermédiaire.
+              La liste n&apos;est pas exhaustive. Nous connectons tout outil disposant d&apos;une interface de programmation (API). Pour les autres, une solution existe presque toujours : export automatisé, connecteur sur mesure ou passerelle.
             </p>
             <p style={{ ...bodyStyle, marginBottom: 20 }}>
-              Le seul cas où on vous le dira franchement, c&apos;est quand un outil est réellement fermé. Et là, on vous le dit dès l&apos;audit - pas après signature.
+              Si un outil est réellement fermé, nous vous le signalons dès l&apos;audit, avant toute signature.
             </p>
             <LiquidButton href="/contact" variant="secondary" style={{ fontSize: 14.5, padding: "13px 28px" }}>
-              Dites-nous quels outils vous utilisez → réponse sous 24h
+              Indiquez-nous vos outils : réponse sous 24h
             </LiquidButton>
           </div>
         </section>
@@ -293,13 +293,13 @@ export default function CommentCaMarchePage() {
         <section id="propriete" style={{ scrollMarginTop: SCROLL_MARGIN, background: "#16113A" }}>
           <div style={{ maxWidth: 860, margin: "0 auto", padding: "clamp(60px, 8vw, 110px) clamp(16px, 5vw, 80px)" }}>
             <div className="ccm-reveal">
-              <p style={eyebrowStyle}>La question que personne n&apos;ose poser</p>
+              <p style={eyebrowStyle}>Propriété et réversibilité</p>
               <h2 style={{ ...h2Style, color: "#FFFFFF" }}>À qui appartiennent les systèmes ?</h2>
               <p style={{ fontFamily: "var(--font-texgyre)", fontWeight: 800, fontSize: "clamp(22px, 2.6vw, 30px)", color: "#2ECC8A", marginBottom: 20 }}>
-                À vous. Entièrement.
+                À vous, entièrement.
               </p>
               <p style={{ fontFamily: "var(--font-poppins)", fontSize: 15.5, color: "rgba(255,255,255,0.72)", lineHeight: "170%", marginBottom: 36 }}>
-                C&apos;est la peur légitime avec n&apos;importe quel prestataire : <em>« et si je pars, je perds tout ? »</em>. Alors autant y répondre tout de suite, avant que vous ayez à demander.
+                C&apos;est une inquiétude légitime face à tout prestataire : que se passe-t-il si vous arrêtez ? Voici la réponse.
               </p>
             </div>
 
@@ -316,15 +316,15 @@ export default function CommentCaMarchePage() {
             {/* RGPD */}
             <div className="ccm-reveal" style={{ marginTop: 28, background: "rgba(46,204,138,0.10)", border: "1px solid rgba(46,204,138,0.35)", borderRadius: 18, padding: "22px 26px" }}>
               <p style={{ fontFamily: "var(--font-poppins)", fontSize: 14.5, fontWeight: 600, color: "#2ECC8A", marginBottom: 8 }}>
-                Données hébergées en Europe · RGPD respecté · Aucun transfert hors UE
+                Conformité RGPD · Hébergement européen privilégié lorsque c&apos;est possible
               </p>
               <p style={{ fontFamily: "var(--font-poppins)", fontSize: 14, color: "rgba(255,255,255,0.65)", lineHeight: "165%", margin: 0 }}>
-                Vos données clients ne quittent pas le territoire européen. Sur demande, on vous fournit la liste précise des outils utilisés et leur localisation d&apos;hébergement.
+                Chaque mission est encadrée par un accord de traitement des données (DPA) signé au démarrage. Nous privilégions les outils hébergés en Europe lorsque c&apos;est possible et vous fournissons, sur demande, la liste des outils utilisés et leur lieu d&apos;hébergement.
               </p>
             </div>
 
             <p className="ccm-reveal" style={{ fontFamily: "var(--font-poppins)", fontSize: 15, fontStyle: "italic", color: "rgba(255,255,255,0.55)", marginTop: 32, marginBottom: 0, textAlign: "center" }}>
-              On préfère que vous restiez parce que ça marche, pas parce que vous êtes coincé.
+              Nous souhaitons que vous restiez pour les résultats obtenus, pas par contrainte.
             </p>
           </div>
         </section>
@@ -332,10 +332,10 @@ export default function CommentCaMarchePage() {
         {/* ═══ BLOC 6 - LE PÉRIMÈTRE ═══ */}
         <section id="perimetre" style={{ scrollMarginTop: SCROLL_MARGIN, maxWidth: 860, margin: "0 auto", padding: "clamp(60px, 8vw, 110px) clamp(16px, 5vw, 80px)" }}>
           <div className="ccm-reveal">
-            <p style={eyebrowStyle}>Soyons clairs</p>
-            <h2 style={h2Style}>Ce qu&apos;on ne fait pas</h2>
+            <p style={eyebrowStyle}>Notre périmètre</p>
+            <h2 style={h2Style}>Ce que nous ne faisons pas</h2>
             <p style={{ ...bodyStyle, marginBottom: 32 }}>
-              La plupart des agences IA vous promettent tout. Nous, on préfère vous dire tout de suite où s&apos;arrête notre travail - ça vous évite de payer pour la mauvaise chose.
+              Voici précisément où s&apos;arrête notre travail, pour que vous ne payiez que ce qui vous est utile.
             </p>
           </div>
 
@@ -354,20 +354,20 @@ export default function CommentCaMarchePage() {
 
           <div className="ccm-reveal">
             <h3 style={{ fontFamily: "var(--font-texgyre)", fontWeight: 700, fontSize: "clamp(21px, 2.4vw, 28px)", color: "#16113A", marginBottom: 16 }}>
-              Alors on fait quoi, exactement ?
+              Ce que nous faisons
             </h3>
             <p style={{ fontFamily: "var(--font-poppins)", fontSize: 16.5, fontWeight: 600, color: "#6C3CE1", marginBottom: 14 }}>
-              Tout ce qui se passe une fois que le lead existe.
+              Tout ce qui suit l&apos;arrivée d&apos;un prospect.
             </p>
             <p style={{ ...bodyStyle, marginBottom: 14 }}>
-              Le trier, le qualifier en moins de 5 minutes, le relancer sans jamais l&apos;oublier, sortir le devis le jour même, le relancer jusqu&apos;à la signature, accueillir le nouveau client, répondre à ses questions, classer les documents et vous dire chaque lundi où en est votre activité.
+              Le trier, le qualifier en moins de 5 minutes, le relancer sans oubli, envoyer le devis le jour même et le relancer jusqu&apos;à la signature, accueillir le nouveau client, répondre à ses questions, classer les documents et vous adresser chaque lundi une synthèse de votre activité.
             </p>
             <p style={{ ...bodyStyle, marginBottom: 20 }}>
-              Autrement dit : on ne crée pas la demande, <strong style={{ color: "#16113A" }}>on fait en sorte que vous n&apos;en perdiez plus une seule</strong>. Aujourd&apos;hui, jusqu&apos;à 40 % des leads qui frappent à votre porte ne sont jamais traités correctement. C&apos;est là qu&apos;est l&apos;argent facile - pas dans un budget pub supplémentaire.
+              Nous ne créons pas la demande : <strong style={{ color: "#16113A" }}>nous faisons en sorte qu&apos;aucune ne soit perdue.</strong> Le gain se trouve dans le traitement des prospects qui vous contactent déjà, plus que dans un budget publicitaire supplémentaire.
             </p>
             <div style={{ background: "#EDE8FC", borderLeft: "3px solid #6C3CE1", borderRadius: "0 12px 12px 0", padding: "16px 20px" }}>
               <p style={{ fontFamily: "var(--font-poppins)", fontSize: 14.5, color: "#16113A", lineHeight: "165%", margin: 0 }}>
-                Si votre vrai problème, c&apos;est de ne pas avoir assez de leads, on vous le dira dès l&apos;audit et on vous orientera vers les bonnes personnes. On ne vous vendra pas un système qui ne réglera pas votre problème.
+                Si votre difficulté principale est le manque de prospects, nous vous le dirons dès l&apos;audit et vous orienterons vers les bons interlocuteurs. Nous ne vendons pas un système qui ne répond pas à votre besoin.
               </p>
             </div>
           </div>

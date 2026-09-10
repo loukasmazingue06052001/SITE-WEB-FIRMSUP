@@ -1,8 +1,8 @@
 import { pageMetadata } from "@/lib/metadata"
 
 export const metadata = pageMetadata(
-  "Comment ça marche - Firmsup",
-  "De l'audit à l'automatisation en 4 étapes. On se branche sur vos outils existants, sans migration, et vos systèmes restent à vous.",
+  "Notre méthode - Firmsup",
+  "De l'audit au suivi, 4 étapes. Les systèmes se connectent à vos outils existants, sans migration, et restent votre propriété.",
 )
 
 export default function Layout({ children }: { children: React.ReactNode }) {
