@@ -20,15 +20,15 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Firmsup - Gérez. Facturez. Grandissez.",
-  description: "9 systèmes IA centralisés sur un socle unique. Firmsup fait gagner du temps et de l'argent aux entreprises.",
+  title: "Firmsup - Automatisation des tâches administratives et commerciales pour PME",
+  description: "Firmsup met en place 9 systèmes d'automatisation sur les outils de votre PME : tri des e-mails, relances, devis, factures, assistance client.",
   icons: {
     icon: "/seo/favicon.png",
     apple: "/seo/apple-touch-icon.png",
   },
   openGraph: {
-    title: "Firmsup - Gérez. Facturez. Grandissez.",
-    description: "9 systèmes IA centralisés sur un socle unique. Firmsup fait gagner du temps et de l'argent aux entreprises.",
+    title: "Firmsup - Automatisation des tâches administratives et commerciales pour PME",
+    description: "Firmsup met en place 9 systèmes d'automatisation sur les outils de votre PME : tri des e-mails, relances, devis, factures, assistance client.",
     type: "website",
     locale: "fr_FR",
     siteName: "Firmsup",

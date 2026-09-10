@@ -1,9 +1,9 @@
 "use client"
 
 const navCols = [
-  { heading: 'Produit',     links: [{ label: 'Solution', href: '/produits' }, { label: 'Comment ça marche', href: '/comment-ca-marche' }, { label: 'Ce que ça vous rapporte', href: '/ce-que-ca-vous-rapporte' }, { label: 'Tarifs', href: '/tarifs' }] },
-  { heading: 'Coordonnées', links: [{ label: 'À propos', href: '/about' }, { label: 'Contact', href: '/contact' }, { label: 'firmsupfrance@gmail.com', href: 'mailto:firmsupfrance@gmail.com' }] },
-  { heading: 'Ressources',  links: [{ label: 'FAQ', href: '/faq' }, { label: 'Support', href: '/contact' }] },
+  { heading: 'Offre',       links: [{ label: 'Les 9 systèmes', href: '/produits' }, { label: 'Notre méthode', href: '/comment-ca-marche' }, { label: 'Simulateur', href: '/ce-que-ca-vous-rapporte' }, { label: 'Tarifs', href: '/tarifs' }] },
+  { heading: 'Entreprise',  links: [{ label: 'À propos', href: '/about' }, { label: 'Contact', href: '/contact' }, { label: 'firmsupfrance@gmail.com', href: 'mailto:firmsupfrance@gmail.com' }] },
+  { heading: 'Ressources',  links: [{ label: 'FAQ', href: '/faq' }, { label: 'Assistance', href: '/contact' }] },
   { heading: 'Légal',       links: [{ label: 'Politique de confidentialité', href: '/politique-de-confidentialite' }, { label: 'CGU', href: '/cgu' }, { label: 'Mentions légales', href: '/mentions-legales' }] },
 ]
 
@@ -67,7 +67,7 @@ export default function Footer() {
             </span>
           </div>
           <p style={{ fontFamily: 'var(--font-poppins)', fontSize: 13, color: 'rgba(255,255,255,0.42)', lineHeight: '160%', marginBottom: 24 }}>
-            Gérez, facturez, grandissez. La plateforme tout-en-un pour les entrepreneurs.
+            Automatisation des tâches administratives et commerciales pour les PME.
           </p>
           <div style={{ display: 'flex', gap: 10 }}>
             {[
@@ -118,7 +118,7 @@ export default function Footer() {
         maxWidth: 1200, margin: 'clamp(32px,5vw,56px) auto 0',
       }}>
         <p style={{ fontFamily: 'var(--font-poppins)', fontSize: 13, color: 'rgba(255,255,255,0.28)', margin: 0 }}>
-          © 2025 Firmsup. Tous droits réservés.
+          © {new Date().getFullYear()} Firmsup. Tous droits réservés.
         </p>
         <a href="/mentions-legales" style={{ fontFamily: 'var(--font-poppins)', fontSize: 13, color: 'rgba(255,255,255,0.28)', textDecoration: 'underline' }}>
           Mentions légales

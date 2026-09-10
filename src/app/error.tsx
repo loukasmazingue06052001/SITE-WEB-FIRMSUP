@@ -35,13 +35,13 @@ export default function Error({
       </svg>
 
       <p style={{ fontFamily: "var(--font-poppins)", fontSize: 13, fontWeight: 600, letterSpacing: "0.18em", color: "#6C3CE1", textTransform: "uppercase", marginBottom: 12 }}>
-        Oups
+        Erreur
       </p>
       <h1 style={{ fontFamily: "var(--font-texgyre)", fontWeight: 800, fontSize: "clamp(32px, 5vw, 56px)", color: "#16113A", lineHeight: "110%", marginBottom: 16 }}>
         Une erreur est survenue
       </h1>
       <p style={{ fontFamily: "var(--font-poppins)", fontSize: 16, color: "#6B6B8A", maxWidth: 440, lineHeight: "160%", marginBottom: 32 }}>
-        Quelque chose s&apos;est mal passé de notre côté. Réessayez - si le problème persiste, contactez-nous.
+        Une erreur technique est survenue. Veuillez réessayer. Si le problème persiste, contactez-nous.
       </p>
       <button
         onClick={() => unstable_retry()}

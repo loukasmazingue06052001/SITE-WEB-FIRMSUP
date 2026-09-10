@@ -29,7 +29,7 @@ export default function GlobalError({
           Une erreur critique est survenue
         </h1>
         <p style={{ color: "#6B6B8A", maxWidth: 440, lineHeight: 1.6, marginBottom: 28 }}>
-          L&apos;application a rencontré un problème inattendu. Réessayez ou rechargez la page.
+          Une erreur technique est survenue. Veuillez réessayer ou recharger la page.
         </p>
         <button
           onClick={() => unstable_retry()}

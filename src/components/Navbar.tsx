@@ -37,20 +37,20 @@ function FirmsupLogo() {
 }
 
 const NAV_LINKS = [
-  { label: "Solution", href: "/produits" },
-  { label: "Comment ça marche", href: "/comment-ca-marche" },
-  { label: "Ce que ça vous rapporte", href: "/ce-que-ca-vous-rapporte" },
+  { label: "Les 9 systèmes", href: "/produits" },
+  { label: "Notre méthode", href: "/comment-ca-marche" },
+  { label: "Simulateur", href: "/ce-que-ca-vous-rapporte" },
   { label: "Tarifs", href: "/tarifs" },
   { label: "FAQ", href: "/faq" },
 ];
 
-// Sections de la page "Comment ça marche" (sous-menu déroulant)
+// Sections de la page "Notre méthode" (sous-menu déroulant)
 const CCM_SECTIONS = [
   { label: "Les 4 étapes", hash: "etapes" },
-  { label: "On s'adapte à vos outils", hash: "vos-outils" },
-  { label: "Les outils compatibles", hash: "outils-compatibles" },
-  { label: "À qui appartiennent les systèmes ?", hash: "propriete" },
-  { label: "Ce qu'on ne fait pas", hash: "perimetre" },
+  { label: "Compatibilité avec vos outils", hash: "vos-outils" },
+  { label: "Liste des outils compatibles", hash: "outils-compatibles" },
+  { label: "Propriété des systèmes", hash: "propriete" },
+  { label: "Ce que nous ne faisons pas", hash: "perimetre" },
 ];
 
 const CCM_HREF = "/comment-ca-marche";
@@ -237,16 +237,17 @@ export default function Navbar() {
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         className="nav-glass"
-        aria-label="Main navigation"
+        aria-label="Navigation principale"
       >
         {/* Left: Logo */}
-        <Link href="/" aria-label="Firmsup home">
+        <Link href="/" aria-label="Accueil Firmsup">
           <FirmsupLogo />
         </Link>
 
         {/* Center: Nav links - hidden on mobile */}
+        {/* Liens affichés à partir de 1024 px : en dessous, ils passent dans le menu hamburger */}
         <ul
-          className="hidden md:flex"
+          className="hidden lg:flex"
           style={{ gap: "20px", listStyle: "none", margin: 0, padding: 0, flexWrap: "nowrap", alignItems: "center" }}
           role="list"
         >
@@ -293,7 +294,7 @@ export default function Navbar() {
                   <div
                     className="ccm-dropdown"
                     role="menu"
-                    aria-label="Sections de Comment ça marche"
+                    aria-label="Sections de la page Notre méthode"
                     style={{
                       position: "absolute",
                       top: "calc(100% + 16px)",
@@ -332,7 +333,7 @@ export default function Navbar() {
             className="hidden md:flex"
             style={{ fontSize: 14, padding: "10px 20px" }}
           >
-            Mon audit
+            Réserver un audit
           </LiquidButton>
 
           {/* Hamburger - mobile only */}
@@ -460,7 +461,7 @@ export default function Navbar() {
               variant="primary"
               style={{ width: "100%", fontSize: 15, padding: "14px 20px" }}
             >
-              Mon audit
+              Réserver un audit
             </LiquidButton>
           </div>
         </div>

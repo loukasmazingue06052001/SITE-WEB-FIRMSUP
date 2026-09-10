@@ -29,7 +29,7 @@ export default function NotFound() {
         Page introuvable
       </h1>
       <p style={{ fontFamily: "var(--font-poppins)", fontSize: 16, color: "#6B6B8A", maxWidth: 420, lineHeight: "160%", marginBottom: 32 }}>
-        Cette page n&apos;existe pas ou a été déplacée. Retournez à l&apos;accueil pour continuer.
+        Cette page n&apos;existe pas ou a été déplacée.
       </p>
       <Link
         href="/"
@@ -45,7 +45,7 @@ export default function NotFound() {
           boxShadow: "0 0 8px rgba(46,204,138,0.25), 0 2px 8px rgba(0,0,0,0.12)",
         }}
       >
-        ← Retour à l&apos;accueil
+        Retour à l&apos;accueil
       </Link>
     </main>
   );
