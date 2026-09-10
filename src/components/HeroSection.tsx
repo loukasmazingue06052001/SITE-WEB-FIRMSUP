@@ -12,9 +12,9 @@ const IMAGES = [
   "/images/illustrations/3-relance-intelligente.png?v=2",
   "/images/illustrations/4-devis-relance.png?v=2",
   "/images/illustrations/5-onboarding-fidelisation.png?v=2",
-  "/images/illustrations/6-support-intelligent.png?v=2",
-  "/images/illustrations/7-back-office-invisible.png?v=2",
-  "/images/illustrations/8-reporting-interne.png?v=2",
+  "/images/illustrations/7-support-intelligent.png?v=2",
+  "/images/illustrations/8-back-office-invisible.png?v=2",
+  "/images/illustrations/9-reporting-interne.png?v=2",
 ];
 
 // Séquence doublée : 2×8 = 16 positions pour bien remplir le cercle
