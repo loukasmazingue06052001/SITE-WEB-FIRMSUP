@@ -13,56 +13,33 @@ import { motion } from "framer-motion"
    ═══════════════════════════════════════════════════════════ */
 
 const INCLUS_SYSTEMES = [
-  "Les 9 systèmes IA, installés et configurés",
+  "Les 9 systèmes, mis en place et configurés",
   "L'hébergement et le moteur d'automatisation",
-  "Tous les connecteurs vers vos outils existants",
-  "L'API des modèles IA",
-  "La supervision 24/7 avec alerte en cas de panne",
-  "La reconstruction des connecteurs quand un éditeur change son API",
-  "Hébergement européen, conformité RGPD",
+  "Les connexions à vos outils existants",
+  "L'accès aux modèles d'IA",
+  "La surveillance 24h/24 avec alerte en cas de panne",
+  "La mise à jour des connexions quand un éditeur modifie son logiciel",
+  "Conformité RGPD, hébergement européen privilégié lorsque c'est possible",
   "La documentation de vos systèmes, tenue à jour",
 ]
 
 const INCLUS_SUIVI = [
-  "Support en moins de 12h ouvrées",
-  "Un interlocuteur unique nommé, pas un ticket",
+  "Assistance en moins de 12h ouvrées",
+  "Un interlocuteur unique, identifié",
   "Panne bloquante prise en charge sous 4h",
-  "Les ajustements quand vos process évoluent",
+  "Les ajustements quand vos processus évoluent",
   "Un rapport mensuel chiffré : heures économisées, dossiers traités",
   "Un point trimestriel de 30 minutes",
   "Les nouvelles versions des systèmes, sans surcoût",
-  "Réversibilité : vos accès, vos données, votre documentation de sortie à tout moment",
-]
-
-const FAQ = [
-  {
-    q: "Pourquoi « à partir de » 1 000 € pour la mise en place ?",
-    a: "Parce que le coût dépend du nombre d'outils à connecter chez vous. Le chiffre exact vous est donné à l'audit, avant toute signature - jamais après.",
-  },
-  {
-    q: "Que se passe-t-il pendant le premier mois ?",
-    a: "C'est un mois de test. Si les systèmes ne tiennent pas ce qu'on a annoncé à l'audit, vous partez dans les 30 jours - sans rien payer, sans discussion.",
-  },
-  {
-    q: "Et si je ne gagne pas le temps annoncé ?",
-    a: "Si au bout de 90 jours vos systèmes ne vous ont pas fait gagner le temps annoncé à l'audit, on continue gratuitement jusqu'à ce que ce soit le cas.",
-  },
-  {
-    q: "Dois-je changer de CRM ou de logiciel de compta ?",
-    a: "Non. Vos licences restent les vôtres : on ne remplace pas vos outils, on s'y branche. Vous ne payez pas deux fois et vous ne dépendez pas de nous pour y accéder.",
-  },
-  {
-    q: "Que se passe-t-il si j'arrête au bout des 12 mois ?",
-    a: "Tout continue de tourner : les systèmes vivent sur vos comptes. Vous récupérez vos accès, vos données et la documentation complète de sortie.",
-  },
+  "Réversibilité : vos accès, vos données et la documentation, à tout moment",
 ]
 
 /* Balisage schema.org - Offer sur la carte de prix (abonnement sur devis) */
 const OFFER_JSONLD = {
   "@context": "https://schema.org",
   "@type": "Service",
-  name: "Firmsup - Les 9 systèmes IA",
-  description: "Installation et pilotage de 9 systèmes d'automatisation IA centralisés sur un socle unique, pour les entreprises. Mise en place à partir de 1 000 € HT, abonnement mensuel sur devis, engagement 12 mois.",
+  name: "Firmsup - Les 9 systèmes",
+  description: "Mise en place et suivi de 9 systèmes d'automatisation reliés à un même socle, pour les PME. Mise en place à partir de 1 000 € HT, abonnement mensuel sur devis, engagement de 12 mois.",
   provider: { "@type": "Organization", name: "Firmsup" },
   areaServed: "FR",
   offers: {
@@ -155,10 +132,10 @@ export default function TarifsPage() {
           <motion.div {...reveal}>
             <p style={eyebrowStyle}>Tarifs</p>
             <h1 style={{ fontFamily: "var(--font-texgyre)", fontWeight: 800, fontSize: "clamp(32px, 4.5vw, 60px)", color: "#16113A", lineHeight: "108%", marginBottom: 20 }}>
-              Une seule offre.<br />Les 9 systèmes.
+              Une offre unique,<br />les 9 systèmes inclus
             </h1>
             <p style={{ ...bodyStyle, maxWidth: 520, margin: "0 auto" }}>
-              Pas de paliers, pas d&apos;options cachées. Une offre tout compris, chiffrée à l&apos;audit - que vous ayez 12 ou 90 salariés.
+              Ni paliers ni options cachées. Une offre complète, chiffrée lors de l&apos;audit, que vous ayez 12 ou 90 salariés.
             </p>
           </motion.div>
         </section>
@@ -199,19 +176,19 @@ export default function TarifsPage() {
               Abonnement mensuel : sur devis
             </p>
             <p style={{ fontFamily: "var(--font-poppins)", fontSize: 13.5, color: "rgba(22,17,58,0.5)", marginTop: 8, marginBottom: 20, lineHeight: "160%" }}>
-              Chiffré à l&apos;audit, selon votre périmètre - avant toute signature. Engagement 12 mois.
+              Chiffré lors de l&apos;audit selon votre périmètre, avant toute signature. Engagement de 12 mois.
             </p>
 
             <p style={{ fontFamily: "var(--font-poppins)", fontSize: 15.5, fontWeight: 600, color: "#16113A", marginBottom: 32 }}>
-              Les 9 systèmes inclus. Tous.
+              Les 9 systèmes inclus.
             </p>
 
             {/* CTA */}
             <LiquidButton href="/audit" variant="primary" style={{ width: "100%", fontSize: 16, padding: "17px 24px" }}>
-              Réserver mon audit
+              Réserver un audit
             </LiquidButton>
             <p style={{ fontFamily: "var(--font-poppins)", fontSize: 12.5, color: "rgba(22,17,58,0.42)", marginTop: 14, lineHeight: "160%" }}>
-              30 minutes, sans engagement. On vérifie que ça vaut le coup pour vous avant de parler contrat.
+              30 minutes, sans engagement. Nous vérifions l&apos;intérêt pour votre entreprise avant de parler de contrat.
             </p>
           </motion.div>
         </section>
@@ -220,7 +197,7 @@ export default function TarifsPage() {
         <section style={{ background: "rgba(255,255,255,0.72)", backdropFilter: "blur(6px)", borderTop: "1px solid #E2DFF5", borderBottom: "1px solid #E2DFF5" }}>
           <div style={{ maxWidth: 1000, margin: "0 auto", padding: "clamp(56px, 7vw, 96px) clamp(16px, 5vw, 40px)" }}>
             <motion.h2 {...reveal} style={{ ...h2Style, textAlign: "center", marginBottom: "clamp(36px, 5vw, 56px)" }}>
-              Tout est dedans
+              Ce qui est inclus
             </motion.h2>
 
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))", gap: "clamp(24px, 4vw, 48px)" }}>
@@ -248,13 +225,13 @@ export default function TarifsPage() {
         <section style={{ maxWidth: 860, margin: "0 auto", padding: "clamp(48px, 6vw, 80px) clamp(16px, 5vw, 40px)" }}>
           <motion.div {...reveal} style={{ background: "#EDE8FC", border: "1px solid rgba(108,60,225,0.18)", borderRadius: 22, padding: "clamp(24px, 4vw, 40px)" }}>
             <h2 style={{ fontFamily: "var(--font-texgyre)", fontWeight: 700, fontSize: "clamp(19px, 2.3vw, 26px)", color: "#16113A", lineHeight: "125%", marginBottom: 16 }}>
-              Ce qu&apos;on ne vous facture pas - parce que vous le payez déjà
+              Ce qui n&apos;est pas facturé
             </h2>
             <p style={{ ...bodyStyle, color: "#16113A", marginBottom: 12 }}>
-              Vos licences logicielles restent les vôtres : votre CRM, votre logiciel de compta, votre téléphonie. On ne les remplace pas, on s&apos;y branche. Vous ne payez pas deux fois, et vous ne devenez pas dépendant de nous pour y accéder.
+              Vos licences logicielles restent à votre nom : CRM, logiciel comptable, téléphonie. Nous ne les remplaçons pas, nous nous y connectons. Vous ne payez pas deux fois et restez maître de vos accès.
             </p>
             <p style={{ ...bodyStyle, color: "#16113A", margin: 0 }}>
-              La mise en place démarre à 1 000 € et dépend du nombre d&apos;outils à connecter. Le chiffre exact vous est donné à l&apos;audit, avant toute signature - jamais après.
+              La mise en place démarre à 1 000 € HT et dépend du nombre d&apos;outils à connecter. Son montant exact vous est communiqué lors de l&apos;audit, avant toute signature.
             </p>
           </motion.div>
         </section>
@@ -262,17 +239,17 @@ export default function TarifsPage() {
         {/* ═══ 5 · LES GARANTIES ═══ */}
         <section style={{ maxWidth: 1000, margin: "0 auto", padding: "clamp(24px, 3vw, 40px) clamp(16px, 5vw, 40px) clamp(56px, 7vw, 90px)" }}>
           <motion.h2 {...reveal} style={{ ...h2Style, textAlign: "center", marginBottom: "clamp(32px, 4vw, 48px)" }}>
-            Vous n&apos;avez rien à risquer
+            Vos garanties
           </motion.h2>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))", gap: 20 }}>
             {[
               {
-                titre: "30 jours pour changer d'avis",
-                texte: "L'engagement court sur 12 mois, mais le premier mois est un test. Si les systèmes ne tiennent pas ce qu'on a annoncé à l'audit, vous partez. Sans rien payer, sans discussion.",
+                titre: "Un premier mois d'essai",
+                texte: "L'engagement est de 12 mois, mais le premier mois vaut période d'essai. Si les systèmes n'atteignent pas les résultats annoncés lors de l'audit, vous pouvez arrêter sans rien payer.",
               },
               {
                 titre: "La garantie de résultat",
-                texte: "Si au bout de 90 jours vos systèmes ne vous ont pas fait gagner le temps annoncé à l'audit, on continue gratuitement jusqu'à ce que ce soit le cas.",
+                texte: "Si, après 90 jours, vos systèmes ne vous ont pas fait gagner le temps annoncé lors de l'audit, nous poursuivons gratuitement jusqu'à ce que ce soit le cas.",
               },
             ].map((g, i) => (
               <motion.div
@@ -304,48 +281,39 @@ export default function TarifsPage() {
         <section style={{ background: "#16113A" }}>
           <div style={{ maxWidth: 760, margin: "0 auto", padding: "clamp(56px, 7vw, 90px) clamp(16px, 5vw, 40px)", textAlign: "center" }}>
             <motion.div {...reveal}>
-              <h2 style={{ ...h2Style, color: "#FFFFFF" }}>Un abonnement mensuel,<br />c&apos;est cher ou pas ?</h2>
+              <h2 style={{ ...h2Style, color: "#FFFFFF" }}>Le coût de l&apos;abonnement,<br />comparé à vos pertes actuelles</h2>
               <p style={{ fontFamily: "var(--font-poppins)", fontSize: 15.5, color: "rgba(255,255,255,0.72)", lineHeight: "170%", maxWidth: 560, margin: "0 auto 32px" }}>
-                Ça dépend uniquement de ce que vous perdez aujourd&apos;hui. Sur une PME de 40 salariés, le back-office coûte environ 10 000 € par mois en temps et en affaires manquées. Faites le calcul sur votre propre entreprise.
+                Tout dépend de ce que les tâches administratives vous coûtent aujourd&apos;hui, en temps et en affaires manquées. Estimez ce coût pour votre entreprise.
               </p>
               <LiquidButton href="/ce-que-ca-vous-rapporte" variant="primary" style={{ fontSize: 16, padding: "16px 36px" }}>
-                Calculer ce que je perds →
+                Estimer vos pertes actuelles
               </LiquidButton>
             </motion.div>
           </div>
         </section>
 
-        {/* ═══ 7 · FAQ TARIFS ═══ */}
-        <section style={{ maxWidth: 760, margin: "0 auto", padding: "clamp(56px, 7vw, 90px) clamp(16px, 5vw, 40px)" }}>
-          <motion.h2 {...reveal} style={{ ...h2Style, textAlign: "center", marginBottom: "clamp(28px, 4vw, 44px)" }}>
-            Les questions qu&apos;on nous pose
-          </motion.h2>
-          <motion.div {...reveal} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-            <style>{`
-              .tarif-faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-              .tarif-faq summary::-webkit-details-marker { display: none; }
-              .tarif-faq summary::after { content: '+'; font-family: var(--font-texgyre); font-size: 22px; font-weight: 700; color: #6C3CE1; flex-shrink: 0; transition: transform 0.25s ease; }
-              .tarif-faq[open] summary::after { transform: rotate(45deg); }
-              .tarif-faq summary:focus-visible { outline: 2px solid #6C3CE1; outline-offset: 4px; border-radius: 8px; }
-            `}</style>
-            {FAQ.map(({ q, a }) => (
-              <details key={q} className="tarif-faq" style={{ background: "#FFFFFF", border: "1px solid #E2DFF5", borderRadius: 16, padding: "18px 22px" }}>
-                <summary style={{ fontFamily: "var(--font-poppins)", fontWeight: 600, fontSize: 15, color: "#16113A" }}>{q}</summary>
-                <p style={{ ...bodyStyle, marginTop: 12, marginBottom: 0 }}>{a}</p>
-              </details>
-            ))}
+        {/* ═══ 7 · RENVOI À LA FAQ (réponses uniquement dans src/content/faq.ts) ═══ */}
+        <section style={{ maxWidth: 760, margin: "0 auto", padding: "clamp(56px, 7vw, 90px) clamp(16px, 5vw, 40px)", textAlign: "center" }}>
+          <motion.div {...reveal}>
+            <h2 style={{ ...h2Style, marginBottom: 14 }}>Questions sur les tarifs</h2>
+            <p style={{ ...bodyStyle, maxWidth: 520, margin: "0 auto 24px" }}>
+              Mode de calcul, engagement, période d&apos;essai, arrêt du contrat : toutes les réponses sont dans la FAQ.
+            </p>
+            <LiquidButton href="/faq#tarifs" variant="secondary" style={{ fontSize: 15, padding: "14px 32px" }}>
+              Voir les questions sur les tarifs
+            </LiquidButton>
           </motion.div>
         </section>
 
         {/* ═══ 8 · CTA FINAL ═══ */}
         <section style={{ maxWidth: 760, margin: "0 auto", padding: "0 clamp(16px, 5vw, 40px) clamp(72px, 9vw, 120px)", textAlign: "center" }}>
           <motion.div {...reveal}>
-            <h2 style={h2Style}>On commence par vérifier<br />que ça vaut le coup</h2>
+            <h2 style={h2Style}>Première étape : vérifier<br />l&apos;intérêt pour votre entreprise</h2>
             <p style={{ ...bodyStyle, maxWidth: 560, margin: "0 auto 32px" }}>
-              30 minutes, sans engagement. Vous repartez avec vos heures perdues chiffrées, vos 3 automatisations prioritaires et le prix exact de votre mise en place. Même si vous ne travaillez pas avec nous.
+              30 minutes, sans engagement. Vous repartez avec le chiffrage de vos heures perdues, vos 3 automatisations prioritaires et le prix exact de votre mise en place, que vous travailliez avec nous ou non.
             </p>
             <LiquidButton href="/audit" variant="primary" style={{ fontSize: 16, padding: "17px 40px" }}>
-              Réserver mon audit
+              Réserver un audit
             </LiquidButton>
           </motion.div>
         </section>
