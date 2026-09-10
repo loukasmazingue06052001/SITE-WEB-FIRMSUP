@@ -58,7 +58,7 @@ export default function AuditPage() {
     const fields = formFields(form)
     const email = (fields.email ?? "").toLowerCase()
     if (!EMAIL_RE.test(email)) {
-      setError("Merci de saisir une adresse email valide.")
+      setError("Veuillez saisir une adresse e-mail valide.")
       return
     }
     setError("")
@@ -93,11 +93,11 @@ export default function AuditPage() {
             Audit
           </p>
           <h1 style={{ fontFamily: "var(--font-texgyre)", fontWeight: 800, fontSize: "clamp(30px, 4.2vw, 56px)", color: "#16113A", lineHeight: "110%", marginBottom: 20 }}>
-            Réservez votre audit
+            Réserver un audit
           </h1>
           <p style={{ fontFamily: "var(--font-poppins)", fontSize: "clamp(14.5px, 1.5vw, 16px)", color: "#6B6B8A", lineHeight: "170%", maxWidth: 520, margin: "0 auto" }}>
-            30 minutes, sans engagement. Vous repartez avec vos heures perdues chiffrées
-            et vos 3 automatisations prioritaires - même si vous ne travaillez pas avec nous.
+            30 minutes, sans engagement. Vous repartez avec le chiffrage de vos heures perdues
+            et vos 3 automatisations prioritaires, que vous travailliez avec nous ou non.
           </p>
         </section>
 
@@ -107,15 +107,17 @@ export default function AuditPage() {
           {sent ? (
             /* ── Confirmation + Calendly ── */
             <div style={{ background: "#FFFFFF", border: "1px solid #EDE8FC", borderRadius: 24, padding: "clamp(28px, 5vw, 48px)", textAlign: "center", boxShadow: "0 24px 80px rgba(108,60,225,0.10)" }}>
-              <div style={{ fontSize: 48, marginBottom: 16 }} aria-hidden="true">✅</div>
+              <div aria-hidden="true" style={{ width: 56, height: 56, borderRadius: "50%", background: "#E0F7EF", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 16px" }}>
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="#1FA470" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              </div>
               <h2 style={{ fontFamily: "var(--font-texgyre)", fontWeight: 800, fontSize: "clamp(22px, 3vw, 30px)", color: "#16113A", marginBottom: 12 }}>
-                Demande bien reçue !
+                Demande reçue
               </h2>
 
               {CALENDLY_URL ? (
                 <>
                   <p style={{ fontFamily: "var(--font-poppins)", fontSize: 15, color: "#6B6B8A", lineHeight: "165%", marginBottom: 24 }}>
-                    Dernière étape : choisissez le créneau qui vous arrange.
+                    Dernière étape : choisissez votre créneau.
                   </p>
                   {/* Intégration Calendly */}
                   <iframe
@@ -126,8 +128,8 @@ export default function AuditPage() {
                 </>
               ) : (
                 <p style={{ fontFamily: "var(--font-poppins)", fontSize: 15, color: "#6B6B8A", lineHeight: "165%", margin: 0 }}>
-                  On vous recontacte sous 24h ouvrées pour fixer le créneau de votre audit.
-                  Vous recevrez un lien pour choisir l&apos;horaire qui vous arrange.
+                  Nous vous recontactons sous 24h ouvrées pour fixer la date de votre audit.
+                  Vous recevrez un lien pour choisir votre horaire.
                 </p>
               )}
             </div>
@@ -140,18 +142,18 @@ export default function AuditPage() {
             >
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 18 }}>
                 <div>
-                  <label htmlFor="audit-nom" style={labelStyle}>Votre nom *</label>
+                  <label htmlFor="audit-nom" style={labelStyle}>Nom et prénom *</label>
                   <input id="audit-nom" name="nom" type="text" required maxLength={100} autoComplete="name" placeholder="Prénom Nom" style={inputStyle} />
                 </div>
                 <div>
-                  <label htmlFor="audit-entreprise" style={labelStyle}>Votre entreprise *</label>
+                  <label htmlFor="audit-entreprise" style={labelStyle}>Entreprise *</label>
                   <input id="audit-entreprise" name="entreprise" type="text" required maxLength={120} autoComplete="organization" placeholder="Nom de l'entreprise" style={inputStyle} />
                 </div>
               </div>
 
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 18 }}>
                 <div>
-                  <label htmlFor="audit-email" style={labelStyle}>Email professionnel *</label>
+                  <label htmlFor="audit-email" style={labelStyle}>E-mail professionnel *</label>
                   <input
                     id="audit-email" name="email" type="email" required maxLength={254} autoComplete="email"
                     placeholder="votre@entreprise.fr"
@@ -171,23 +173,23 @@ export default function AuditPage() {
               </div>
 
               <div>
-                <label htmlFor="audit-taille" style={labelStyle}>Taille de l&apos;entreprise *</label>
+                <label htmlFor="audit-taille" style={labelStyle}>Effectif *</label>
                 <select id="audit-taille" name="taille" required defaultValue="" style={{ ...inputStyle, appearance: "auto" }}>
-                  <option value="" disabled>Choisir…</option>
+                  <option value="" disabled>Sélectionner…</option>
                   {TAILLES.map((t) => <option key={t} value={t}>{t}</option>)}
                 </select>
               </div>
 
               <div>
-                <label htmlFor="audit-outils" style={labelStyle}>Vos outils actuels</label>
+                <label htmlFor="audit-outils" style={labelStyle}>Outils utilisés</label>
                 <input id="audit-outils" name="outils" type="text" maxLength={300} placeholder="Ex. : Gmail, HubSpot, Pennylane, Excel…" style={inputStyle} />
               </div>
 
               <div>
-                <label htmlFor="audit-demande" style={labelStyle}>Votre demande *</label>
+                <label htmlFor="audit-demande" style={labelStyle}>Votre besoin *</label>
                 <textarea
                   id="audit-demande" name="demande" rows={5} required maxLength={3000}
-                  placeholder="Qu'est-ce qui vous coûte le plus de temps aujourd'hui ? Relances, devis, mails, administratif…"
+                  placeholder="Quelles tâches mobilisent le plus de temps aujourd'hui ? Relances, devis, e-mails, administratif…"
                   style={{ ...inputStyle, resize: "vertical" }}
                 />
               </div>
@@ -196,11 +198,11 @@ export default function AuditPage() {
               <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: "none" }} />
 
               <LiquidButton type="submit" variant="primary" disabled={sending} style={{ width: "100%", fontSize: 16, padding: "16px 24px", marginTop: 4, opacity: sending ? 0.7 : 1 }}>
-                {sending ? "Envoi en cours…" : <>Envoyer ma demande d&apos;audit</>}
+                {sending ? "Envoi en cours…" : "Envoyer la demande"}
               </LiquidButton>
               {sendError && (
                 <p role="alert" style={{ fontFamily: "var(--font-poppins)", fontSize: 13.5, color: "#E5484D", textAlign: "center", margin: 0, lineHeight: "160%" }}>
-                  L&apos;envoi n&apos;a pas abouti. Réessayez dans un instant ou écrivez-nous à{" "}
+                  L&apos;envoi n&apos;a pas abouti. Veuillez réessayer dans quelques instants ou nous écrire à{" "}
                   <a href={`mailto:${CONTACT_EMAIL}`} style={{ color: "#E5484D", fontWeight: 600 }}>{CONTACT_EMAIL}</a>.
                 </p>
               )}
