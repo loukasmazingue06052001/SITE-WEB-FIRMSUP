@@ -22,7 +22,6 @@ const PAGES = [
   ["/tarifs", "Tarifs (page /tarifs)"],
   ["/audit", "L'audit (page /audit)"],
   ["/about", "À propos (page /about)"],
-  ["/demo", "Démo (page /demo)"],
   ["/contact", "Contact (page /contact)"],
 ]
 

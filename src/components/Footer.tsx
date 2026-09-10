@@ -3,7 +3,7 @@
 const navCols = [
   { heading: 'Produit',     links: [{ label: 'Solution', href: '/produits' }, { label: 'Comment ça marche', href: '/comment-ca-marche' }, { label: 'Ce que ça vous rapporte', href: '/ce-que-ca-vous-rapporte' }, { label: 'Tarifs', href: '/tarifs' }] },
   { heading: 'Coordonnées', links: [{ label: 'À propos', href: '/about' }, { label: 'Contact', href: '/contact' }, { label: 'firmsupfrance@gmail.com', href: 'mailto:firmsupfrance@gmail.com' }] },
-  { heading: 'Ressources',  links: [{ label: 'FAQ', href: '/faq' }, { label: 'Démo', href: '/demo' }, { label: 'Support', href: '/contact' }] },
+  { heading: 'Ressources',  links: [{ label: 'FAQ', href: '/faq' }, { label: 'Support', href: '/contact' }] },
   { heading: 'Légal',       links: [{ label: 'Politique de confidentialité', href: '/politique-de-confidentialite' }, { label: 'CGU', href: '/cgu' }, { label: 'Mentions légales', href: '/mentions-legales' }] },
 ]
 
