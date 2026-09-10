@@ -4,7 +4,7 @@ import { useState } from "react"
 import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
 import { LiquidButton } from "@/components/ui/liquid-button"
-import { CONTACT_EMAIL, formFields, sendForm } from "@/lib/web3forms"
+import { CONTACT_EMAIL, formFields, sendForm } from "@/lib/forms"
 
 /* ═══════════════════════════════════════════════════════════
    RÉSERVATION D'AUDIT - le client laisse ses informations et

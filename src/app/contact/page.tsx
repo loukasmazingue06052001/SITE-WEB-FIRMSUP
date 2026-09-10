@@ -5,7 +5,7 @@ import Navbar from "@/components/Navbar"
 import { HeroSection } from "@/components/ui/hero-section"
 import { LiquidButton } from "@/components/ui/liquid-button"
 import Footer from "@/components/Footer"
-import { CONTACT_EMAIL, formFields, sendForm } from "@/lib/web3forms"
+import { CONTACT_EMAIL, formFields, sendForm } from "@/lib/forms"
 
 const CONTACT_IMAGES = [
   { src: "/images/hero-slider-1.webp", alt: "Équipe Firmsup" },
@@ -85,7 +85,6 @@ export default function ContactPage() {
 
                 <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                   <label htmlFor="subject" style={{ fontFamily: "var(--font-poppins)", fontSize: 13, color: "#6B6B8A", fontWeight: 500 }}>Sujet</label>
-                  {/* name="sujet" et non "subject" : ce champ est réservé par Web3Forms à l'objet de l'email */}
                   <select id="subject" name="sujet" style={{ background: "#FFFFFF", border: "1px solid #E2DFF5", borderRadius: 12, padding: "12px 16px", color: "#16113A", fontFamily: "var(--font-poppins)", fontSize: 14, outline: "none" }}>
                     <option value="">Choisir un sujet</option>
                     <option value="Demande de démo">Demande de démo</option>
