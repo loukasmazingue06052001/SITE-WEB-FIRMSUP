@@ -17,15 +17,15 @@ const PRIX_MENSUEL: number | null = null; // ex: 2500 → affiche le ROI. null �
 
 // Heures récupérées par semaine, par collaborateur concerné, pour chaque système
 const SYSTEMES = [
-  { id: "triage",     nom: "Triage de mails",           h: 0.9, vente: true  },
-  { id: "mine",       nom: "La Mine d'or",              h: 0.2, vente: false },
-  { id: "relance",    nom: "Relance intelligente",      h: 0.4, vente: true  },
-  { id: "devis",      nom: "Devis & relance",           h: 0.6, vente: true  },
-  { id: "onboarding", nom: "Onboarding & fidélisation", h: 0.3, vente: false },
-  { id: "impayes",    nom: "Relance des impayés",       h: 0.5, vente: false },
-  { id: "support",    nom: "Support intelligent",       h: 0.8, vente: false },
-  { id: "backoffice", nom: "Back-office invisible",     h: 1.2, vente: false },
-  { id: "reporting",  nom: "Reporting interne",         h: 0.4, vente: false },
+  { id: "triage",     nom: "Tri des e-mails",             h: 0.9, vente: true  },
+  { id: "mine",       nom: "La Mine d'or",                h: 0.2, vente: false },
+  { id: "relance",    nom: "Relance des prospects",       h: 0.4, vente: true  },
+  { id: "devis",      nom: "Devis et relance",            h: 0.6, vente: true  },
+  { id: "onboarding", nom: "Accueil et fidélisation",     h: 0.3, vente: false },
+  { id: "impayes",    nom: "Relance des impayés",         h: 0.5, vente: false },
+  { id: "support",    nom: "Assistance client",           h: 0.8, vente: false },
+  { id: "backoffice", nom: "Traitement des documents",    h: 1.2, vente: false },
+  { id: "reporting",  nom: "Synthèse d'activité",         h: 0.4, vente: false },
 ];
 
 const DELAIS = [
@@ -43,6 +43,10 @@ const RELANCES = [
 
 const euro = (n: number) =>
   new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(n);
+
+// Une décimale, virgule française : 2,7 et non 2.7
+const decimal = (n: number) =>
+  n.toLocaleString("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
 export default function SimulateurGain() {
   const [effectif, setEffectif] = useState(35);
@@ -106,11 +110,11 @@ export default function SimulateurGain() {
           SIMULATEUR
         </p>
         <h2 className="fs-display text-center text-3xl md:text-5xl leading-[1.05] mb-4">
-          Combien vous coûte<br />votre back-office ?
+          Combien vous coûtent<br />vos tâches administratives ?
         </h2>
         <p className="text-center text-[#16113A]/60 max-w-xl mx-auto mb-10 md:mb-14">
-          Six réglages, trente secondes. Vous voyez ce que vous payez aujourd&apos;hui
-          pour du travail qu&apos;une machine fait mieux.
+          Quelques réglages suffisent pour estimer ce que vous coûtent aujourd&apos;hui
+          des tâches qui peuvent être automatisées.
         </p>
 
         <div className="grid lg:grid-cols-[1fr_400px] gap-6 items-start">
@@ -125,7 +129,7 @@ export default function SimulateurGain() {
             />
 
             <Slider
-              label="Combien touchent à l'administratif, au commercial ou au support ?"
+              label="Combien de personnes interviennent sur l'administratif, le commercial ou l'assistance client ?"
               valeur={`${concernes} personne${concernes > 1 ? "s" : ""}`}
               min={1} max={effectif} step={1} value={concernes}
               onChange={setConcernes}
@@ -142,19 +146,19 @@ export default function SimulateurGain() {
             />
 
             <Choix
-              label="Aujourd'hui, en combien de temps répondez-vous à un nouveau lead ?"
+              label="En combien de temps répondez-vous aujourd'hui à un nouveau prospect ?"
               options={DELAIS} value={delai} onChange={setDelai}
             />
 
             <Choix
-              label="Combien de relances par affaire, en moyenne ?"
+              label="Combien de relances effectuez-vous par affaire, en moyenne ?"
               options={RELANCES} value={relances} onChange={setRelances}
             />
 
             <div>
-              <p className="text-sm font-bold mb-1">L&apos;impact des 9 systèmes</p>
+              <p className="text-sm font-bold mb-1">La contribution de chaque système</p>
               <p className="text-xs text-[#16113A]/50 mb-3">
-                Les 9 sont inclus dans l&apos;offre. Décochez-en pour isoler la part de chacun dans votre gain.
+                Les 9 systèmes sont inclus dans l&apos;offre. Décochez-en un pour mesurer sa part dans le gain.
               </p>
               <div className="flex flex-wrap gap-2">
                 {SYSTEMES.map((s) => {
@@ -202,15 +206,15 @@ export default function SimulateurGain() {
                 <Ligne
                   titre="Temps rendu aux équipes"
                   valeur={euro(Math.round(r.valeurTemps / 100) * 100)}
-                  detail={`${r.heures.toFixed(0)} h/semaine · ${r.etp.toFixed(1)} temps plein${r.etp >= 2 ? "s" : ""}`}
+                  detail={`${r.heures.toFixed(0)} h/semaine · ${decimal(r.etp)} ${r.etp >= 2 ? "équivalents" : "équivalent"} temps plein`}
                 />
                 <Ligne
                   titre="Chiffre d'affaires récupéré"
                   valeur={euro(Math.round(r.gainCa / 100) * 100)}
                   detail={
                     r.pctCa > 0
-                      ? `+${r.pctCa.toFixed(1)} % de CA, sans publicité`
-                      : "Cochez un système commercial"
+                      ? `+${decimal(r.pctCa)} % de chiffre d'affaires, sans publicité`
+                      : "Sélectionnez au moins un système commercial"
                   }
                 />
               </div>
@@ -225,16 +229,16 @@ export default function SimulateurGain() {
               )}
 
               <p className="text-white/40 text-xs leading-relaxed mb-6">
-                Estimation basée sur un coût employeur de {COUT_HORAIRE_CHARGE} € de l&apos;heure
-                et sur les moyennes constatées. Le temps de direction n&apos;est pas compté.
-                Votre chiffre réel, on le mesure à l&apos;audit.
+                Estimation fondée sur un coût employeur de {COUT_HORAIRE_CHARGE} € de l&apos;heure
+                et sur des moyennes constatées, hors temps de direction.
+                Votre chiffre réel est mesuré lors de l&apos;audit.
               </p>
 
               <a
                 href="/audit"
                 className="block w-full bg-[#2ECC8A] text-[#16113A] text-center font-bold rounded-2xl py-4 hover:brightness-105 transition"
               >
-                Connaître mon chiffre exact →
+                Réserver un audit
               </a>
               <p className="text-center text-white/40 text-xs mt-3">
                 30 minutes, sans engagement.
