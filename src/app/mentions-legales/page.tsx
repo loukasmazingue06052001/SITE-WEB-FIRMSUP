@@ -11,7 +11,7 @@ export default function MentionsLegalesPage() {
     <LegalPage
       eyebrow="Légal"
       title="Mentions légales"
-      updated="18 juillet 2026"
+      updated="10 septembre 2026"
       sections={[
         {
           heading: "Éditeur du site",
@@ -32,7 +32,7 @@ export default function MentionsLegalesPage() {
           heading: "Hébergement",
           paragraphs: [
             "Le Site est hébergé par [nom de l'hébergeur - À compléter], [adresse - À compléter].",
-            "Les données collectées via le Site sont hébergées au sein de l'Union européenne.",
+            "Les données collectées via le Site sont traitées par les prestataires listés dans la Politique de confidentialité, qui précise leur localisation.",
           ],
         },
         {

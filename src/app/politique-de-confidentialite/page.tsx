@@ -3,7 +3,7 @@ import { pageMetadata } from "@/lib/metadata"
 
 export const metadata = pageMetadata(
   "Politique de confidentialité - Firmsup",
-  "Comment Firmsup collecte, utilise et protège vos données personnelles. RGPD, hébergement européen, vos droits.",
+  "Comment Firmsup collecte, utilise et protège vos données personnelles. RGPD, prestataires, vos droits.",
 )
 
 export default function PolitiqueConfidentialitePage() {
@@ -11,8 +11,8 @@ export default function PolitiqueConfidentialitePage() {
     <LegalPage
       eyebrow="Légal"
       title="Politique de confidentialité"
-      updated="18 juillet 2026"
-      intro="Chez Firmsup, la règle est simple : vos données restent vos données. Elles sont hébergées en Europe, ne sont jamais revendues et ne servent qu'à ce pour quoi vous nous les avez confiées. Cette page détaille ce qu'on collecte, pourquoi, et vos droits."
+      updated="10 septembre 2026"
+      intro="Vos données vous appartiennent. Elles ne sont jamais revendues et ne servent qu'aux finalités pour lesquelles vous nous les avez confiées. Cette page détaille les données collectées, leur utilisation, les prestataires qui les traitent et vos droits."
       sections={[
         {
           heading: "Responsable de traitement",
@@ -28,7 +28,8 @@ export default function PolitiqueConfidentialitePage() {
           ],
           list: [
             "Demande d'audit : nom, entreprise, email professionnel, téléphone (facultatif), taille de l'entreprise, outils utilisés, description de votre demande.",
-            "Formulaire de contact : nom, email, sujet, message.",
+            "Formulaire de contact : nom, e-mail, objet, message.",
+            "Assistant FAQ : les questions saisies et les réponses de la conversation en cours. Aucune information personnelle n'est demandée ; merci de ne pas en saisir.",
           ],
         },
         {
@@ -37,7 +38,7 @@ export default function PolitiqueConfidentialitePage() {
             "Ces données servent exclusivement à :",
           ],
           list: [
-            "répondre à votre demande d'audit ou de contact et préparer l'échange (mesures précontractuelles, art. 6.1.b RGPD) ;",
+            "répondre à votre demande d'audit ou de contact, ou à vos questions posées à l'assistant FAQ, et préparer l'échange (mesures précontractuelles, art. 6.1.b RGPD) ;",
             "assurer le suivi de la relation commerciale si vous devenez client (exécution du contrat) ;",
             "répondre à nos obligations légales le cas échéant.",
           ],
@@ -45,20 +46,34 @@ export default function PolitiqueConfidentialitePage() {
         {
           heading: "Ce que nous ne faisons pas",
           paragraphs: [
-            "Nous ne revendons pas vos données. Nous ne les louons pas. Nous ne les utilisons pas pour de la publicité. Elles ne transitent pas par des serveurs situés hors de l'Union européenne et ne font l'objet d'aucun transfert hors UE.",
+            "Nous ne revendons pas vos données. Nous ne les louons pas. Nous ne les utilisons pas pour de la publicité.",
           ],
         },
         {
           heading: "Durées de conservation",
           paragraphs: [
             "Les données issues d'une demande d'audit ou de contact sont conservées 3 ans à compter du dernier échange, puis supprimées. Pour les clients, les durées sont définies contractuellement dans le DPA, avec vous.",
+            "Les conversations avec l'assistant FAQ ne sont pas conservées par Firmsup. Anthropic, qui génère les réponses, supprime les échanges sous 30 jours.",
           ],
         },
         {
           heading: "Destinataires et sous-traitants",
           paragraphs: [
-            "Les données sont accessibles aux seules personnes habilitées de Firmsup. Elles peuvent transiter par nos prestataires techniques strictement nécessaires au service : hébergeur du Site ([À compléter]) et, pour la prise de rendez-vous, l'outil de planification Calendly. Chaque prestataire est soumis à des engagements de confidentialité et de conformité RGPD.",
-            "Sur demande, nous vous fournissons la liste précise des outils utilisés et leur localisation d'hébergement.",
+            "Les données sont accessibles aux seules personnes habilitées de Firmsup. Elles sont traitées par les prestataires techniques strictement nécessaires au service :",
+          ],
+          list: [
+            "Hébergeur du Site : [À compléter].",
+            "Form.taxi (wrkt*biz, Autriche) : transmission par e-mail des formulaires d'audit et de contact. Serveurs en Allemagne ; e-mails envoyés par Mailjet, dont les centres de données sont situés en Allemagne et en Belgique. Conservation d'un an au maximum.",
+            "Calendly (Calendly LLC, États-Unis) : prise de rendez-vous pour l'audit.",
+            "Google (messagerie Gmail, États-Unis) : réception de vos demandes.",
+            "Anthropic (États-Unis) : génération des réponses de l'assistant FAQ.",
+          ],
+        },
+        {
+          heading: "Transferts hors de l'Union européenne",
+          paragraphs: [
+            "Nous privilégions un hébergement européen lorsque c'est possible. Certains prestataires traitent toutefois des données aux États-Unis. Calendly est certifié au titre du Data Privacy Framework UE–États-Unis, reconnu par la Commission européenne comme offrant un niveau de protection adéquat. Pour Google et Anthropic, le mécanisme d'encadrement des transferts est [À compléter].",
+            "Sur demande, nous vous fournissons toute précision sur ces prestataires et leur localisation.",
           ],
         },
         {

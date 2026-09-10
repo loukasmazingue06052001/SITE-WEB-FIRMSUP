@@ -68,7 +68,7 @@ export default function LegalPage({ eyebrow, title, updated, intro, sections }: 
             ))}
 
             <p style={{ fontFamily: "var(--font-poppins)", fontSize: 13.5, color: "rgba(22,17,58,0.45)", borderTop: "1px solid #EDE8FC", paddingTop: 20, margin: 0 }}>
-              Une question sur ce document ? Écrivez-nous :{" "}
+              Pour toute question sur ce document :{" "}
               <a href="mailto:firmsupfrance@gmail.com" style={{ color: "#6C3CE1", fontWeight: 600 }}>firmsupfrance@gmail.com</a>
             </p>
           </div>

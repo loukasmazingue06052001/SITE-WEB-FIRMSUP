@@ -11,7 +11,7 @@ export default function CguPage() {
     <LegalPage
       eyebrow="Légal"
       title="Conditions générales d'utilisation"
-      updated="18 juillet 2026"
+      updated="10 septembre 2026"
       intro="Les présentes conditions générales d'utilisation (CGU) encadrent l'accès et l'usage du site firmsup.io. En naviguant sur le Site, vous les acceptez sans réserve."
       sections={[
         {
@@ -30,7 +30,7 @@ export default function CguPage() {
         {
           heading: "Services présentés",
           paragraphs: [
-            "Firmsup installe et pilote 9 systèmes d'automatisation, centralisés sur un socle unique, qui se branchent sur les outils existants de l'entreprise cliente.",
+            "Firmsup met en place et assure le suivi de 9 systèmes d'automatisation, reliés à un même socle et connectés aux outils existants de l'entreprise cliente.",
             "L'offre est présentée à titre indicatif sur le Site : mise en place à partir de 1 000 € HT et abonnement mensuel établi sur devis, communiqués à l'issue de l'audit et avant toute signature, avec un engagement de 12 mois. Les conditions précises - premier mois de test de 30 jours, garantie de résultat à 90 jours, réversibilité - sont détaillées dans le contrat de prestation.",
           ],
         },
@@ -61,7 +61,7 @@ export default function CguPage() {
         {
           heading: "Données personnelles",
           paragraphs: [
-            "Les données transmises via les formulaires du Site sont traitées conformément à notre Politique de confidentialité, accessible depuis le pied de page. Elles sont hébergées dans l'Union européenne et ne sont jamais revendues.",
+            "Les données transmises via les formulaires et l'assistant FAQ du Site sont traitées conformément au RGPD et à notre Politique de confidentialité, accessible depuis le pied de page. Elles ne sont jamais revendues. La Politique de confidentialité liste les prestataires qui les traitent et leur localisation ; un hébergement européen est privilégié lorsque c'est possible.",
           ],
         },
         {
