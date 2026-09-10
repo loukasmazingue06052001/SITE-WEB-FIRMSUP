@@ -1,8 +1,8 @@
 import { pageMetadata } from "@/lib/metadata"
 
 export const metadata = pageMetadata(
-  "Les 9 systèmes IA - Firmsup",
-  "Triage des mails, qualification des leads, devis, relances, support, reporting : 9 systèmes IA qui travaillent à votre place, 24h/24.",
+  "Les 9 systèmes - Firmsup",
+  "Tri des e-mails, qualification des prospects, devis, relances, assistance, synthèse d'activité : 9 systèmes qui fonctionnent 24h/24.",
 )
 
 export default function Layout({ children }: { children: React.ReactNode }) {
