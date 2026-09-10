@@ -1,26 +1,332 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  /* Firmsup brand colors */
+  --color-jam-black: #16113A;
+  --color-jam-secondary: #1c1750;
+  --color-jam-orange: #6C3CE1;
+  --color-jam-blue: #2ECC8A;
+  --color-jam-stroke: #2d2560;
+
+  /* Firmsup extended palette */
+  --color-firmsup-violet: #6C3CE1;
+  --color-firmsup-green: #2ECC8A;
+  --color-firmsup-deep: #4A22B0;
+  --color-firmsup-night: #16113A;
+  --color-firmsup-pale: #EDE8FC;
+  --color-firmsup-green-pale: #E0F7EF;
+  --color-firmsup-lavender: #F6F5FC;
+
+  /* Base palette */
+  --color-base-50: #fafafa;
+  --color-base-100: #f5f5f5;
+  --color-base-200: #e5e5e5;
+  --color-base-300: #d4d4d4;
+  --color-base-400: #a3a3a3;
+  --color-base-500: #737373;
+  --color-base-600: #525252;
+  --color-base-700: #404040;
+  --color-base-800: #262626;
+  --color-base-900: #171717;
+  --color-base-950: #080808;
+
+  /* Fonts */
+  --font-poppins: var(--font-poppins);
+  --font-texgyre: var(--font-texgyre);
+  --font-heading: var(--font-texgyre);
+  --font-sans: var(--font-poppins);
+
+  /* shadcn mappings */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-input: var(--input);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --background: #F6F5FC;
+  --foreground: #16113A;
+  --card: #FFFFFF;
+  --card-foreground: #16113A;
+  --popover: #FFFFFF;
+  --popover-foreground: #16113A;
+  --primary: #6C3CE1;
+  --primary-foreground: #ffffff;
+  --secondary: #F6F5FC;
+  --secondary-foreground: #16113A;
+  --muted: #F6F5FC;
+  --muted-foreground: #6B6B8A;
+  --accent: #2ECC8A;
+  --accent-foreground: #16113A;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #E2DFF5;
+  --input: #F6F5FC;
+  --ring: #6C3CE1;
+  --radius: 0.625rem;
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #16113A;
+  --sidebar-primary: #6C3CE1;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #F6F5FC;
+  --sidebar-accent-foreground: #16113A;
+  --sidebar-border: #E2DFF5;
+  --sidebar-ring: #6C3CE1;
+}
+
+/* ── Global keyframe animations ── */
+
+@keyframes marqueeLeft {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marqueeRight {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes moveUp {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+
+@keyframes moveDown {
+  0% { transform: translateY(-50%); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes sineFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+/* ── Hero: circle slider ── */
+
+.hero-circle-slide {
+  position: absolute;
+  width: clamp(80px, 10vw, 180px);
+  aspect-ratio: 1 / 1;
+  overflow: visible;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: clamp(240px, 30vw, 540px);
+  transition: transform 1s ease;
+}
+
+.hero-slide-image {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: clamp(12px, 1.66vw, 28px);
+  z-index: 10;
+  backface-visibility: hidden;
+}
+
+/* ── Hero: elliptical orbit ── */
+
+@keyframes x-sm { 0%,100% { transform: translateX( 220px); } 50% { transform: translateX(-220px); } }
+@keyframes x-md { 0%,100% { transform: translateX( 370px); } 50% { transform: translateX(-370px); } }
+@keyframes x-lg { 0%,100% { transform: translateX( 500px); } 50% { transform: translateX(-500px); } }
+
+@keyframes y-sm-cw  { 0%,50%,100% { transform: translateY(    0); } 25% { transform: translateY( 90px); } 75% { transform: translateY(-90px);  } }
+@keyframes y-sm-ccw { 0%,50%,100% { transform: translateY(    0); } 25% { transform: translateY(-90px); } 75% { transform: translateY( 90px);  } }
+@keyframes y-md-cw  { 0%,50%,100% { transform: translateY(    0); } 25% { transform: translateY(145px); } 75% { transform: translateY(-145px); } }
+@keyframes y-md-ccw { 0%,50%,100% { transform: translateY(    0); } 25% { transform: translateY(-145px);} 75% { transform: translateY( 145px); } }
+@keyframes y-lg-cw  { 0%,50%,100% { transform: translateY(    0); } 25% { transform: translateY(190px); } 75% { transform: translateY(-190px); } }
+@keyframes y-lg-ccw { 0%,50%,100% { transform: translateY(    0); } 25% { transform: translateY(-190px);} 75% { transform: translateY( 190px); } }
+
+.oval-x-sm  { animation-name: x-sm;     animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+.oval-x-md  { animation-name: x-md;     animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+.oval-x-lg  { animation-name: x-lg;     animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+.oval-y-sm-cw  { animation-name: y-sm-cw;  animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+.oval-y-sm-ccw { animation-name: y-sm-ccw; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+.oval-y-md-cw  { animation-name: y-md-cw;  animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+.oval-y-md-ccw { animation-name: y-md-ccw; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+.oval-y-lg-cw  { animation-name: y-lg-cw;  animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+.oval-y-lg-ccw { animation-name: y-lg-ccw; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+
+/* ── AnimatedLayerButton spin animation ── */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+  animation: spin-slow 5s linear infinite;
+}
+
+/* ── Background decorative spin ── */
+@keyframes spin-bg {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(360deg); }
+}
+.animate-spin-bg {
+  animation: spin-bg 40s linear infinite;
+}
+
+/* ── 3D transform utilities ── */
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+.perspective-1000 {
+  perspective: 1000px;
+}
+.perspective-1500 {
+  perspective: 1500px;
+}
+
+/* ── Utility classes ── */
+
+.font-heading {
+  font-family: var(--font-texgyre), Arial, sans-serif;
+}
+
+.font-body {
+  font-family: var(--font-poppins), sans-serif;
+}
+
+.animate-marquee-left {
+  animation: marqueeLeft linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marqueeRight linear infinite;
+}
+
+.animate-move-up {
+  animation: moveUp 40s linear infinite;
+}
+
+.animate-move-down {
+  animation: moveDown 40s linear infinite;
+}
+
+/* ── Button animations ── */
+.jj-btn {
+  cursor: pointer;
+  transition: transform 0.25s ease, filter 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.jj-btn:hover {
+  transform: scale(1.05);
+  filter: brightness(1.12);
+}
+.jj-btn:active {
+  transform: scale(0.97) !important;
+  transition-duration: 0.1s !important;
+}
+.jj-btn-glow-white:hover {
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.22);
+}
+.jj-btn-glow-orange:hover {
+  box-shadow: 0 0 22px rgba(108, 60, 225, 0.5);
+}
+.jj-btn-glow-lift:hover {
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* ── Unlock button pulse ── */
+@keyframes unlock-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0.25); }
+  50%       { box-shadow: 0 0 0 12px rgba(255,255,255,0); }
+}
+.unlock-pulse {
+  animation: unlock-pulse 2s ease-in-out infinite;
+}
+
+/* ── Hide scrollbar ── */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: var(--font-poppins), sans-serif;
+    background-color: #F6F5FC;
+    color: #16113A;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-texgyre), Arial, sans-serif;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ── Accessibilité : focus visible cohérent avec la charte ── */
+:focus-visible {
+  outline: 2px solid #6C3CE1;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ── Sélection de texte aux couleurs de la marque ── */
+::selection {
+  background: #6C3CE1;
+  color: #ffffff;
+}
+
+/* ── Respecte les préférences de mouvement réduit ── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
