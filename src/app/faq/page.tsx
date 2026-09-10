@@ -7,7 +7,7 @@ import { LiquidButton } from "@/components/ui/liquid-button"
 import { CATEGORIES } from "@/content/faq"
 
 /* ═══════════════════════════════════════════════════════════
-   FAQ - 6 catégories, accordéon accessible, ancres par question
+   FAQ - 7 thèmes, accordéon accessible, ancres par question
    Chaque question est adressable : /faq#<slug>
    ═══════════════════════════════════════════════════════════ */
 
@@ -28,9 +28,10 @@ const FAQ_JSONLD = {
 }
 
 const FILTER_LABELS: Record<string, string> = {
-  fonctionnement: "Fonctionnement",
+  offre: "L'offre",
+  "mise-en-place": "Mise en place",
   outils: "Vos outils",
-  confiance: "Confiance",
+  donnees: "Données",
   equipes: "Vos équipes",
   resultats: "Résultats",
   tarifs: "Tarifs",
@@ -38,7 +39,7 @@ const FILTER_LABELS: Record<string, string> = {
 
 export default function FaqPage() {
   const listRef = useRef<HTMLDivElement>(null)
-  const [activeCat, setActiveCat] = useState<string>("fonctionnement")
+  const [activeCat, setActiveCat] = useState<string>("offre")
 
   /* Question adressable par URL : ouvre le <details> ciblé par le hash */
   useEffect(() => {
@@ -101,12 +102,12 @@ export default function FaqPage() {
             FAQ
           </p>
           <h1 style={{ fontFamily: "var(--font-texgyre)", fontWeight: 800, fontSize: "clamp(30px, 4.2vw, 56px)", color: "#16113A", lineHeight: "110%", marginBottom: 20 }}>
-            Les questions qu&apos;on<br />nous pose vraiment
+            Questions<br />fréquentes
           </h1>
           <p style={{ fontFamily: "var(--font-poppins)", fontSize: "clamp(14.5px, 1.5vw, 16px)", color: "#6B6B8A", lineHeight: "170%", maxWidth: 520, margin: "0 auto" }}>
-            Y compris celles qui fâchent. Si la vôtre n&apos;y est pas,{" "}
+            Les réponses aux questions que se posent les dirigeants, y compris les plus délicates. Si la vôtre n&apos;y figure pas,{" "}
             <a href="/contact" style={{ color: "#6C3CE1", fontWeight: 600 }}>écrivez-nous</a>
-            {" "}- on répond en moins de 12h.
+            {" "}: nous répondons en moins de 12h.
           </p>
         </section>
 
@@ -160,7 +161,7 @@ export default function FaqPage() {
           })}
         </nav>
 
-        {/* ═══ LES 6 CATÉGORIES ═══ */}
+        {/* ═══ LES 7 THÈMES ═══ */}
         <div ref={listRef} style={{ maxWidth: 860, margin: "0 auto", padding: "clamp(32px, 4vw, 56px) clamp(16px, 5vw, 40px) clamp(48px, 6vw, 72px)" }}>
           <style>{`
             .faq-item summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
@@ -226,13 +227,13 @@ export default function FaqPage() {
         {/* ═══ CTA FINAL ═══ */}
         <section style={{ maxWidth: 720, margin: "0 auto", padding: "0 clamp(16px, 5vw, 40px) clamp(72px, 9vw, 120px)", textAlign: "center" }}>
           <h2 style={{ fontFamily: "var(--font-texgyre)", fontWeight: 800, fontSize: "clamp(26px, 3.4vw, 44px)", color: "#16113A", lineHeight: "112%", marginBottom: 16 }}>
-            Votre question n&apos;y est pas ?
+            Une autre question ?
           </h2>
           <p style={{ fontFamily: "var(--font-poppins)", fontSize: "clamp(14.5px, 1.5vw, 16px)", color: "#6B6B8A", lineHeight: "170%", maxWidth: 480, margin: "0 auto 32px" }}>
-            Posez-la à l&apos;audit. 30 minutes, sans engagement - et on répond aussi aux questions gênantes.
+            Posez-la lors de l&apos;audit : 30 minutes, sans engagement.
           </p>
           <LiquidButton href="/audit" variant="primary" style={{ fontSize: 16, padding: "17px 40px" }}>
-            Réserver mon audit
+            Réserver un audit
           </LiquidButton>
         </section>
 
