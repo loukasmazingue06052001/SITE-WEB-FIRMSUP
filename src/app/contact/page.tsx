@@ -41,12 +41,11 @@ export default function ContactPage() {
         <HeroSection
           title={
             <>
-              On est là pour{" "}
-              <span style={{ color: "#2ECC8A" }}>vous aider</span>
-              {" "}à réussir.
+              Contacter{" "}
+              <span style={{ color: "#2ECC8A" }}>Firmsup</span>
             </>
           }
-          subtitle="Une question sur Firmsup, un besoin de démo ou un partenariat ? Notre équipe vous répond vite. Promis."
+          subtitle="Une question, une demande de démonstration ou de partenariat : notre équipe vous répond dans les meilleurs délais."
           images={CONTACT_IMAGES}
           style={{ paddingTop: 80, background: "#FFFFFF" }}
         />
@@ -66,16 +65,16 @@ export default function ContactPage() {
 
               {sent ? (
                 <div role="status" style={{ padding: 28, background: "#FFFFFF", borderRadius: 20, border: "1px solid #E2DFF5" }}>
-                  <p style={{ fontFamily: "var(--font-texgyre)", fontWeight: 700, fontSize: 20, color: "#16113A", marginBottom: 8 }}>Message bien reçu !</p>
+                  <p style={{ fontFamily: "var(--font-texgyre)", fontWeight: 700, fontSize: 20, color: "#16113A", marginBottom: 8 }}>Message reçu</p>
                   <p style={{ fontFamily: "var(--font-poppins)", fontSize: 15, color: "#6B6B8A", lineHeight: "165%", margin: 0 }}>
-                    Merci. On vous répond au plus vite, à l&apos;adresse email que vous avez indiquée.
+                    Merci. Nous vous répondons dans les meilleurs délais, à l&apos;adresse indiquée.
                   </p>
                 </div>
               ) : (
               <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 16 }}>
                 {[
                   { id: "name", label: "Nom", type: "text", placeholder: "Votre nom", maxLength: 100, autoComplete: "name" },
-                  { id: "email", label: "Email", type: "email", placeholder: "votre@email.com", maxLength: 254, autoComplete: "email" },
+                  { id: "email", label: "E-mail", type: "email", placeholder: "votre@entreprise.fr", maxLength: 254, autoComplete: "email" },
                 ].map(({ id, label, type, placeholder, maxLength, autoComplete }) => (
                   <div key={id} style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                     <label htmlFor={id} style={{ fontFamily: "var(--font-poppins)", fontSize: 13, color: "#6B6B8A", fontWeight: 500 }}>{label}</label>
@@ -84,20 +83,20 @@ export default function ContactPage() {
                 ))}
 
                 <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                  <label htmlFor="subject" style={{ fontFamily: "var(--font-poppins)", fontSize: 13, color: "#6B6B8A", fontWeight: 500 }}>Sujet</label>
+                  <label htmlFor="subject" style={{ fontFamily: "var(--font-poppins)", fontSize: 13, color: "#6B6B8A", fontWeight: 500 }}>Objet</label>
                   <select id="subject" name="sujet" style={{ background: "#FFFFFF", border: "1px solid #E2DFF5", borderRadius: 12, padding: "12px 16px", color: "#16113A", fontFamily: "var(--font-poppins)", fontSize: 14, outline: "none" }}>
-                    <option value="">Choisir un sujet</option>
-                    <option value="Demande de démo">Demande de démo</option>
-                    <option value="Support technique">Support technique</option>
+                    <option value="">Sélectionner un objet</option>
+                    <option value="Demande de démonstration">Demande de démonstration</option>
+                    <option value="Assistance technique">Assistance technique</option>
                     <option value="Partenariat">Partenariat</option>
-                    <option value="Presse & médias">Presse &amp; médias</option>
+                    <option value="Presse et médias">Presse et médias</option>
                     <option value="Autre">Autre</option>
                   </select>
                 </div>
 
                 <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                   <label htmlFor="message" style={{ fontFamily: "var(--font-poppins)", fontSize: 13, color: "#6B6B8A", fontWeight: 500 }}>Message</label>
-                  <textarea id="message" name="message" rows={5} required maxLength={3000} placeholder="Dites-nous comment on peut vous aider…" style={{ background: "#FFFFFF", border: "1px solid #E2DFF5", borderRadius: 12, padding: "12px 16px", color: "#16113A", fontFamily: "var(--font-poppins)", fontSize: 14, outline: "none", resize: "vertical" }} />
+                  <textarea id="message" name="message" rows={5} required maxLength={3000} placeholder="Précisez votre demande…" style={{ background: "#FFFFFF", border: "1px solid #E2DFF5", borderRadius: 12, padding: "12px 16px", color: "#16113A", fontFamily: "var(--font-poppins)", fontSize: 14, outline: "none", resize: "vertical" }} />
                 </div>
 
                 {/* Piège à robots : invisible pour les humains */}
@@ -108,7 +107,7 @@ export default function ContactPage() {
                 </LiquidButton>
                 {sendError && (
                   <p role="alert" style={{ fontFamily: "var(--font-poppins)", fontSize: 13.5, color: "#E5484D", margin: 0, lineHeight: "160%" }}>
-                    L&apos;envoi n&apos;a pas abouti. Réessayez dans un instant ou écrivez-nous à{" "}
+                    L&apos;envoi n&apos;a pas abouti. Veuillez réessayer dans quelques instants ou nous écrire à{" "}
                     <a href={`mailto:${CONTACT_EMAIL}`} style={{ color: "#E5484D", fontWeight: 600 }}>{CONTACT_EMAIL}</a>.
                   </p>
                 )}
@@ -119,13 +118,15 @@ export default function ContactPage() {
             {/* Right - info */}
             <div style={{ display: "flex", flexDirection: "column", gap: 32, paddingTop: 0 }}>
               {[
-                { icon: "✉️", label: "Email", value: "firmsupfrance@gmail.com", href: "mailto:firmsupfrance@gmail.com" },
-                { icon: "🚀", label: "Audit", value: "30 minutes, sans engagement", href: null },
-                { icon: "📍", label: "Basé à", value: "Paris, France", href: null },
+                { icon: <path d="M4 6h16v12H4zM4 7l8 6 8-6" />, label: "E-mail", value: "firmsupfrance@gmail.com", href: "mailto:firmsupfrance@gmail.com" },
+                { icon: <path d="M5 5h14v15H5zM5 10h14M9 3v4M15 3v4" />, label: "Audit", value: "30 minutes, sans engagement", href: null },
+                { icon: <path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" />, label: "Basé à", value: "Paris, France", href: null },
               ].map(({ icon, label, value, href }) => (
                 <div key={label} style={{ display: "flex", gap: 16, alignItems: "flex-start" }}>
-                  <div style={{ width: 44, height: 44, borderRadius: 12, background: "#FFFFFF", border: "1px solid #E2DFF5", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20, flexShrink: 0 }}>
-                    {icon}
+                  <div style={{ width: 44, height: 44, borderRadius: 12, background: "#FFFFFF", border: "1px solid #E2DFF5", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6C3CE1" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      {icon}
+                    </svg>
                   </div>
                   <div>
                     <p style={{ fontFamily: "var(--font-poppins)", fontSize: 12, color: "rgba(22,17,58,0.4)", marginBottom: 4, textTransform: "uppercase", letterSpacing: "0.1em" }}>{label}</p>
@@ -139,8 +140,8 @@ export default function ContactPage() {
               ))}
 
               <div style={{ marginTop: 16, padding: 24, background: "#FFFFFF", borderRadius: 20, border: "1px solid #E2DFF5" }}>
-                <p style={{ fontFamily: "var(--font-texgyre)", fontWeight: 700, fontSize: 18, color: "#16113A", marginBottom: 16 }}>Pourquoi Firmsup ?</p>
-                {["✓ Audit sans engagement", "✓ Interface en français", "✓ Support réactif inclus", "✓ Données hébergées en Europe"].map((item) => (
+                <p style={{ fontFamily: "var(--font-texgyre)", fontWeight: 700, fontSize: 18, color: "#16113A", marginBottom: 16 }}>Pourquoi Firmsup</p>
+                {["✓ Audit sans engagement", "✓ Entreprise française", "✓ Assistance incluse", "✓ Conformité RGPD, hébergement européen privilégié lorsque c'est possible"].map((item) => (
                   <p key={item} style={{ fontFamily: "var(--font-poppins)", fontSize: 14, color: "#6B6B8A", marginBottom: 8, lineHeight: "150%" }}>{item}</p>
                 ))}
               </div>
