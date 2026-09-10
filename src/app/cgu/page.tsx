@@ -1,10 +1,10 @@
-import type { Metadata } from "next"
 import LegalPage from "@/components/LegalPage"
+import { pageMetadata } from "@/lib/metadata"
 
-export const metadata: Metadata = {
-  title: "Conditions générales d'utilisation - Firmsup",
-  description: "CGU du site Firmsup : accès au site, services proposés, responsabilités.",
-}
+export const metadata = pageMetadata(
+  "Conditions générales d'utilisation - Firmsup",
+  "CGU du site Firmsup : accès au site, services proposés, responsabilités.",
+)
 
 export default function CguPage() {
   return (

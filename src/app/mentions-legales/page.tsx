@@ -1,10 +1,10 @@
-import type { Metadata } from "next"
 import LegalPage from "@/components/LegalPage"
+import { pageMetadata } from "@/lib/metadata"
 
-export const metadata: Metadata = {
-  title: "Mentions légales - Firmsup",
-  description: "Mentions légales du site Firmsup : éditeur, hébergeur, propriété intellectuelle.",
-}
+export const metadata = pageMetadata(
+  "Mentions légales - Firmsup",
+  "Mentions légales du site Firmsup : éditeur, hébergeur, propriété intellectuelle.",
+)
 
 export default function MentionsLegalesPage() {
   return (

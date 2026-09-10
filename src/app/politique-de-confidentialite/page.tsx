@@ -1,10 +1,10 @@
-import type { Metadata } from "next"
 import LegalPage from "@/components/LegalPage"
+import { pageMetadata } from "@/lib/metadata"
 
-export const metadata: Metadata = {
-  title: "Politique de confidentialité - Firmsup",
-  description: "Comment Firmsup collecte, utilise et protège vos données personnelles. RGPD, hébergement européen, vos droits.",
-}
+export const metadata = pageMetadata(
+  "Politique de confidentialité - Firmsup",
+  "Comment Firmsup collecte, utilise et protège vos données personnelles. RGPD, hébergement européen, vos droits.",
+)
 
 export default function PolitiqueConfidentialitePage() {
   return (
