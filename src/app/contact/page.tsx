@@ -1,9 +1,11 @@
 "use client"
 
+import { useState } from "react"
 import Navbar from "@/components/Navbar"
 import { HeroSection } from "@/components/ui/hero-section"
 import { LiquidButton } from "@/components/ui/liquid-button"
 import Footer from "@/components/Footer"
+import { CONTACT_EMAIL, formFields, sendForm } from "@/lib/web3forms"
 
 const CONTACT_IMAGES = [
   { src: "/images/hero-slider-1.webp", alt: "Équipe Firmsup" },
@@ -16,6 +18,21 @@ const CONTACT_IMAGES = [
 ]
 
 export default function ContactPage() {
+  const [sent, setSent] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [sendError, setSendError] = useState(false)
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    const fields = formFields(e.currentTarget)
+    setSendError(false)
+    setSending(true)
+    const ok = await sendForm(`Contact site Firmsup${fields.sujet ? ` - ${fields.sujet}` : ""}`, fields)
+    setSending(false)
+    if (ok) setSent(true)
+    else setSendError(true)
+  }
+
   return (
     <>
       <Navbar />
@@ -47,38 +64,57 @@ export default function ContactPage() {
                 Envoyez-nous un message
               </h2>
 
-              <form onSubmit={(e) => e.preventDefault()} style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+              {sent ? (
+                <div role="status" style={{ padding: 28, background: "#FFFFFF", borderRadius: 20, border: "1px solid #E2DFF5" }}>
+                  <p style={{ fontFamily: "var(--font-texgyre)", fontWeight: 700, fontSize: 20, color: "#16113A", marginBottom: 8 }}>Message bien reçu !</p>
+                  <p style={{ fontFamily: "var(--font-poppins)", fontSize: 15, color: "#6B6B8A", lineHeight: "165%", margin: 0 }}>
+                    Merci. On vous répond au plus vite, à l&apos;adresse email que vous avez indiquée.
+                  </p>
+                </div>
+              ) : (
+              <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 16 }}>
                 {[
                   { id: "name", label: "Nom", type: "text", placeholder: "Votre nom", maxLength: 100, autoComplete: "name" },
                   { id: "email", label: "Email", type: "email", placeholder: "votre@email.com", maxLength: 254, autoComplete: "email" },
                 ].map(({ id, label, type, placeholder, maxLength, autoComplete }) => (
                   <div key={id} style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                     <label htmlFor={id} style={{ fontFamily: "var(--font-poppins)", fontSize: 13, color: "#6B6B8A", fontWeight: 500 }}>{label}</label>
-                    <input id={id} type={type} placeholder={placeholder} required maxLength={maxLength} autoComplete={autoComplete} style={{ background: "#FFFFFF", border: "1px solid #E2DFF5", borderRadius: 12, padding: "12px 16px", color: "#16113A", fontFamily: "var(--font-poppins)", fontSize: 14, outline: "none" }} />
+                    <input id={id} name={id} type={type} placeholder={placeholder} required maxLength={maxLength} autoComplete={autoComplete} style={{ background: "#FFFFFF", border: "1px solid #E2DFF5", borderRadius: 12, padding: "12px 16px", color: "#16113A", fontFamily: "var(--font-poppins)", fontSize: 14, outline: "none" }} />
                   </div>
                 ))}
 
                 <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                   <label htmlFor="subject" style={{ fontFamily: "var(--font-poppins)", fontSize: 13, color: "#6B6B8A", fontWeight: 500 }}>Sujet</label>
-                  <select id="subject" style={{ background: "#FFFFFF", border: "1px solid #E2DFF5", borderRadius: 12, padding: "12px 16px", color: "#16113A", fontFamily: "var(--font-poppins)", fontSize: 14, outline: "none" }}>
+                  {/* name="sujet" et non "subject" : ce champ est réservé par Web3Forms à l'objet de l'email */}
+                  <select id="subject" name="sujet" style={{ background: "#FFFFFF", border: "1px solid #E2DFF5", borderRadius: 12, padding: "12px 16px", color: "#16113A", fontFamily: "var(--font-poppins)", fontSize: 14, outline: "none" }}>
                     <option value="">Choisir un sujet</option>
-                    <option value="demo">Demande de démo</option>
-                    <option value="support">Support technique</option>
-                    <option value="partner">Partenariat</option>
-                    <option value="press">Presse &amp; médias</option>
-                    <option value="other">Autre</option>
+                    <option value="Demande de démo">Demande de démo</option>
+                    <option value="Support technique">Support technique</option>
+                    <option value="Partenariat">Partenariat</option>
+                    <option value="Presse & médias">Presse &amp; médias</option>
+                    <option value="Autre">Autre</option>
                   </select>
                 </div>
 
                 <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                   <label htmlFor="message" style={{ fontFamily: "var(--font-poppins)", fontSize: 13, color: "#6B6B8A", fontWeight: 500 }}>Message</label>
-                  <textarea id="message" rows={5} required maxLength={3000} placeholder="Dites-nous comment on peut vous aider…" style={{ background: "#FFFFFF", border: "1px solid #E2DFF5", borderRadius: 12, padding: "12px 16px", color: "#16113A", fontFamily: "var(--font-poppins)", fontSize: 14, outline: "none", resize: "vertical" }} />
+                  <textarea id="message" name="message" rows={5} required maxLength={3000} placeholder="Dites-nous comment on peut vous aider…" style={{ background: "#FFFFFF", border: "1px solid #E2DFF5", borderRadius: 12, padding: "12px 16px", color: "#16113A", fontFamily: "var(--font-poppins)", fontSize: 14, outline: "none", resize: "vertical" }} />
                 </div>
 
-                <LiquidButton type="submit" variant="primary" style={{ fontSize: 15, padding: "14px 28px", marginTop: 8 }}>
-                  Envoyer le message
+                {/* Piège à robots : invisible pour les humains */}
+                <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: "none" }} />
+
+                <LiquidButton type="submit" variant="primary" disabled={sending} style={{ fontSize: 15, padding: "14px 28px", marginTop: 8, opacity: sending ? 0.7 : 1 }}>
+                  {sending ? "Envoi en cours…" : "Envoyer le message"}
                 </LiquidButton>
+                {sendError && (
+                  <p role="alert" style={{ fontFamily: "var(--font-poppins)", fontSize: 13.5, color: "#E5484D", margin: 0, lineHeight: "160%" }}>
+                    L&apos;envoi n&apos;a pas abouti. Réessayez dans un instant ou écrivez-nous à{" "}
+                    <a href={`mailto:${CONTACT_EMAIL}`} style={{ color: "#E5484D", fontWeight: 600 }}>{CONTACT_EMAIL}</a>.
+                  </p>
+                )}
               </form>
+              )}
             </div>
 
             {/* Right - info */}

@@ -21,7 +21,7 @@ const securityHeaders = [
       "img-src 'self' data: blob: https://images.unsplash.com",
       "font-src 'self' data:",
       "media-src 'self'",
-      "connect-src 'self'",
+      "connect-src 'self' https://api.web3forms.com", // envoi des formulaires par email (src/lib/web3forms.ts)
       "object-src 'none'",
       "frame-src 'self' https://calendly.com", // embed Calendly (page /audit)
       "base-uri 'self'",

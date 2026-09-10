@@ -4,6 +4,7 @@ import { useState } from "react"
 import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
 import { LiquidButton } from "@/components/ui/liquid-button"
+import { CONTACT_EMAIL, formFields, sendForm } from "@/lib/web3forms"
 
 /* ═══════════════════════════════════════════════════════════
    RÉSERVATION D'AUDIT - le client laisse ses informations et
@@ -15,7 +16,7 @@ import { LiquidButton } from "@/components/ui/liquid-button"
    La CSP autorise déjà https://calendly.com (next.config.ts).
    ═══════════════════════════════════════════════════════════ */
 
-const CALENDLY_URL = "" // ← à renseigner quand le compte Calendly est prêt
+const CALENDLY_URL: string = "" // ← à renseigner quand le compte Calendly est prêt
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
@@ -46,17 +47,37 @@ const labelStyle: React.CSSProperties = {
 
 export default function AuditPage() {
   const [sent, setSent] = useState(false)
+  const [sending, setSending] = useState(false)
   const [error, setError] = useState("")
+  const [sendError, setSendError] = useState(false)
+  const [calendlySrc, setCalendlySrc] = useState(CALENDLY_URL)
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    const data = new FormData(e.currentTarget)
-    const email = String(data.get("email") ?? "").trim().toLowerCase()
+    const form = e.currentTarget
+    const fields = formFields(form)
+    const email = (fields.email ?? "").toLowerCase()
     if (!EMAIL_RE.test(email)) {
       setError("Merci de saisir une adresse email valide.")
       return
     }
     setError("")
+    // noValidate désactive les bulles natives : on vérifie les autres champs obligatoires ici
+    if (!form.reportValidity()) return
+
+    setSendError(false)
+    setSending(true)
+    const ok = await sendForm(`Demande d'audit - ${fields.entreprise}`, { ...fields, email })
+    setSending(false)
+    if (!ok) {
+      setSendError(true)
+      return
+    }
+    // Pré-remplit nom et email dans Calendly pour éviter de les ressaisir
+    if (CALENDLY_URL) {
+      const sep = CALENDLY_URL.includes("?") ? "&" : "?"
+      setCalendlySrc(`${CALENDLY_URL}${sep}name=${encodeURIComponent(fields.nom ?? "")}&email=${encodeURIComponent(email)}`)
+    }
     setSent(true)
     window.scrollTo({ top: 0 })
   }
@@ -98,7 +119,7 @@ export default function AuditPage() {
                   </p>
                   {/* Intégration Calendly */}
                   <iframe
-                    src={CALENDLY_URL}
+                    src={calendlySrc}
                     title="Choisir un créneau pour l'audit"
                     style={{ width: "100%", height: 680, border: "none", borderRadius: 16 }}
                   />
@@ -171,9 +192,18 @@ export default function AuditPage() {
                 />
               </div>
 
-              <LiquidButton type="submit" variant="primary" style={{ width: "100%", fontSize: 16, padding: "16px 24px", marginTop: 4 }}>
-                Envoyer ma demande d&apos;audit
+              {/* Piège à robots : invisible pour les humains */}
+              <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: "none" }} />
+
+              <LiquidButton type="submit" variant="primary" disabled={sending} style={{ width: "100%", fontSize: 16, padding: "16px 24px", marginTop: 4, opacity: sending ? 0.7 : 1 }}>
+                {sending ? "Envoi en cours…" : <>Envoyer ma demande d&apos;audit</>}
               </LiquidButton>
+              {sendError && (
+                <p role="alert" style={{ fontFamily: "var(--font-poppins)", fontSize: 13.5, color: "#E5484D", textAlign: "center", margin: 0, lineHeight: "160%" }}>
+                  L&apos;envoi n&apos;a pas abouti. Réessayez dans un instant ou écrivez-nous à{" "}
+                  <a href={`mailto:${CONTACT_EMAIL}`} style={{ color: "#E5484D", fontWeight: 600 }}>{CONTACT_EMAIL}</a>.
+                </p>
+              )}
               <p style={{ fontFamily: "var(--font-poppins)", fontSize: 12.5, color: "rgba(22,17,58,0.42)", textAlign: "center", margin: 0, lineHeight: "160%" }}>
                 Après validation, vous choisirez votre créneau directement dans notre agenda.
                 Vos informations ne servent qu&apos;à préparer votre audit.
