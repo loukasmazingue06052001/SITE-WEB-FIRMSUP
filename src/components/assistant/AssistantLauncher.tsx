@@ -1,7 +1,6 @@
 "use client"
 
 import { lazy, Suspense, useRef, useState } from "react"
-import type { AssistantLang } from "./AssistantPanel"
 
 /* Bouton discret de l'assistant FAQ. Le panneau et son code ne sont
    chargés qu'au premier clic : aucun impact sur le chargement des pages. */
@@ -10,11 +9,9 @@ const AssistantPanel = lazy(() => import("./AssistantPanel"))
 export default function AssistantLauncher() {
   const [open, setOpen] = useState(false)
   const [loaded, setLoaded] = useState(false)
-  const [lang, setLang] = useState<AssistantLang>("fr")
   const buttonRef = useRef<HTMLButtonElement>(null)
 
   const toggle = () => {
-    setLang(document.documentElement.lang.toLowerCase().startsWith("en") ? "en" : "fr")
     setLoaded(true)
     setOpen((o) => !o)
   }
@@ -24,9 +21,7 @@ export default function AssistantLauncher() {
     buttonRef.current?.focus()
   }
 
-  const label = lang === "en"
-    ? (open ? "Close the FAQ assistant" : "Open the FAQ assistant (AI)")
-    : (open ? "Fermer l'assistant FAQ" : "Ouvrir l'assistant FAQ (IA)")
+  const label = open ? "Fermer l'assistant FAQ" : "Ouvrir l'assistant FAQ (IA)"
 
   return (
     <>
@@ -51,7 +46,7 @@ export default function AssistantLauncher() {
 
       {loaded && (
         <Suspense fallback={null}>
-          <AssistantPanel open={open} lang={lang} onClose={close} />
+          <AssistantPanel open={open} onClose={close} />
         </Suspense>
       )}
 

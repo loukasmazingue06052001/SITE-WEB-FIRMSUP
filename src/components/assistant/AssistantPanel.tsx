@@ -10,8 +10,6 @@ import { CONTACT_EMAIL } from "@/lib/forms"
    disparaît au rechargement de la page.
    ═══════════════════════════════════════════════════════════ */
 
-export type AssistantLang = "fr" | "en"
-
 interface ChatMessage {
   role: "user" | "assistant"
   content: string
@@ -20,38 +18,23 @@ interface ChatMessage {
 
 const MAX_CHARS = 500
 
-const TEXT = {
-  fr: {
-    title: "Assistant Firmsup",
-    badge: "IA",
-    close: "Fermer l'assistant",
-    intro: "Bonjour, je suis l'assistant IA de Firmsup. Je réponds à vos questions à partir des informations de ce site. Merci de ne pas indiquer d'informations personnelles.",
-    suggestions: ["Combien ça coûte ?", "Combien de temps avant que ça tourne ?", "Il faut former mes équipes ?"],
-    label: "Votre question",
-    placeholder: "Posez votre question…",
-    send: "Envoyer",
-    typing: "L'assistant rédige sa réponse…",
-    offline: `Je ne peux pas répondre pour le moment. Écrivez-nous à ${CONTACT_EMAIL}, ou réservez un audit sur /audit.`,
-    write: "Écrire à Firmsup",
-    book: "Réserver un audit",
-    disclaimer: "Réponses générées par une IA à partir du contenu du site.",
-  },
-  en: {
-    title: "Firmsup assistant",
-    badge: "AI",
-    close: "Close the assistant",
-    intro: "Hello, I'm Firmsup's AI assistant. I answer your questions using the information on this website. Please don't share any personal information.",
-    suggestions: ["How much does it cost?", "How long before it's up and running?", "Do my teams need training?"],
-    label: "Your question",
-    placeholder: "Ask your question…",
-    send: "Send",
-    typing: "The assistant is writing…",
-    offline: `I can't answer right now. Email us at ${CONTACT_EMAIL}, or book an audit at /audit.`,
-    write: "Email Firmsup",
-    book: "Book an audit",
-    disclaimer: "AI-generated answers based on the website content.",
-  },
-} as const
+// Site en français uniquement, assistant compris (voir CLAUDE.md)
+const t = {
+  title: "Assistant Firmsup",
+  badge: "IA",
+  close: "Fermer l'assistant",
+  intro: "Bonjour, je suis l'assistant IA de Firmsup. Je réponds à vos questions à partir des informations de ce site. Veuillez ne pas indiquer d'informations personnelles.",
+  // Reprennent mot pour mot des questions de la FAQ (src/content/faq.ts)
+  suggestions: ["Quel est le prix ?", "Quel est le délai de mise en place, et quand voit-on les premiers résultats ?", "Quelle charge de travail le projet représente-t-il pour nos équipes ?"],
+  label: "Votre question",
+  placeholder: "Posez votre question…",
+  send: "Envoyer",
+  typing: "L'assistant rédige sa réponse…",
+  offline: `Je ne peux pas répondre pour le moment. Vous pouvez nous écrire à ${CONTACT_EMAIL} ou réserver un audit sur /audit.`,
+  write: "Écrire à Firmsup",
+  book: "Réserver un audit",
+  disclaimer: "Réponses générées par une IA à partir du contenu du site.",
+}
 
 function escapeRegExp(text: string) {
   return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
@@ -59,7 +42,7 @@ function escapeRegExp(text: string) {
 
 // Rend cliquables les pages du site et l'email de contact cités dans une réponse
 const LINK_RE = new RegExp(
-  `(\\/(?:audit|tarifs|faq|produits|comment-ca-marche|ce-que-ca-vous-rapporte|contact|about|demo)(?![\\w-])|${escapeRegExp(CONTACT_EMAIL)})`,
+  `(\\/(?:audit|tarifs|faq|produits|comment-ca-marche|ce-que-ca-vous-rapporte|contact|about)(?![\\w-])|${escapeRegExp(CONTACT_EMAIL)})`,
   "g",
 )
 
@@ -134,8 +117,7 @@ const STYLES = `
   }
 `
 
-export default function AssistantPanel({ open, lang, onClose }: { open: boolean; lang: AssistantLang; onClose: () => void }) {
-  const t = TEXT[lang]
+export default function AssistantPanel({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [messages, setMessages] = useState<ChatMessage[]>([])
   const [input, setInput] = useState("")
   const [pending, setPending] = useState(false)
@@ -165,7 +147,6 @@ export default function AssistantPanel({ open, lang, onClose }: { open: boolean;
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          lang,
           messages: history.filter((m) => !m.local).map(({ role, content }) => ({ role, content })),
         }),
       })
