@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Outfit, DM_Sans } from "next/font/google";
 import "./globals.css";
 import AnimatedBackground from "@/components/AnimatedBackground";
+import AssistantLauncher from "@/components/assistant/AssistantLauncher";
 
 const syne = Outfit({
   weight: ["400", "600", "700", "800"],
@@ -50,6 +51,7 @@ export default function RootLayout({
       <body className="bg-[#F6F5FC] text-[#16113A] antialiased overflow-x-hidden">
         <AnimatedBackground />
         {children}
+        <AssistantLauncher />
       </body>
     </html>
   );
