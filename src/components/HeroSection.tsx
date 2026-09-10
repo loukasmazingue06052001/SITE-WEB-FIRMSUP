@@ -170,7 +170,7 @@ export default function HeroSection() {
           textTransform: "uppercase",
           marginBottom: 16,
         }}>
-          SaaS B2B · Pour les entreprises
+          Automatisation pour PME
         </p>
 
         <h1
@@ -198,7 +198,7 @@ export default function HeroSection() {
             lineHeight: "160%",
           }}
         >
-          Tout ce dont vous avez besoin pour piloter votre activité sans pression : centralisez les infos, devis, factures, triage des mails, qualification des leads, réponses automatiques, et plus.
+          9 systèmes d&apos;automatisation, mis en place sur vos outils, prennent en charge les devis, les factures, le tri des e-mails, la qualification des prospects et les réponses courantes.
         </p>
 
         <div
@@ -211,12 +211,12 @@ export default function HeroSection() {
           }}
         >
           <LiquidButton href="/audit" variant="primary" style={{ fontSize: 16, padding: "16px 32px" }}>
-            Mon audit
+            Réserver un audit
           </LiquidButton>
         </div>
 
         <p style={{ fontFamily: "var(--font-poppins)", fontSize: 12, color: "rgba(255,255,255,0.35)", marginTop: 12 }}>
-          Entreprise Française à votre service
+          Entreprise française
         </p>
       </div>
 

@@ -5,8 +5,8 @@ import { LiquidButton } from "@/components/ui/liquid-button";
 
 const PILLARS = [
   {
-    title: "Faire grandir votre entreprise",
-    text: "Les 9 systèmes, centralisés sur un socle unique, qualifient vos leads et vous aident à transformer plus d'opportunités en clients.",
+    title: "Développer votre activité",
+    text: "Les 9 systèmes, reliés à un même socle, qualifient vos prospects et augmentent la part d'opportunités transformées en clients.",
     accent: "#6C3CE1",
     bg: "#EDE8FC",
     icon: (
@@ -16,8 +16,8 @@ const PILLARS = [
     ),
   },
   {
-    title: "Vous faire gagner du temps",
-    text: "Devis, factures, relances, triage des mails et réponses automatiques : jusqu'à 10 h par semaine récupérées sur l'administratif.",
+    title: "Gagner du temps",
+    text: "Devis, factures, relances, tri des e-mails et réponses courantes : les tâches administratives répétitives sont prises en charge.",
     accent: "#2ECC8A",
     bg: "#E0F7EF",
     icon: (
@@ -28,8 +28,8 @@ const PILLARS = [
     ),
   },
   {
-    title: "Vous faire gagner de l'argent",
-    text: "Des factures payées plus vite grâce aux relances automatiques, zéro oubli, et une vision claire de votre trésorerie.",
+    title: "Améliorer votre trésorerie",
+    text: "Des factures payées plus vite grâce aux relances automatiques, aucun oubli et une vision claire de votre trésorerie.",
     accent: "#4A22B0",
     bg: "#EDE8FC",
     icon: (
@@ -80,9 +80,9 @@ export default function ObjectiveSection() {
               marginBottom: 20,
             }}
           >
-            Votre entreprise mérite
+            Développer votre entreprise
             <br />
-            de grandir sereinement.
+            sans alourdir sa gestion.
           </h2>
           <p
             style={{
@@ -94,8 +94,8 @@ export default function ObjectiveSection() {
               lineHeight: "165%",
             }}
           >
-            Firmsup existe pour une seule raison : aider les entreprises à se
-            développer en leur faisant gagner du temps et gagner de l&apos;argent.
+            Firmsup aide les PME à se développer en leur faisant gagner du
+            temps et de l&apos;argent.
           </p>
         </motion.div>
 
@@ -189,7 +189,7 @@ export default function ObjectiveSection() {
             variant="primary"
             style={{ fontSize: 16, padding: "16px 40px" }}
           >
-            Mon audit
+            Réserver un audit
           </LiquidButton>
         </motion.div>
       </div>
