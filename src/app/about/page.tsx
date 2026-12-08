@@ -1,23 +1,13 @@
 "use client"
 
-import dynamic from "next/dynamic"
-import Navbar from "@/components/Navbar"
 import { LiquidButton } from "@/components/ui/liquid-button"
-import Footer from "@/components/Footer"
 
-const WovenLightHero = dynamic(
-  () => import("@/components/WovenLightHero").then(m => ({ default: m.WovenLightHero })),
-  { ssr: false }
-)
 
 export default function AboutPage() {
   return (
     <>
-      <Navbar />
       <main style={{ background: "#F6F5FC", minHeight: "100vh" }}>
 
-        {/* Hero - Three.js particle torus knot */}
-        <WovenLightHero />
 
         {/* About content */}
         <section style={{ maxWidth: 900, margin: "0 auto", padding: "60px 24px 80px" }}>
@@ -100,7 +90,6 @@ export default function AboutPage() {
         </section>
 
       </main>
-      <Footer />
     </>
   )
 }

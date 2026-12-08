@@ -18,7 +18,7 @@ const securityHeaders = [
       "default-src 'self'",
       "script-src 'self' 'unsafe-inline' 'unsafe-eval'", // Next.js dev/Turbopack nécessite inline+eval
       "style-src 'self' 'unsafe-inline'",
-      "img-src 'self' data: blob: https://images.unsplash.com",
+      "img-src 'self' data: blob:",
       "font-src 'self' data:",
       "media-src 'self'",
       "connect-src 'self' https://form.taxi", // envoi des formulaires par email (src/lib/forms.ts)
@@ -36,13 +36,21 @@ const nextConfig: NextConfig = {
   images: {
     // Autorise le cache-buster ?v=2 sur les images locales (et rien d'autre)
     localPatterns: [
-      { pathname: "/images/**", search: "?v=2" },
-      { pathname: "/images/**", search: "" },
+      { pathname: "/assistants/**", search: "" },
+      { pathname: "/cockpit/**", search: "" },
       { pathname: "/seo/**", search: "" },
     ],
-    remotePatterns: [
-      { protocol: "https", hostname: "images.unsplash.com" },
-    ],
+    formats: ["image/avif", "image/webp"],
+  },
+  // Anciennes adresses du site, redirigées vers les nouvelles pages
+  async redirects() {
+    return [
+      { source: "/produits", destination: "/assistants", permanent: true },
+      { source: "/comment-ca-marche", destination: "/", permanent: true },
+      { source: "/ce-que-ca-vous-rapporte", destination: "/tarifs", permanent: true },
+      { source: "/faq", destination: "/tarifs#questions", permanent: true },
+      { source: "/audit", destination: "/diagnostic", permanent: true },
+    ];
   },
   async headers() {
     return [

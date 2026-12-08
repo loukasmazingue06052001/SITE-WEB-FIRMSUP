@@ -1,7 +1,5 @@
 "use client"
 
-import Navbar from "@/components/Navbar"
-import Footer from "@/components/Footer"
 import { LiquidButton } from "@/components/ui/liquid-button"
 import { motion } from "framer-motion"
 
@@ -122,7 +120,6 @@ export default function TarifsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(OFFER_JSONLD) }}
       />
 
-      <Navbar />
       <SpinningLogoBackground />
 
       <main style={{ position: "relative", zIndex: 1, minHeight: "100vh" }}>
@@ -319,7 +316,6 @@ export default function TarifsPage() {
         </section>
 
       </main>
-      <Footer />
     </>
   )
 }

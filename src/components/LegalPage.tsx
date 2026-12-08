@@ -1,5 +1,3 @@
-import Navbar from "@/components/Navbar"
-import Footer from "@/components/Footer"
 
 /* ── Gabarit commun des pages légales (Mentions, CGU, Confidentialité) ──
    Composant serveur : pas de hooks, contenu statique bon pour le SEO. */
@@ -21,7 +19,6 @@ interface LegalPageProps {
 export default function LegalPage({ eyebrow, title, updated, intro, sections }: LegalPageProps) {
   return (
     <>
-      <Navbar />
       <main style={{ background: "#F6F5FC", minHeight: "100vh" }}>
 
         {/* Hero */}
@@ -75,7 +72,6 @@ export default function LegalPage({ eyebrow, title, updated, intro, sections }: 
         </section>
 
       </main>
-      <Footer />
     </>
   )
 }

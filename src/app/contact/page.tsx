@@ -1,10 +1,8 @@
 "use client"
 
 import { useState } from "react"
-import Navbar from "@/components/Navbar"
 import { HeroSection } from "@/components/ui/hero-section"
 import { LiquidButton } from "@/components/ui/liquid-button"
-import Footer from "@/components/Footer"
 import { CONTACT_EMAIL, formFields, sendForm } from "@/lib/forms"
 
 const CONTACT_IMAGES = [
@@ -35,7 +33,6 @@ export default function ContactPage() {
 
   return (
     <>
-      <Navbar />
       <main style={{ background: "#FFFFFF", minHeight: "100vh" }}>
 
         <HeroSection
@@ -151,7 +148,6 @@ export default function ContactPage() {
         </section>
 
       </main>
-      <Footer />
     </>
   )
 }

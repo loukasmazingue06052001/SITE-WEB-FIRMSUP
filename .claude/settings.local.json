@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__puppeteer__puppeteer_navigate",
+      "Bash(npx tsc *)",
+      "Bash(npm run *)",
+      "mcp__puppeteer__puppeteer_screenshot",
+      "Bash(curl -s http://localhost:3000)",
+      "mcp__puppeteer__puppeteer_evaluate",
+      "WebFetch(domain:cdn.prod.website-files.com)",
+      "Bash(npm install *)",
+      "Bash(npm list *)"
+    ]
+  }
+}
