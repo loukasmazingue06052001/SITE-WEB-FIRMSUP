@@ -1,13 +1,14 @@
 import type { Metadata, Viewport } from "next"
-import { Outfit, DM_Sans, JetBrains_Mono } from "next/font/google"
+import localFont from "next/font/local"
 import "./globals.css"
 import { ThemeProvider } from "@/components/site/ThemeProvider"
 import { Header } from "@/components/site/Header"
 import { Footer } from "@/components/site/Footer"
 
-const outfit = Outfit({ weight: ["500", "600", "700"], subsets: ["latin"], variable: "--font-outfit", display: "swap" })
-const dmSans = DM_Sans({ weight: ["400", "500", "600"], subsets: ["latin"], variable: "--font-dmsans", display: "swap" })
-const mono = JetBrains_Mono({ weight: ["500"], subsets: ["latin"], variable: "--font-mono-jb", display: "swap" })
+// Polices hébergées avec le site (aucun appel à Google Fonts, ni au build ni chez le visiteur)
+const outfit = localFont({ src: "./fonts/outfit-latin-wght-normal.woff2", weight: "100 900", variable: "--font-outfit", display: "swap" })
+const dmSans = localFont({ src: "./fonts/dm-sans-latin-wght-normal.woff2", weight: "100 1000", variable: "--font-dmsans", display: "swap" })
+const mono = localFont({ src: "./fonts/jetbrains-mono-latin-wght-normal.woff2", weight: "100 800", variable: "--font-mono-jb", display: "swap" })
 
 const TITRE = "Firmsup : signez plus des devis que vous chiffrez déjà, sans embaucher"
 const DESCRIPTION =
