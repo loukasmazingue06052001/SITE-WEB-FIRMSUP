@@ -4,12 +4,12 @@ import { ArrowRight, Check, Clock, FileText, Lock, PauseCircle, ShieldCheck, Use
 import { Bouton } from "@/components/site/Bouton"
 import { AppelFinal } from "@/components/site/AppelFinal"
 import { VisiteGuidee } from "@/components/site/VisiteGuidee"
+import { Roue } from "@/components/site/Roue"
+import { Outils } from "@/components/site/Outils"
 import { Section, TitreSection } from "@/components/site/Section"
 import { ASSISTANTS } from "@/content/assistants"
 import { CHIFFRES_SOURCES, GARANTIES, PARCOURS, SECURITE_POINTS } from "@/content/offre"
 import apportValeur from "../../public/cockpit/apport-de-valeur.webp"
-
-const OUTILS = ["Sage", "Cegid", "Divalto", "Silog", "Clipper", "Odoo", "Microsoft Dynamics", "Outlook", "Gmail"]
 
 const FUITES = [
   {
@@ -38,62 +38,63 @@ const ICONES_SECURITE = [UserCheck, Lock, PauseCircle, Clock]
 export default function Accueil() {
   return (
     <main>
-      {/* Haut de page */}
-      <section className="overflow-hidden">
-        <div className="mx-auto max-w-[1200px] px-5 pt-14 md:px-8 md:pt-20">
-          <div className="max-w-[780px]">
-            <p className="surtitre entree">Pour les sous-traitants industriels de 20 à 200 salariés</p>
-            <h1 className="entree entree-1 mt-4 text-[clamp(38px,5.4vw,62px)] font-semibold">
-              Signez plus des devis que vous chiffrez déjà, sans embaucher.
-            </h1>
-            <p className="entree entree-2 mt-6 max-w-[620px] text-[19px] leading-relaxed text-doux">
-              Onze assistants spécialisés suivent chaque devis jusqu&apos;à la réponse, réactivent vos clients dormants et
-              relancent vos factures. Ils préparent, votre équipe valide.
-            </p>
-            <div className="entree entree-3 mt-9 flex flex-col gap-3 sm:flex-row">
-              <Bouton href="/diagnostic" fleche>
-                Réserver un diagnostic
-              </Bouton>
-              <Bouton href="/assistants" variante="contour">
-                Découvrir les assistants
-              </Bouton>
-            </div>
-            <ul className="entree entree-3 mt-8 flex flex-wrap gap-x-7 gap-y-2 text-[15px] text-doux">
-              {["Branché sur votre ERP", "Aucun logiciel à apprendre", "Pilote mesuré avec groupe témoin"].map((t) => (
-                <li key={t} className="flex items-center gap-2">
-                  <Check className="size-4 text-succes" aria-hidden="true" />
-                  {t}
-                </li>
-              ))}
-            </ul>
+      {/* Haut de page : la roue des assistants, puis les textes centrés dessous */}
+      <section className="relative overflow-hidden">
+        <Roue />
+        <div className="relative mx-auto max-w-[820px] px-5 pb-16 pt-[clamp(200px,21vw,330px)] text-center md:px-8 md:pb-20">
+          <p className="surtitre entree inline-flex items-center gap-2.5">
+            <span className="pouls inline-block size-2 rounded-full bg-succes" aria-hidden="true" />
+            Pour les PME qui vendent sur devis
+          </p>
+          <h1 className="entree entree-1 mt-4 text-[clamp(36px,5.2vw,60px)] font-semibold">
+            Signez plus des devis que vous chiffrez déjà, sans embaucher.
+          </h1>
+          <p className="entree entree-2 mx-auto mt-6 max-w-[640px] text-[19px] leading-relaxed text-doux">
+            Onze assistants spécialisés suivent chaque devis jusqu&apos;à la réponse, réactivent vos clients dormants et
+            relancent vos factures. Ils préparent, votre équipe valide.
+          </p>
+          <div className="entree entree-3 mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+            <Bouton href="/diagnostic" fleche>
+              Réserver un diagnostic
+            </Bouton>
+            <Bouton href="/assistants" variante="contour">
+              Découvrir les assistants
+            </Bouton>
           </div>
-
-          <VisiteGuidee className="entree entree-4 mt-14 md:mt-16" />
-        </div>
-      </section>
-
-      {/* Outils */}
-      <section aria-label="Compatibilité" className="border-y border-trait bg-surface">
-        <div className="mx-auto flex max-w-[1200px] flex-col gap-3 px-5 py-6 md:flex-row md:items-center md:gap-10 md:px-8">
-          <p className="shrink-0 text-[14px] text-doux">Conçu pour s&apos;intégrer à vos outils actuels</p>
-          <ul className="flex flex-wrap gap-x-7 gap-y-1.5 text-[16px] font-semibold text-encre/70">
-            {OUTILS.map((o) => (
-              <li key={o}>{o}</li>
+          <ul className="entree entree-3 mt-8 flex flex-wrap justify-center gap-x-7 gap-y-2 text-[15px] text-doux">
+            {["Branché sur vos outils", "Aucun logiciel à apprendre", "Pilote mesuré avec groupe témoin"].map((t) => (
+              <li key={t} className="flex items-center gap-2">
+                <Check className="size-4 text-succes" aria-hidden="true" />
+                {t}
+              </li>
             ))}
           </ul>
         </div>
       </section>
 
-      {/* Le constat */}
+      <Outils />
+
+      {/* La visite guidée */}
       <Section>
+        <TitreSection
+          centre
+          surtitre="Le logiciel en une minute"
+          titre="Voyez votre entreprise tourner, comme si vous y étiez."
+          intro="La visite guidée du cockpit parcourt vos locaux, vos équipes et vos affaires en cours. Voici celle de notre entreprise de démonstration."
+        />
+        <VisiteGuidee className="zoom-defile mt-12" />
+      </Section>
+
+      {/* Le constat */}
+      <Section className="border-t border-trait">
         <TitreSection
           surtitre="Le constat"
           titre="Un devis se perd rarement sur un non. Il se perd dans le silence."
           intro="Vos équipes chiffrent, produisent et livrent. Le suivi passe après, et c'est là que la marge s'échappe, sans bruit."
         />
-        <div className="mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
+        <div className="apparait-serie mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
           {FUITES.map((f) => (
-            <article key={f.titre} className="apparait flex flex-col border-t border-encre/80 pt-6">
+            <article key={f.titre} className="flex flex-col border-t border-encre/80 pt-6">
               <f.icone className="size-6 text-accent" aria-hidden="true" />
               <h3 className="mt-4 text-[21px] font-semibold">{f.titre}</h3>
               <p className="mt-3 text-[16px] leading-relaxed text-doux">{f.texte}</p>
@@ -130,7 +131,7 @@ export default function Accueil() {
           {ASSISTANTS.map((a) => (
             <li key={a.slug} className="bg-surface">
               <Link href={`/assistants/${a.slug}`} className="group flex h-full items-center gap-3.5 p-5 transition-colors hover:bg-surface-2">
-                <Image src={`/assistants/${a.slug}.webp`} alt="" width={48} height={48} className="rounded-full" />
+                <Image src={`/assistants/${a.slug}.webp`} alt="" width={48} height={48} className="tete-vive rounded-full" />
                 <span className="leading-tight">
                   <span className="block text-[16px] font-semibold group-hover:text-accent-encre">{a.prenom}</span>
                   <span className="mt-0.5 block text-[14px] text-doux">{a.poste}</span>
@@ -166,7 +167,7 @@ export default function Accueil() {
               ))}
             </ul>
           </div>
-          <div className="apparait mt-12 overflow-hidden rounded-xl border border-white/10">
+          <div className="zoom-defile mt-12 overflow-hidden rounded-xl border border-white/10">
             <Image
               src={apportValeur}
               alt="L'onglet Apport de valeur : temps gagné, marge récupérée et détail par assistant"
@@ -192,9 +193,9 @@ export default function Accueil() {
             titre="Quelques points de signature en plus suffisent à changer une année."
             intro="Voici le calcul, hypothèses comprises. Au diagnostic, nous le refaisons avec vos propres chiffres."
           />
-          <div className="apparait rounded-xl border border-trait bg-surface p-7 md:p-9">
+          <div className="apparait carte-vive rounded-xl border border-trait bg-surface p-7 md:p-9">
             <p className="text-[13px] font-semibold text-doux">Exemple illustratif, entreprise fictive</p>
-            <h3 className="mt-2 text-[22px] font-semibold">Un atelier d&apos;usinage de 60 salariés</h3>
+            <h3 className="mt-2 text-[22px] font-semibold">Une PME de 60 salariés qui vend sur devis</h3>
             <p className="mt-1 text-[15px] text-doux">50 devis par mois, 8 000 € en moyenne, marge de 30 %</p>
             <dl className="chiffres mt-7 divide-y divide-trait border-y border-trait">
               {[
@@ -224,9 +225,9 @@ export default function Accueil() {
       {/* Démarrer */}
       <Section className="border-t border-trait">
         <TitreSection surtitre="Comment démarrer" titre="Vous mesurez avant d'engager quoi que ce soit." />
-        <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
+        <ol className="apparait-serie mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
           {PARCOURS.map((e, i) => (
-            <li key={e.titre} className="apparait border-t border-encre/80 pt-6">
+            <li key={e.titre} className="border-t border-encre/80 pt-6">
               <p className="text-[14px] font-semibold text-doux">Étape {i + 1}</p>
               <h3 className="mt-2 text-[21px] font-semibold">{e.titre}</h3>
               <p className="mt-1 text-[14px] font-medium text-succes">{e.duree}</p>

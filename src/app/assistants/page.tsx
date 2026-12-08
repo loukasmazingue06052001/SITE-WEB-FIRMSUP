@@ -60,7 +60,7 @@ export default function PageAssistants() {
                     className="apparait group flex flex-col rounded-xl border border-trait bg-fond p-6 transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-encre/30"
                   >
                     <div className="flex items-center gap-4">
-                      <Image src={`/assistants/${a.slug}.webp`} alt={`Avatar de ${a.prenom}`} width={56} height={56} className="rounded-full" />
+                      <Image src={`/assistants/${a.slug}.webp`} alt={`Avatar de ${a.prenom}`} width={56} height={56} className="tete-vive rounded-full" />
                       <div>
                         <h3 className="text-[20px] font-semibold">{a.prenom}</h3>
                         <p className="text-[14px] font-medium" style={{ color: a.couleur }}>{a.poste}</p>

@@ -12,7 +12,7 @@ const mono = localFont({ src: "./fonts/jetbrains-mono-latin-wght-normal.woff2", 
 
 const TITRE = "Firmsup : signez plus des devis que vous chiffrez déjà, sans embaucher"
 const DESCRIPTION =
-  "Onze assistants spécialisés suivent vos devis, réactivent vos clients dormants et relancent vos factures. Pour les sous-traitants industriels de 20 à 200 salariés. L'IA propose, vous décidez."
+  "Onze assistants spécialisés suivent vos devis, réactivent vos clients dormants et relancent vos factures. Pour les PME qui vendent sur devis. L'IA propose, vous décidez."
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.firmsup.fr"),

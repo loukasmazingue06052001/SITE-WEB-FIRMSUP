@@ -5,13 +5,13 @@ import { EnTetePage, Section, TitreSection } from "@/components/site/Section"
 export const metadata: Metadata = {
   title: "À propos",
   description:
-    "Firmsup équipe les sous-traitants industriels des Hauts-de-France d'assistants spécialisés dans le processus commercial. Notre méthode, nos principes, et où nous en sommes.",
+    "Firmsup équipe les PME d'assistants spécialisés dans le processus commercial. Notre méthode, nos principes, et où nous en sommes.",
 }
 
 const PRINCIPES = [
   ["L'IA propose, vous décidez", "Les assistants lisent, trient et préparent. Tout ce qui est irréversible reste entre les mains de votre équipe."],
   ["Des chiffres vérifiables", "Aucune statistique sans source sur ce site. La preuve vient de vos propres chiffres, mesurés avec un groupe témoin."],
-  ["Vos outils, pas les nôtres", "Votre ERP et votre messagerie restent en place. Nous nous y adaptons, sans migration ni double saisie."],
+  ["Vos outils, pas les nôtres", "Votre logiciel de gestion et votre messagerie restent en place. Nous nous y adaptons, sans migration ni double saisie."],
   ["La marge, pas le chiffre d'affaires", "Un devis signé doit encore être produit. Nous comptons donc nos résultats en marge récupérée."],
 ]
 
@@ -28,8 +28,8 @@ export default function PageAPropos() {
     <main>
       <EnTetePage
         surtitre="À propos"
-        titre="Nous aidons les sous-traitants industriels à ne plus rien laisser sans suite."
-        intro="Dans un atelier, tout le monde est occupé à chiffrer, à produire et à livrer. Le suivi commercial passe après. Firmsup confie ce suivi à une équipe d'assistants spécialisés, sous le contrôle de vos salariés."
+        titre="Nous aidons les PME à ne plus rien laisser sans suite."
+        intro="Dans une PME, tout le monde est occupé à chiffrer, à produire et à livrer. Le suivi commercial passe après. Firmsup confie ce suivi à une équipe d'assistants spécialisés, sous le contrôle de vos salariés."
       />
 
       <Section>
@@ -41,9 +41,8 @@ export default function PageAPropos() {
               témoignages arrangés.
             </p>
             <p>
-              Nous avons choisi un seul métier, la sous-traitance industrielle, et une seule région pour commencer, les
-              Hauts-de-France. Usinage, tôlerie, chaudronnerie, finition : des entreprises de 20 à 200 salariés qui chiffrent
-              plus de 30 devis par mois.
+              Nous travaillons avec les PME qui vendent sur devis, quel que soit leur métier : industrie, bâtiment, négoce,
+              services aux entreprises. Nous sommes installés dans les Hauts-de-France et nous intervenons partout en France.
             </p>
             <p>
               Nous cherchons nos 5 premiers clients. En échange d&apos;un témoignage et d&apos;un cas chiffré, ils reçoivent une analyse
@@ -56,7 +55,7 @@ export default function PageAPropos() {
 
       <Section className="border-t border-trait bg-surface">
         <TitreSection surtitre="Nos principes" titre="Ce qui ne changera pas." />
-        <div className="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-2">
+        <div className="apparait-serie mt-12 grid gap-x-12 gap-y-10 md:grid-cols-2">
           {PRINCIPES.map(([t, d]) => (
             <div key={t} className="apparait border-t border-encre/80 pt-6">
               <h3 className="text-[20px] font-semibold">{t}</h3>

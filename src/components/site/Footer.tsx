@@ -35,7 +35,7 @@ export function Footer() {
         <div>
           <Logo />
           <p className="mt-4 max-w-[300px] text-[15px] text-doux">
-            L&apos;équipe spécialiste du processus commercial des sous-traitants industriels. L&apos;IA propose, vous décidez.
+            L&apos;équipe spécialiste du processus commercial des PME. L&apos;IA propose, vous décidez.
           </p>
         </div>
         {COLONNES.map((c) => (

@@ -41,7 +41,7 @@ const INCLUS = [
       "La formation de votre équipe, par rôle",
       "Une revue de valeur chaque trimestre",
       "Assistance sous 4 heures ouvrées, 1 heure si un envoi est bloqué",
-      "Rebranchement offert si vous changez d'ERP dans les 24 mois",
+      "Rebranchement offert si vous changez de logiciel de gestion dans les 24 mois",
     ],
   },
 ]
@@ -124,7 +124,7 @@ export default function PageTarifs() {
         {/* Cartes sur téléphone */}
         <div className="mt-10 space-y-4 md:hidden">
           {GRILLE.map((g) => (
-            <div key={g.taille} className="chiffres rounded-xl border border-trait bg-fond p-6">
+            <div key={g.taille} className="apparait carte-vive chiffres rounded-xl border border-trait bg-fond p-6">
               <h3 className="text-[19px] font-semibold">{g.taille}</h3>
               <dl className="mt-4 divide-y divide-trait text-[15px]">
                 {[
@@ -171,14 +171,14 @@ export default function PageTarifs() {
           ))}
         </div>
         <p className="mt-10 max-w-[760px] text-[15px] leading-relaxed text-doux">
-          Vos licences d&apos;ERP et de messagerie restent à votre nom et ne sont pas facturées par Firmsup. Les factures restent
-          émises par votre ERP : le cockpit les affiche en lecture seule.
+          Vos licences de logiciel de gestion et de messagerie restent à votre nom et ne sont pas facturées par Firmsup. Les factures restent
+          émises par votre logiciel de gestion : le cockpit les affiche en lecture seule.
         </p>
       </Section>
 
       <Section id="garanties" className="border-t border-trait bg-surface">
         <TitreSection surtitre="Nos garanties" titre="Le risque est de notre côté." />
-        <div className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
+        <div className="apparait-serie mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
           {GARANTIES.map((g) => (
             <div key={g.titre} className="apparait">
               <ShieldCheck className="size-7 text-succes" aria-hidden="true" />

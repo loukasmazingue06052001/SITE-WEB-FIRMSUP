@@ -138,6 +138,113 @@ p { text-wrap: pretty; }
 .entree-3 { animation-delay: 0.24s; }
 .entree-4 { animation-delay: 0.4s; }
 
+
+/* ── Roue des assistants (haut de l'accueil), en CSS seul ── */
+.roue-zone {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+}
+.roue {
+  --taille: clamp(1040px, 118vw, 1900px);
+  --tete: clamp(62px, 7vw, 100px);
+  position: absolute;
+  top: 28px;
+  left: 50%;
+  width: var(--taille);
+  height: var(--taille);
+  margin-left: calc(var(--taille) / -2);
+}
+.roue-cercle {
+  position: absolute;
+  inset: calc(var(--tete) / 2);
+  border-radius: 50%;
+  border: 1px solid var(--trait);
+}
+.roue-cercle::after {
+  content: "";
+  position: absolute;
+  inset: clamp(70px, 8vw, 120px);
+  border-radius: 50%;
+  border: 1px dashed var(--trait);
+  opacity: 0.7;
+}
+.roue-tourne { position: absolute; inset: 0; animation: roue 150s linear infinite; }
+.roue-rayon { position: absolute; inset: 0; transform: rotate(var(--angle)); }
+.roue-place { position: absolute; top: 0; left: 50%; width: var(--tete); margin-left: calc(var(--tete) / -2); transform: rotate(calc(var(--angle) * -1)); }
+.roue-droit { display: flex; flex-direction: column; align-items: center; gap: 7px; animation: roue-inverse 150s linear infinite; transform-origin: 50% calc(var(--tete) / 2); }
+.roue-tete {
+  width: var(--tete);
+  height: var(--tete);
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: 0 0 0 3px var(--fond), 0 0 0 5px var(--couleur), var(--ombre);
+}
+.roue-tete img { width: 100%; height: 100%; object-fit: cover; }
+.roue-nom {
+  white-space: nowrap;
+  border-radius: 999px;
+  border: 1px solid var(--trait);
+  background: var(--surface);
+  padding: 2px 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+@keyframes roue { to { transform: rotate(-360deg); } }
+@keyframes roue-inverse { to { transform: rotate(360deg); } }
+
+/* ── Bandeau d'outils qui défile ── */
+.defile {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.defile-piste { display: flex; width: max-content; animation: defile var(--duree, 70s) linear infinite; }
+.defile-inverse .defile-piste { animation-direction: reverse; }
+.defile:hover .defile-piste { animation-play-state: paused; }
+@keyframes defile { to { transform: translateX(-50%); } }
+
+/* ── Apparition en série (chaque enfant arrive un peu après le précédent) ── */
+@supports (animation-timeline: view()) {
+  .apparait-serie > * {
+    animation: apparait linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+  .apparait-serie > *:nth-child(3n + 2) { animation-range: entry 12% entry 52%; }
+  .apparait-serie > *:nth-child(3n + 3) { animation-range: entry 24% entry 64%; }
+
+  /* L'image grandit légèrement en entrant dans l'écran */
+  .zoom-defile {
+    animation: zoom-defile linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 45%;
+  }
+  /* Trait qui se trace au défilement */
+  .trait-defile { transform-origin: left; animation: trait-defile linear both; animation-timeline: view(); animation-range: entry 10% cover 40%; }
+}
+@keyframes zoom-defile {
+  from { opacity: 0.4; transform: scale(0.93) translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes trait-defile { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* ── Survol ── */
+.carte-vive { transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.25s, border-color 0.25s; }
+.carte-vive:hover { transform: translateY(-4px); box-shadow: var(--ombre); }
+.tete-vive { transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.group:hover .tete-vive { transform: scale(1.1) rotate(-3deg); }
+
+/* Point « en direct » */
+.pouls { position: relative; }
+.pouls::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 2px solid var(--succes); animation: pouls 2.4s ease-out infinite; }
+@keyframes pouls { from { opacity: 0.7; transform: scale(1); } to { opacity: 0; transform: scale(2.6); } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation: none !important;

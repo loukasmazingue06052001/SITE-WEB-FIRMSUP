@@ -83,7 +83,7 @@ export default function PageCockpit() {
           texte="Chaque matin, Alex trie le courrier et prépare la liste de chacun : ce qu'il faut valider, qui appeler, ce qui est en retard. Votre journée commence par l'essentiel."
           points={["Une liste par personne, selon son rôle", "Les appels à passer, avec le contexte du client", "La synthèse de la semaine chaque lundi"]}
           visuel={
-            <div className="ombre rounded-xl border border-trait bg-surface p-6">
+            <div className="apparait carte-vive ombre rounded-xl border border-trait bg-surface p-6">
               <div className="flex items-center gap-3">
                 <Image src="/assistants/alex.webp" alt="" width={40} height={40} className="rounded-full" />
                 <div className="leading-tight">
@@ -127,9 +127,9 @@ export default function PageCockpit() {
         <Bloc
           titre="Affaires"
           texte="Demandes, devis, clients, documents et suivi de fabrication : chaque affaire se lit d'un coup d'œil, du premier contact à la facture. Chaque rubrique indique l'assistant qui s'en charge."
-          points={["Ventes, production et après-vente au même endroit", "Factures en lecture seule : votre ERP reste la référence", "Recherche instantanée d'une affaire, d'un client ou d'un devis"]}
+          points={["Ventes, production et après-vente au même endroit", "Factures en lecture seule : votre logiciel de gestion reste la référence", "Recherche instantanée d'une affaire, d'un client ou d'un devis"]}
           visuel={
-            <div className="ombre overflow-hidden rounded-xl border border-trait">
+            <div className="zoom-defile ombre overflow-hidden rounded-xl border border-trait">
               <Image src={menuAffaires} alt="Le menu Affaires du cockpit, organisé en ventes, production et après-vente" placeholder="blur" sizes="(min-width: 1024px) 640px, 100vw" className="h-auto w-full" />
             </div>
           }
@@ -143,7 +143,7 @@ export default function PageCockpit() {
           texte="Ce que l'équipe vous rapporte, assistant par assistant : la marge récupérée sur les devis, les clients réactivés et les factures, et le temps rendu à vos salariés, valorisé au coût de chaque poste."
           points={["Marge récupérée et temps gagné, séparés", "Trésorerie libérée affichée à part, jamais additionnée", "Le même calcul que celui du rapport de pilote"]}
           visuel={
-            <div className="ombre overflow-hidden rounded-xl border border-trait">
+            <div className="zoom-defile ombre overflow-hidden rounded-xl border border-trait">
               <Image src={apportValeur} alt="L'onglet Apport de valeur : total gagné, temps libéré et détail par assistant" placeholder="blur" sizes="(min-width: 1024px) 640px, 100vw" className="h-auto w-full" />
             </div>
           }
@@ -156,11 +156,11 @@ export default function PageCockpit() {
             <p className="text-[15px] font-semibold text-vert">Le bureau live</p>
             <h2 className="mt-3 text-[clamp(26px,3.2vw,38px)] font-semibold">Votre entreprise, vue d&apos;en haut.</h2>
             <p className="mt-4 text-[17px] leading-relaxed text-white/70">
-              Une vue 3D de vos locaux : qui est présent, quelles salles sont occupées, quelles affaires avancent à l&apos;atelier.
+              Une vue 3D de vos locaux : qui est présent, quelles salles sont occupées, quelles affaires avancent.
               Un clic sur une zone ouvre son détail. Un bouton bascule vers le back-office.
             </p>
           </div>
-          <div className="apparait mt-12 overflow-hidden rounded-xl border border-white/10">
+          <div className="zoom-defile mt-12 overflow-hidden rounded-xl border border-white/10">
             <Image src={bureau3d} alt="Le bureau live : vue 3D du siège et de l'atelier de Forgeval Industrie" placeholder="blur" sizes="(min-width: 1200px) 1136px, 100vw" className="h-auto w-full" />
           </div>
           <p className="mt-4 text-[13px] text-white/50">Démonstration Forgeval Industrie, données fictives.</p>
@@ -190,7 +190,7 @@ export default function PageCockpit() {
           <div>
             <h2 className="text-[clamp(26px,3vw,36px)] font-semibold">Vos données restent les vôtres.</h2>
             <p className="mt-4 text-[17px] leading-relaxed text-doux">
-              Le cockpit lit votre ERP et votre messagerie. Il n&apos;écrit jamais dans votre ERP et ne remplace aucun de vos outils.
+              Le cockpit lit votre logiciel de gestion et votre messagerie. Il n&apos;y écrit jamais et ne remplace aucun de vos outils.
             </p>
             <ul className="mt-8 space-y-5">
               {[

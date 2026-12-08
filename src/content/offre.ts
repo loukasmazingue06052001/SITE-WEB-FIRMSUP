@@ -31,7 +31,7 @@ export const PARCOURS = [
     titre: "Le programme complet",
     duree: "Les 11 assistants, le cockpit et le mobile",
     texte:
-      "Si le pilote est concluant, toute l'équipe se met au travail, branchée sur votre ERP et votre messagerie. Le prix du pilote est déduit de la mise en place.",
+      "Si le pilote est concluant, toute l'équipe se met au travail, branchée sur votre logiciel de gestion et votre messagerie. Le prix du pilote est déduit de la mise en place.",
   },
 ]
 

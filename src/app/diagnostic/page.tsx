@@ -37,7 +37,7 @@ export default function PageDiagnostic() {
           </ol>
           <p className="mt-10 flex gap-2.5 border-t border-trait pt-6 text-[15px] text-doux">
             <Check className="mt-0.5 size-4 shrink-0 text-succes" aria-hidden="true" />
-            Le diagnostic s&apos;adresse aux sous-traitants industriels de 20 à 200 salariés qui chiffrent plus de 30 devis par mois.
+            Le diagnostic s&apos;adresse aux PME qui vendent sur devis, quel que soit leur métier.
           </p>
         </div>
         <div className="entree entree-2">

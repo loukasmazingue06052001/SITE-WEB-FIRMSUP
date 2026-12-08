@@ -88,8 +88,8 @@ export function Formulaire({ type }: Props) {
               </select>
             </label>
             <label className={`${etiquette} sm:col-span-2`}>
-              Votre ERP ou logiciel de devis <span className="font-normal text-doux">(facultatif)</span>
-              <input name="erp" type="text" maxLength={120} placeholder="Sage, Cegid, Divalto, Clipper, Excel…" className={champ} />
+              Votre logiciel de gestion ou de devis <span className="font-normal text-doux">(facultatif)</span>
+              <input name="erp" type="text" maxLength={120} placeholder="Sage, EBP, Cegid, Sellsy, Excel…" className={champ} />
             </label>
           </>
         )}

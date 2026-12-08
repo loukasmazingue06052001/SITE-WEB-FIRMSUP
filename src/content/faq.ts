@@ -21,7 +21,7 @@ export const FAQ: Theme[] = [
         r: "Les assistants ne servent pas seulement à remplir le carnet. Ils surveillent les clients réguliers qui ralentissent, retirent de la ressaisie à votre équipe et accélèrent l'encaissement. Un carnet plein aujourd'hui se sécurise pour demain.",
       },
       {
-        q: "Firmsup est jeune. Avez-vous des références dans l'industrie ?",
+        q: "Firmsup est jeune. Avez-vous des références ?",
         r: "Pas encore, et nous préférons le dire. C'est la raison d'être du pilote mesuré et des garanties de résultat : vous n'avez pas à nous croire sur parole. Les 5 premiers clients reçoivent le bonus fondateur en échange d'un témoignage et d'un cas chiffré.",
       },
       {

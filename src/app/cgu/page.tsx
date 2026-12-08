@@ -30,7 +30,7 @@ export default function CguPage() {
         {
           heading: "Services présentés",
           paragraphs: [
-            "Firmsup met en place et assure le suivi d'assistants spécialisés dans le processus commercial des entreprises industrielles, ainsi que d'un logiciel de pilotage (le cockpit), reliés aux outils existants du client.",
+            "Firmsup met en place et assure le suivi d'assistants spécialisés dans le processus commercial des entreprises, ainsi que d'un logiciel de pilotage (le cockpit), reliés aux outils existants du client.",
             "Les prix affichés sur le Site sont indiqués hors taxes et à titre d'information. Ils ne constituent pas une offre ferme : seule la proposition écrite remise au client, puis le contrat signé, engagent Firmsup. Les garanties décrites sur le Site s'appliquent dans les conditions prévues par ce contrat.",
           ],
         },
