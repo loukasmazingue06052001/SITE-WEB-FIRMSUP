@@ -40,7 +40,7 @@ export function Footer() {
         </div>
         {COLONNES.map((c) => (
           <div key={c.titre}>
-            <p className="etiquette mb-4">{c.titre}</p>
+            <p className="mb-4 text-[14px] font-semibold text-encre">{c.titre}</p>
             <ul className="space-y-2.5">
               {c.liens.map((l) => (
                 <li key={l.href}>

@@ -88,7 +88,7 @@ body {
 
 h1, h2, h3, h4 {
   font-family: var(--font-outfit), system-ui, sans-serif;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   line-height: 1.08;
   text-wrap: balance;
 }
@@ -105,23 +105,15 @@ p { text-wrap: pretty; }
 
 .ombre { box-shadow: var(--ombre); }
 
-/* Quadrillage léger, rappel du plan technique */
-.fond-grille {
-  background-image:
-    linear-gradient(var(--grille) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grille) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 40%, transparent 100%);
+/* Surtitre discret, en casse normale */
+.surtitre {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent-encre);
 }
 
-/* Étiquette technique en police à chasse fixe */
-.etiquette {
-  font-family: var(--font-mono-jb), ui-monospace, monospace;
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--doux);
-}
+/* Chiffres alignés */
+.chiffres { font-variant-numeric: tabular-nums; }
 
 /* Apparition au défilement, en CSS seul (aucune bibliothèque) */
 @supports (animation-timeline: view()) {
@@ -145,12 +137,6 @@ p { text-wrap: pretty; }
 .entree-2 { animation-delay: 0.16s; }
 .entree-3 { animation-delay: 0.24s; }
 .entree-4 { animation-delay: 0.4s; }
-
-@keyframes pulse-point {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.35; }
-}
-.point-vivant { animation: pulse-point 2s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

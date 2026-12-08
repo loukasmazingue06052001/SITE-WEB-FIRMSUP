@@ -11,7 +11,7 @@ const securityHeaders = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
   // Force HTTPS (pris en compte une fois servi en HTTPS)
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
-  // CSP — autorise uniquement nos origines + Unsplash pour les images
+  // CSP : uniquement nos origines et l'envoi des formulaires
   {
     key: "Content-Security-Policy",
     value: [
@@ -23,7 +23,7 @@ const securityHeaders = [
       "media-src 'self'",
       "connect-src 'self' https://form.taxi", // envoi des formulaires par email (src/lib/forms.ts)
       "object-src 'none'",
-      "frame-src 'self' https://calendly.com", // embed Calendly (page /audit)
+      "frame-src 'none'",
       "base-uri 'self'",
       "form-action 'self'",
       "frame-ancestors 'none'",

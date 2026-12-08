@@ -1,6 +1,6 @@
+import { CONTACT_EMAIL } from "@/lib/forms"
 
-/* ── Gabarit commun des pages légales (Mentions, CGU, Confidentialité) ──
-   Composant serveur : pas de hooks, contenu statique bon pour le SEO. */
+/* Gabarit commun des pages légales (mentions, conditions, confidentialité). Composant serveur, contenu statique. */
 
 export interface LegalSection {
   heading: string
@@ -18,60 +18,34 @@ interface LegalPageProps {
 
 export default function LegalPage({ eyebrow, title, updated, intro, sections }: LegalPageProps) {
   return (
-    <>
-      <main style={{ background: "#F6F5FC", minHeight: "100vh" }}>
+    <main className="mx-auto max-w-[760px] px-5 pb-24 pt-14 md:px-8 md:pt-20">
+      <p className="surtitre">{eyebrow}</p>
+      <h1 className="mt-3 text-[clamp(32px,4vw,46px)] font-semibold">{title}</h1>
+      <p className="mt-3 text-[14px] text-doux">Dernière mise à jour : {updated}</p>
+      {intro && <p className="mt-6 text-[17px] leading-relaxed text-doux">{intro}</p>}
 
-        {/* Hero */}
-        <section style={{ maxWidth: 760, margin: "0 auto", padding: "clamp(100px, 10vw, 150px) clamp(16px, 5vw, 40px) clamp(24px, 3vw, 40px)" }}>
-          <p style={{ fontFamily: "var(--font-poppins)", fontSize: 13, fontWeight: 600, letterSpacing: "0.18em", color: "#6C3CE1", textTransform: "uppercase", marginBottom: 16 }}>
-            {eyebrow}
-          </p>
-          <h1 style={{ fontFamily: "var(--font-texgyre)", fontWeight: 800, fontSize: "clamp(30px, 4vw, 52px)", color: "#16113A", lineHeight: "112%", marginBottom: 12 }}>
-            {title}
-          </h1>
-          <p style={{ fontFamily: "var(--font-poppins)", fontSize: 13.5, color: "rgba(22,17,58,0.45)", margin: 0 }}>
-            Dernière mise à jour : {updated}
-          </p>
-          {intro && (
-            <p style={{ fontFamily: "var(--font-poppins)", fontSize: 15.5, color: "#6B6B8A", lineHeight: "170%", marginTop: 20, marginBottom: 0 }}>
-              {intro}
-            </p>
-          )}
-        </section>
-
-        {/* Sections */}
-        <section style={{ maxWidth: 760, margin: "0 auto", padding: "0 clamp(16px, 5vw, 40px) clamp(72px, 9vw, 120px)" }}>
-          <div style={{ background: "#FFFFFF", border: "1px solid #E2DFF5", borderRadius: 24, padding: "clamp(24px, 5vw, 48px)", display: "flex", flexDirection: "column", gap: 32 }}>
-            {sections.map((s, i) => (
-              <div key={s.heading}>
-                <h2 style={{ fontFamily: "var(--font-texgyre)", fontWeight: 700, fontSize: "clamp(18px, 2.2vw, 23px)", color: "#16113A", lineHeight: "125%", marginBottom: 12 }}>
-                  {i + 1}. {s.heading}
-                </h2>
-                {s.paragraphs.map((p) => (
-                  <p key={p.slice(0, 40)} style={{ fontFamily: "var(--font-poppins)", fontSize: 14.5, color: "#6B6B8A", lineHeight: "175%", marginBottom: 10 }}>
-                    {p}
-                  </p>
-                ))}
-                {s.list && (
-                  <ul style={{ margin: "4px 0 0", paddingLeft: 22 }}>
-                    {s.list.map((item) => (
-                      <li key={item.slice(0, 40)} style={{ fontFamily: "var(--font-poppins)", fontSize: 14.5, color: "#6B6B8A", lineHeight: "175%", marginBottom: 6 }}>
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
+      <div className="mt-12 space-y-10 border-t border-trait pt-10">
+        {sections.map((s, i) => (
+          <section key={s.heading}>
+            <h2 className="text-[21px] font-semibold">
+              {i + 1}. {s.heading}
+            </h2>
+            {s.paragraphs.map((p) => (
+              <p key={p.slice(0, 40)} className="mt-3 text-[16px] leading-relaxed text-doux">
+                {p}
+              </p>
             ))}
-
-            <p style={{ fontFamily: "var(--font-poppins)", fontSize: 13.5, color: "rgba(22,17,58,0.45)", borderTop: "1px solid #EDE8FC", paddingTop: 20, margin: 0 }}>
-              Pour toute question sur ce document :{" "}
-              <a href="mailto:firmsupfrance@gmail.com" style={{ color: "#6C3CE1", fontWeight: 600 }}>firmsupfrance@gmail.com</a>
-            </p>
-          </div>
-        </section>
-
-      </main>
-    </>
+            {s.list && (
+              <ul className="mt-3 list-disc space-y-2 pl-5 text-[16px] leading-relaxed text-doux">
+                {s.list.map((item) => (
+                  <li key={item.slice(0, 40)}>{item}</li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ))}
+      </div>
+      <p className="mt-12 border-t border-trait pt-6 text-[14px] text-doux">Pour toute question sur ce document : {CONTACT_EMAIL}</p>
+    </main>
   )
 }

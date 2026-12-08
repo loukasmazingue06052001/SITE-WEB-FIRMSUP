@@ -75,7 +75,7 @@ export function Header() {
               aria-expanded={menuAssistants}
               aria-controls="menu-assistants"
               onClick={() => setMenuAssistants((v) => !v)}
-              className={`inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-[15px] font-medium transition-colors hover:text-encre ${
+              className={`inline-flex h-10 items-center gap-1.5 rounded-lg px-4 text-[15px] font-medium transition-colors hover:text-encre ${
                 actif("/assistants") ? "text-encre" : "text-doux"
               }`}
             >
@@ -117,7 +117,7 @@ export function Header() {
               <Link
                 href={l.href}
                 aria-current={actif(l.href) ? "page" : undefined}
-                className={`inline-flex h-10 items-center rounded-full px-4 text-[15px] font-medium transition-colors hover:text-encre ${
+                className={`inline-flex h-10 items-center rounded-lg px-4 text-[15px] font-medium transition-colors hover:text-encre ${
                   actif(l.href) ? "text-encre" : "text-doux"
                 }`}
               >
@@ -134,7 +134,7 @@ export function Header() {
           </Bouton>
           <button
             type="button"
-            className="inline-flex size-10 items-center justify-center rounded-full border border-trait text-encre lg:hidden"
+            className="inline-flex size-10 items-center justify-center rounded-[10px] border border-trait text-encre lg:hidden"
             aria-label={mobile ? "Fermer le menu" : "Ouvrir le menu"}
             aria-expanded={mobile}
             onClick={() => setMobile((v) => !v)}
@@ -146,7 +146,7 @@ export function Header() {
 
       {mobile && (
         <div className="h-[calc(100dvh-72px)] overflow-y-auto bg-fond px-5 pb-10 lg:hidden">
-          <p className="etiquette mb-3 mt-4">Nos assistants</p>
+          <p className="mb-3 mt-5 text-[14px] font-semibold text-doux">Nos assistants</p>
           <div className="grid grid-cols-2 gap-2">
             {ASSISTANTS.map((a) => (
               <Link key={a.slug} href={`/assistants/${a.slug}`} className="flex items-center gap-2.5 rounded-xl border border-trait bg-surface p-2.5">

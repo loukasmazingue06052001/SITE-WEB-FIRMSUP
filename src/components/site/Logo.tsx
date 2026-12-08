@@ -7,7 +7,7 @@ export function Logo({ className = "" }: { className?: string }) {
         <rect x="0" y="16" width="12" height="12" rx="3" fill="#6C3CE1" />
         <rect x="16" y="16" width="12" height="12" rx="3" fill="#2ECC8A" />
       </svg>
-      <span className="font-titre text-[20px] font-bold tracking-[-0.02em] text-encre">firmsup</span>
+      <span className="font-titre text-[20px] font-semibold tracking-[-0.02em] text-encre">firmsup</span>
     </span>
   )
 }

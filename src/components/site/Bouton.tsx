@@ -4,19 +4,20 @@ import { ArrowRight } from "lucide-react"
 type Props = {
   href: string
   children: React.ReactNode
-  variante?: "plein" | "contour"
+  variante?: "plein" | "contour" | "clair"
   fleche?: boolean
   className?: string
 }
 
-// Deux styles seulement sur tout le site : plein (action principale) et contour.
+// Trois styles seulement : plein (action principale), contour, clair (sur fond sombre).
 export function Bouton({ href, children, variante = "plein", fleche = false, className = "" }: Props) {
   const base =
-    "group inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-semibold transition-colors duration-200"
-  const styles =
-    variante === "plein"
-      ? "bg-violet text-white hover:bg-violet-deep dark:bg-accent dark:hover:bg-violet"
-      : "border border-trait bg-surface text-encre hover:border-accent hover:text-accent-encre"
+    "group inline-flex h-12 items-center justify-center gap-2 rounded-[10px] px-6 text-[15px] font-semibold transition-colors duration-200"
+  const styles = {
+    plein: "bg-violet text-white hover:bg-violet-deep",
+    contour: "border border-trait bg-surface text-encre hover:border-encre/40",
+    clair: "bg-white text-nuit hover:bg-white/90",
+  }[variante]
   return (
     <Link href={href} className={`${base} ${styles} ${className}`}>
       {children}

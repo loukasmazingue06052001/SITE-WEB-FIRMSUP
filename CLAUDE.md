@@ -2,7 +2,7 @@
 
 # Firmsup - consignes du projet
 
-## Ton de la marque (site et assistant FAQ)
+## Ton de la marque
 
 Cible : dirigeants de PME. Registre 100 % professionnel.
 
@@ -13,12 +13,13 @@ Cible : dirigeants de PME. Registre 100 % professionnel.
 - Phrases courtes et factuelles. Pas de point d'exclamation, pas d'emoji, pas de superlatif creux.
 - Un même terme pour une même notion : voir le lexique, section 1 de `REDACTION.md`.
 - Jamais de prix, de délai ou d'engagement qui ne figure pas déjà sur le site. Aucun chiffre non sourcé.
-- Site en français uniquement, assistant FAQ compris.
+- Site en français uniquement.
 
-## Assistant FAQ
+## Contenu
 
-- Questions de la FAQ : `src/content/faq.ts`, source unique pour la page `/faq` et pour l'assistant.
-- Texte des autres pages : instantané `src/lib/assistant/site-content.ts`. Après toute modification du texte d'une page, lancer `npm run knowledge` (site lancé avec `npm run dev`), puis commiter le fichier généré.
-- Le ton ci-dessus est recopié dans `src/lib/assistant/prompt.ts` : le modifier aux deux endroits.
-- La clé `ANTHROPIC_API_KEY` ne va que dans `.env.local` ou chez l'hébergeur, jamais préfixée `NEXT_PUBLIC_`.
+- Assistants : `src/content/assistants.ts`, source unique pour le menu, l'accueil et les fiches.
+- Questions fréquentes : `src/content/faq.ts`, affichées sur la page `/tarifs`.
+- Parcours, garanties et chiffres sourcés : `src/content/offre.ts`.
+- Exemples chiffrés : toujours marqués « Exemple illustratif, entreprise fictive ». Captures du logiciel : « données de démonstration ».
+- Firmsup n'a pas encore de clients : aucun témoignage, aucun logo client, aucun nombre d'utilisateurs.
 - Tout nouveau prestataire qui reçoit des données de visiteurs doit être ajouté à `docs/rgpd-prestataires.md` et à la politique de confidentialité.

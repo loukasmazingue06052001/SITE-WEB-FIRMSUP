@@ -1,168 +1,131 @@
-/* ═══════════════════════════════════════════════════════════
-   CONTENU DE LA FAQ - source unique
-   Affiché par la page /faq (texte indexable + JSON-LD FAQPage) et lu
-   par l'assistant FAQ (src/lib/assistant/prompt.ts) : modifier une
-   question ici met à jour les deux.
+// Questions et objections, reprises de l'offre (étape 3, partie B) et de l'analyse concurrentielle.
+// Source unique de la FAQ affichée sur la page Tarifs.
 
-   Les autres pages peuvent résumer ces réponses, jamais reformuler
-   un fait autrement (REDACTION.md, section 12.3).
-   Slugs : ceux de l'ancienne FAQ sont conservés quand c'est possible,
-   pour ne pas casser les liens /faq#<slug> existants.
-   ═══════════════════════════════════════════════════════════ */
+export type Question = { q: string; r: string }
+export type Theme = { titre: string; questions: Question[] }
 
-export interface FaqItem {
-  slug: string
-  q: string
-  a: string
-  tarifLink?: boolean // question « ↗ » : renvoie vers /tarifs
-}
-
-export interface FaqCategory {
-  id: string
-  title: string
-  note?: string
-  items: FaqItem[]
-}
-
-export const CATEGORIES: FaqCategory[] = [
+export const FAQ: Theme[] = [
   {
-    id: "offre",
-    title: "L'offre",
-    items: [
+    titre: "Avant de décider",
+    questions: [
       {
-        slug: "quest-ce-que-vous-installez",
-        q: "Que mettez-vous en place concrètement ?",
-        a: "Nous mettons en place huit systèmes d'automatisation qui prennent en charge tout ce qui suit l'arrivée d'un prospect : le tri de vos e-mails, la qualification, les relances, les devis, l'accueil des nouveaux clients, l'assistance client, le traitement des documents et la synthèse d'activité. Ils fonctionnent en arrière-plan, sur vos outils actuels. Vos équipes ne changent pas leurs habitudes.",
+        q: "Je ne sais pas combien je perds vraiment sur mes devis.",
+        r: "C'est l'objet du diagnostic. Nous partons de vos exports de devis et mesurons ce qui a été relancé, ce qui ne l'a pas été et ce que cela représente en marge. Vous gardez le rapport, que vous poursuiviez ou non.",
       },
       {
-        slug: "les-8-systemes-installes-dun-coup",
-        q: "Les 9 systèmes sont-ils tous inclus et mis en place en même temps ?",
-        a: "Les 9 systèmes sont tous inclus, et leur mise en place est progressive. Nous commençons par ceux qui répondent à votre besoin le plus coûteux, identifié lors de l'audit, puis ajoutons les suivants au fil des semaines. Tout est compris dans le prix.",
+        q: "Chez nous, c'est le prix et le délai qui font signer, pas la relance.",
+        r: "C'est possible, et le pilote sert à le vérifier. Une partie de vos devis est relancée, l'autre sert de groupe témoin. Au bout de 90 jours, vous comparez les deux taux de signature sur vos propres affaires.",
       },
       {
-        slug: "vous-faites-de-la-pub-ou-du-seo",
-        q: "Faites-vous de la publicité ou du référencement ?",
-        a: "Non. Nous ne créons pas la demande : nous faisons en sorte qu'aucune ne soit perdue. Si votre difficulté principale est le manque de prospects, nous vous le dirons lors de l'audit et vous orienterons vers d'autres interlocuteurs.",
+        q: "Mon carnet de commandes est plein en ce moment.",
+        r: "Les assistants ne servent pas seulement à remplir le carnet. Ils surveillent les clients réguliers qui ralentissent, retirent de la ressaisie à votre équipe et accélèrent l'encaissement. Un carnet plein aujourd'hui se sécurise pour demain.",
+      },
+      {
+        q: "Firmsup est jeune. Avez-vous des références dans l'industrie ?",
+        r: "Pas encore, et nous préférons le dire. C'est la raison d'être du pilote mesuré et des garanties de résultat : vous n'avez pas à nous croire sur parole. Les 5 premiers clients reçoivent le bonus fondateur en échange d'un témoignage et d'un cas chiffré.",
+      },
+      {
+        q: "Je préfère embaucher quelqu'un, au moins je sais ce que j'achète.",
+        r: "La comparaison est légitime et nous la faisons avec vous au diagnostic. Les assistants ne remplacent pas un salarié : ils retirent à votre équipe le suivi et la ressaisie, soit une charge proche d'un mi-temps d'administration des ventes dans notre exemple, sans recrutement ni formation.",
+      },
+      {
+        q: "Notre éditeur d'ERP propose peut-être déjà cela.",
+        r: "Le diagnostic commence par un inventaire de ce que vos outils font déjà. Si votre ERP couvre une fonction, nous ne la doublons pas.",
+      },
+      {
+        q: "Quelle différence avec ChatGPT ou un assistant généraliste ?",
+        r: "Un assistant généraliste répond quand on l'interroge. Les assistants Firmsup sont branchés sur vos devis, vos factures et votre messagerie : ils savent quel devis attend depuis 7 jours et préparent la relance sans qu'on le leur demande. Ils suivent des règles d'envoi strictes et rien d'irréversible ne part sans validation.",
+      },
+      {
+        q: "Je dois convaincre mon associé, mon directeur financier ou mon groupe.",
+        r: "Le rapport de diagnostic est fait pour cela : cinq pages chiffrées sur vos données, avec le coût de chaque mois d'attente et la comparaison avec une embauche.",
       },
     ],
   },
   {
-    id: "mise-en-place",
-    title: "Mise en place et délais",
-    items: [
+    titre: "La mise en place",
+    questions: [
       {
-        slug: "combien-de-temps-avant-que-ca-tourne",
-        q: "Quel est le délai de mise en place, et quand voit-on les premiers résultats ?",
-        a: "La mise en place prend deux à quatre semaines, selon le nombre d'outils à connecter. Les systèmes sont testés sur vos dossiers réels et rien n'est mis en service sans votre validation. Les premiers effets apparaissent dès la mise en service, en général sur le délai de réponse aux prospects, qui passe de 24-48h à quelques minutes. Le gain de temps complet se mesure au cours du deuxième et du troisième mois.",
+        q: "Faut-il des compétences techniques ?",
+        r: "Non. Nous réalisons la mise en place. Votre rôle se limite à nous transmettre des exports, à valider les messages et à nous indiquer votre façon d'écrire à vos clients.",
       },
       {
-        slug: "il-faut-former-mes-equipes",
-        q: "Quelle charge de travail le projet représente-t-il pour nos équipes ?",
-        a: "Aucune formation n'est nécessaire, et la gestion quotidienne des systèmes est assurée par Firmsup. Les systèmes se connectent aux outils que vos équipes utilisent déjà : vos commerciaux restent sur votre CRM, votre service administratif sur son logiciel. Vous disposez d'un interlocuteur unique chez Firmsup et d'un rapport mensuel.",
-      },
-    ],
-  },
-  {
-    id: "outils",
-    title: "Vos outils",
-    items: [
-      {
-        slug: "je-vais-devoir-tout-changer",
-        q: "Devrons-nous changer de logiciels ?",
-        a: "Non. Vos outils fonctionnent, vos équipes les maîtrisent et votre historique s'y trouve : nous nous y connectons. Vos licences, notamment votre CRM et votre logiciel comptable, restent à votre nom. Vous ne payez pas deux fois et restez maître de vos accès.",
+        q: "Combien de temps cela demande-t-il à mon équipe ?",
+        r: "Deux heures d'entretien pour le diagnostic. Ensuite, la prise en main du cockpit demande moins d'une heure par rôle. Au quotidien, valider les messages prend quelques minutes.",
       },
       {
-        slug: "mon-outil-nest-pas-dans-votre-liste",
-        q: "Vos systèmes sont-ils compatibles avec nos outils, y compris un logiciel métier spécifique ?",
-        a: "Oui, dans la très grande majorité des cas. Nous connectons tout outil disposant d'une interface de programmation (API) et connectons régulièrement des logiciels métier, y compris anciens. Pour les autres, une solution existe presque toujours : export automatisé, connecteur sur mesure ou passerelle. Si un outil est réellement fermé, nous vous le signalons dès l'audit, avant toute signature.",
+        q: "Nos devis sont dans l'ERP, dans Excel et dans les e-mails. Rien n'est propre.",
+        r: "C'est le cas général. Nous démarrons avec des données imparfaites : import de fichiers et lecture des e-mails. Vous n'avez rien à nettoyer vous-même.",
       },
       {
-        slug: "cest-quoi-ce-socle-central",
-        q: "Qu'est-ce que le socle dont vous parlez ?",
-        a: "Le socle est l'outil central qui rassemble les informations de l'entreprise. Aujourd'hui, vos outils ne communiquent pas entre eux : un client dans Gmail, son devis dans un tableur, sa facture ailleurs. Nous choisissons avec vous ce socle, souvent HubSpot, Salesforce ou Odoo. Si vous en utilisez déjà un, il devient votre socle : aucune migration inutile.",
+        q: "Notre ERP est ancien ou fermé. Rien ne s'y connecte.",
+        r: "Le système fonctionne sans connexion directe : il s'appuie sur vos exports et sur votre messagerie, et n'a besoin d'aucun accès en écriture à l'ERP.",
+      },
+      {
+        q: "En combien de temps voit-on un résultat ?",
+        r: "Sept jours après réception de vos exports, la liste chiffrée de vos devis ouverts est dans le cockpit et les premières relances sont prêtes. C'est l'une de nos trois garanties.",
+      },
+      {
+        q: "Notre prestataire informatique risque de bloquer.",
+        r: "Nous lui fournissons une fiche technique qui décrit les accès demandés. Aucun accès en écriture à votre ERP n'est nécessaire.",
       },
     ],
   },
   {
-    id: "donnees",
-    title: "Propriété et sécurité des données",
-    items: [
+    titre: "L'équipe et vos clients",
+    questions: [
       {
-        slug: "a-qui-appartiennent-les-systemes",
-        q: "À qui appartiennent les systèmes, et que se passe-t-il si nous arrêtons ?",
-        a: "Les systèmes vous appartiennent et continuent de fonctionner si vous arrêtez. Ils sont installés sur vos comptes (CRM, messagerie, Stripe), jamais sur une plateforme Firmsup dont vous deviendriez dépendant. En cas d'arrêt, vous récupérez la documentation complète et les accès administrateur.",
+        q: "Nos donneurs d'ordre n'aiment pas être relancés par un robot.",
+        r: "Les messages sont rédigés dans le ton de votre entreprise et validés par vos commerciaux. Ils portent une mention indiquant qu'ils ont été préparés avec l'aide d'une IA. Les envois se limitent aux heures de bureau, à un message tous les 3 jours ouvrés au plus, et s'arrêtent dès que le client répond.",
       },
       {
-        slug: "et-si-firmsup-disparait",
-        q: "Que se passe-t-il si Firmsup cesse son activité ?",
-        a: "Votre installation continue de fonctionner, car rien ne dépend de nos serveurs. Vos systèmes sont installés sur vos comptes et documentés : tout prestataire peut en reprendre la gestion à partir de la documentation que nous vous remettons.",
+        q: "L'IA peut se tromper. Qui garde la main ?",
+        r: "Votre équipe. Chaque message destiné à un client passe par l'onglet Valider. Une proposition non validée sous 48 heures ouvrées expire sans être envoyée. Si un message part par notre faute avec une erreur, le mois est offert et la règle corrigée sous 24 heures.",
       },
       {
-        slug: "ou-sont-hebergees-mes-donnees",
-        q: "Où sont hébergées nos données, et comment le RGPD est-il respecté ?",
-        a: "Vos données restent sur vos propres comptes : elles ne transitent pas par un serveur Firmsup et ne sont ni revendues ni réutilisées. Nous privilégions les outils hébergés en Europe lorsque c'est possible, et vous fournissons sur demande la liste des outils utilisés et leur lieu d'hébergement. Les traitements sont documentés et les durées de conservation définies avec vous. Vous restez responsable de traitement et Firmsup intervient comme sous-traitant : un accord de traitement des données (DPA) est signé au démarrage. Votre DSI ou votre service juridique peuvent nous contacter directement.",
+        q: "Les messages ne parleront pas comme nous.",
+        r: "Camille, l'assistante chargée du ton, apprend votre vocabulaire de métier et s'affine à chacune de vos corrections. L'objectif suivi est simple : la part des messages validés sans modification doit augmenter.",
       },
       {
-        slug: "et-si-lia-se-trompe",
-        q: "Que se passe-t-il si l'IA commet une erreur face à un client ?",
-        a: "Aucun message ne part vers un client sans garde-fou. Les systèmes qui écrivent en votre nom suivent des règles strictes, et toute situation hors du cadre prévu est transmise à un membre de votre équipe au lieu d'être envoyée. Vous décidez au démarrage de ce qui part automatiquement et de ce qui passe par une validation.",
+        q: "Mon équipe ne changera ni ses habitudes ni ses logiciels.",
+        r: "Elle n'a pas à le faire. Chacun garde son ERP et sa messagerie. Le cockpit ajoute un seul écran, où le travail arrive déjà préparé.",
       },
-    ],
-  },
-  {
-    id: "equipes",
-    title: "Vos équipes",
-    items: [
       {
-        slug: "vous-allez-remplacer-des-gens",
-        q: "Firmsup vise-t-il à supprimer des postes, et comment présenter le projet à nos équipes ?",
-        a: "Non, vos équipes conservent leur poste et sont déchargées des tâches répétitives : vos commerciaux vendent au lieu de saisir, votre service administratif pilote au lieu de recopier. Si votre objectif est de supprimer des postes, Firmsup n'est pas le bon prestataire. La crainte d'être remplacé est la principale source de réticence ; nous l'abordons dès l'audit. Ce message doit être porté par la direction auprès des équipes.",
+        q: "Mon administration des ventes va craindre d'être remplacée.",
+        r: "C'est elle qui pilote les assistants et valide leurs propositions. Ils lui retirent la ressaisie et les relances répétitives. Nous fournissons un kit pour annoncer le projet à l'équipe.",
+      },
+      {
+        q: "Mes commerciaux ne veulent pas être surveillés.",
+        r: "Le cockpit affiche à chacun ses propres affaires selon son rôle. Les règles de visibilité sont définies avec vous. L'outil sert à ne rien oublier, pas à contrôler.",
       },
     ],
   },
   {
-    id: "resultats",
-    title: "Résultats et garanties",
-    items: [
+    titre: "Prix, données et engagement",
+    questions: [
       {
-        slug: "vous-garantissez-quoi",
-        q: "Quelle garantie de résultat offrez-vous ?",
-        a: "Si, après 90 jours, vos systèmes ne vous ont pas fait gagner le temps annoncé lors de l'audit, nous poursuivons gratuitement jusqu'à ce que ce soit le cas.",
+        q: "C'est cher pour une structure comme la nôtre.",
+        r: "Nous appliquons une règle : vous devez garder au moins trois fois ce que vous payez, vérifié au diagnostic sur vos chiffres. Si ce n'est pas le cas, nous vous proposons seulement le pilote.",
       },
       {
-        slug: "dou-sortent-vos-chiffres",
-        q: "D'où viennent vos chiffres de gain de temps ?",
-        a: "Ce sont des moyennes constatées sur ce type d'installation, et non une promesse. Votre propre chiffre est mesuré lors de l'audit, à partir de vos processus réels. S'il n'est pas atteint chez vous, nous vous le disons avant toute facturation.",
+        q: "Le diagnostic est-il vraiment utile s'il est payant ?",
+        r: "C'est un livrable : un rapport chiffré que vous conservez et pouvez utiliser sans nous. Son prix est déduit de la mise en place si vous signez dans les 15 jours.",
       },
       {
-        slug: "comment-je-verifie-que-ca-marche",
-        q: "Comment suivre les résultats ?",
-        a: "Par un rapport mensuel chiffré : heures économisées, dossiers traités, délais de réponse, affaires relancées. Des indicateurs mesurés, pas des impressions.",
-      },
-    ],
-  },
-  {
-    id: "tarifs",
-    title: "Tarifs et engagement",
-    note: "L'essentiel ici, le détail sur la page Tarifs.",
-    items: [
-      {
-        slug: "combien-ca-coute",
-        q: "Quel est le prix ?",
-        a: "La mise en place démarre à 1 000 € HT ; l'abonnement mensuel est établi sur devis à l'issue de l'audit, avant toute signature. Les 9 systèmes sont inclus. Le montant dépend du périmètre, c'est-à-dire du nombre d'outils à connecter et de systèmes mis en place, et non de votre effectif : que vous ayez 12 ou 90 salariés, le mode de calcul est le même. Plus l'équipe est grande, plus le gain est important.",
-        tarifLink: true,
+        q: "Nos plans et nos prix sont confidentiels. Où vont nos données ?",
+        r: "Chaque client dispose d'une instance isolée. Vos données ne sont pas mélangées à celles d'une autre entreprise et restent exportables à tout moment. Nous vous remettons un dossier de sécurité qui détaille les traitements et les accès.",
       },
       {
-        slug: "pourquoi-un-engagement-de-12-mois",
-        q: "Pourquoi un engagement de 12 mois ?",
-        a: "Parce qu'un système d'automatisation ne s'évalue pas en trois semaines. Un engagement plus court nous obligerait aussi à facturer la mise en place à son coût réel, ce qui serait plus cher pour vous.",
-        tarifLink: true,
+        q: "Que se passe-t-il si nous arrêtons ?",
+        r: "Vous exportez l'ensemble de vos données. Votre ERP et votre messagerie n'ont pas été modifiés : rien n'est à défaire de votre côté.",
       },
       {
-        slug: "je-peux-partir-si-ca-ne-me-plait-pas",
-        q: "Pouvons-nous arrêter si les résultats ne sont pas au rendez-vous ?",
-        a: "Oui, pendant le premier mois, qui vaut période d'essai : si les systèmes n'atteignent pas les résultats annoncés lors de l'audit, vous arrêtez sans rien payer. Au-delà, la garantie de résultat à 90 jours s'applique.",
-        tarifLink: true,
+        q: "Et si nous changeons d'ERP ?",
+        r: "Le rebranchement sur votre nouvel ERP est offert s'il intervient dans les 24 mois.",
+      },
+      {
+        q: "Quel est le délai d'assistance ?",
+        r: "Une réponse sous 4 heures ouvrées, ramenée à 1 heure si un envoi est bloqué.",
       },
     ],
   },

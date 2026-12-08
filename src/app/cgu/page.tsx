@@ -1,24 +1,24 @@
 import LegalPage from "@/components/LegalPage"
-import { pageMetadata } from "@/lib/metadata"
+import type { Metadata } from "next"
 
-export const metadata = pageMetadata(
-  "Conditions générales d'utilisation - Firmsup",
-  "CGU du site Firmsup : accès au site, services proposés, responsabilités.",
-)
+export const metadata: Metadata = {
+  title: "Conditions d'utilisation",
+  description: "Conditions générales d'utilisation du site Firmsup.",
+}
 
 export default function CguPage() {
   return (
     <LegalPage
       eyebrow="Légal"
       title="Conditions générales d'utilisation"
-      updated="10 septembre 2026"
-      intro="Les présentes conditions générales d'utilisation (CGU) encadrent l'accès et l'usage du site firmsup.io. En naviguant sur le Site, vous les acceptez sans réserve."
+      updated="8 décembre 2026"
+      intro="Les présentes conditions générales d'utilisation (CGU) encadrent l'accès et l'usage du site firmsup.fr. En naviguant sur le Site, vous les acceptez sans réserve."
       sections={[
         {
           heading: "Objet",
           paragraphs: [
-            "Les présentes CGU définissent les conditions dans lesquelles les visiteurs accèdent au Site et utilisent les services d'information et de prise de contact qu'il propose : présentation des 9 systèmes d'automatisation Firmsup, simulateur de gain, demande d'audit.",
-            "Elles ne se substituent pas au contrat de prestation signé entre Firmsup et ses clients, qui régit seul la fourniture des services (mise en place et abonnement). En cas de contradiction, le contrat de prestation prévaut.",
+            "Les présentes CGU définissent les conditions dans lesquelles les visiteurs accèdent au Site et utilisent les services d'information et de prise de contact qu'il propose : présentation des assistants et du cockpit Firmsup, tarifs, demande de diagnostic.",
+            "Elles ne se substituent pas au contrat de prestation signé entre Firmsup et ses clients, qui régit seul la fourniture des services (diagnostic, pilote, mise en place et abonnement). En cas de contradiction, le contrat de prestation prévaut.",
           ],
         },
         {
@@ -30,20 +30,20 @@ export default function CguPage() {
         {
           heading: "Services présentés",
           paragraphs: [
-            "Firmsup met en place et assure le suivi de 9 systèmes d'automatisation, reliés à un même socle et connectés aux outils existants de l'entreprise cliente.",
-            "L'offre est présentée à titre indicatif sur le Site : mise en place à partir de 1 000 € HT et abonnement mensuel établi sur devis, communiqués à l'issue de l'audit et avant toute signature, avec un engagement de 12 mois. Les conditions précises - premier mois de test de 30 jours, garantie de résultat à 90 jours, réversibilité - sont détaillées dans le contrat de prestation.",
+            "Firmsup met en place et assure le suivi d'assistants spécialisés dans le processus commercial des entreprises industrielles, ainsi que d'un logiciel de pilotage (le cockpit), reliés aux outils existants du client.",
+            "Les prix affichés sur le Site sont indiqués hors taxes et à titre d'information. Ils ne constituent pas une offre ferme : seule la proposition écrite remise au client, puis le contrat signé, engagent Firmsup. Les garanties décrites sur le Site s'appliquent dans les conditions prévues par ce contrat.",
           ],
         },
         {
-          heading: "Audit",
+          heading: "Demande de diagnostic",
           paragraphs: [
-            "La demande d'audit effectuée via le Site est sans engagement. Elle donne lieu à un échange d'environ 30 minutes destiné à identifier les tâches automatisables de l'entreprise. Elle ne crée aucune obligation d'achat pour le visiteur ni aucune obligation de contracter pour Firmsup.",
+            "La demande effectuée via le Site est sans engagement. Elle donne lieu à un premier échange gratuit d'environ 30 minutes. Elle ne crée aucune obligation d'achat pour le visiteur ni aucune obligation de contracter pour Firmsup. Le diagnostic lui-même est une prestation payante, qui fait l'objet d'un accord distinct.",
           ],
         },
         {
-          heading: "Simulateur de gain",
+          heading: "Exemples et démonstrations",
           paragraphs: [
-            "Le simulateur disponible sur le Site fournit une estimation indicative, calculée à partir de moyennes constatées et des informations saisies par le visiteur. Cette estimation ne constitue ni un devis, ni une promesse de résultat. Le chiffrage réel est établi lors de l'audit.",
+            "Les exemples chiffrés du Site reposent sur des entreprises fictives et sur des hypothèses indiquées à côté de chaque exemple. Les captures et la vidéo du logiciel montrent une entreprise de démonstration et des données fictives. Ces éléments ne constituent ni un devis ni une promesse de résultat.",
           ],
         },
         {
@@ -61,7 +61,7 @@ export default function CguPage() {
         {
           heading: "Données personnelles",
           paragraphs: [
-            "Les données transmises via les formulaires et l'assistant FAQ du Site sont traitées conformément au RGPD et à notre Politique de confidentialité, accessible depuis le pied de page. Elles ne sont jamais revendues. La Politique de confidentialité liste les prestataires qui les traitent et leur localisation ; un hébergement européen est privilégié lorsque c'est possible.",
+            "Les données transmises via les formulaires du Site sont traitées conformément au RGPD et à notre Politique de confidentialité, accessible depuis le pied de page. Elles ne sont jamais revendues. La Politique de confidentialité liste les prestataires qui les traitent et leur localisation ; un hébergement européen est privilégié lorsque c'est possible.",
           ],
         },
         {
