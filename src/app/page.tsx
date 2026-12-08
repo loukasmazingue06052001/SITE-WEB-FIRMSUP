@@ -33,6 +33,73 @@ const FUITES = [
   },
 ]
 
+const PROMESSES = [
+  {
+    icone: Clock,
+    titre: "Récupérer du temps, sans embaucher",
+    texte:
+      "Le tri des e-mails, la ressaisie des documents, la préparation des rendez-vous et les relances ne reposent plus sur vos salariés. Ils valident en quelques minutes ce qui leur prenait des heures.",
+    qui: ["alex", "paul", "jules", "ines"],
+    equipe: "Alex, Paul, Jules et Inès",
+  },
+  {
+    icone: Wallet,
+    titre: "Récupérer du chiffre d'affaires",
+    texte:
+      "Chaque devis est relancé jusqu'à la réponse, chaque client qui cesse de commander est recontacté, chaque facture est suivie jusqu'au paiement. Le chiffre d'affaires déjà travaillé ne se perd plus.",
+    qui: ["lea", "max", "nina", "victor"],
+    equipe: "Léa, Max, Nina et Victor",
+  },
+  {
+    icone: Users,
+    titre: "Fluidifier les échanges dans vos services",
+    texte:
+      "Commerce, administration des ventes et comptabilité partagent le même écran. Chacun sait quoi valider, qui appeler et où en est chaque affaire, sans e-mail interne ni réunion de plus.",
+    qui: ["hugo", "sarah", "camille"],
+    equipe: "Hugo, Sarah et Camille",
+  },
+]
+
+const RISQUE = [
+  ["Un diagnostic qui vous reste", "Le rapport chiffré vous appartient, que vous poursuiviez ou non."],
+  ["Un pilote avant le programme", "90 jours sur une partie de vos devis, comparés à un groupe témoin. Son prix est déduit de la suite."],
+  ["Un résultat garanti", "Si la marge récupérée ne couvre pas le prix du pilote, nous continuons gratuitement jusqu'à ce qu'elle le couvre."],
+  ["Rien à défaire", "Vos outils ne sont pas modifiés et vos données restent exportables. Vous arrêtez sans chantier de retour."],
+]
+
+const CAS = [
+  {
+    promesse: "Récupérer du chiffre d'affaires",
+    entreprise: "Une PME de 60 salariés qui vend sur devis",
+    contexte: "50 devis par mois, 8 000 € en moyenne, marge de 30 %",
+    avant: "Seuls les plus gros devis sont relancés, quand un commercial y pense. 80 anciens clients ne commandent plus.",
+    avec: "Léa relance chaque devis à 3, 7 et 14 jours. Max recontacte les clients inactifs, les meilleurs d'abord.",
+    chiffre: "61 200 €",
+    legende: "de marge récupérée sur un an",
+    calcul: "Hypothèses : 3 points de signature en plus (43 200 € de marge) et 5 % des clients inactifs réactivés à 15 000 € par an (18 000 € de marge).",
+  },
+  {
+    promesse: "Récupérer du temps, sans embaucher",
+    entreprise: "Un bureau d'études de 22 salariés",
+    contexte: "120 bons de commande et cahiers des charges par mois",
+    avant: "Chaque document est recopié à la main, 15 minutes pièce. Le dirigeant trie 80 e-mails chaque matin.",
+    avec: "Paul extrait les champs, l'équipe relit les seuls points incertains. Alex distribue le courrier avant 8 heures.",
+    chiffre: "40 heures",
+    legende: "rendues à l'équipe chaque mois",
+    calcul: "Hypothèses : 12 minutes gagnées par document (24 h) et 45 minutes de tri évitées par jour ouvré (16 h).",
+  },
+  {
+    promesse: "Fluidifier les échanges dans vos services",
+    entreprise: "Un installateur de 45 salariés",
+    contexte: "3 commerciaux, 2 personnes à l'administration des ventes, 1 comptable",
+    avant: "Un client en litige sur une facture reçoit le même jour une offre commerciale. Le commercial l'apprend en rendez-vous.",
+    avec: "Victor signale le litige, Sarah suspend les propositions, Jules l'inscrit dans la note remise la veille du rendez-vous.",
+    chiffre: "1 écran",
+    legende: "partagé par les trois services",
+    calcul: "Hypothèse : chaque information client est saisie une fois et visible par tous, au lieu de circuler par e-mails internes.",
+  },
+]
+
 const ICONES_SECURITE = [UserCheck, Lock, PauseCircle, Clock]
 
 export default function Accueil() {
@@ -49,9 +116,9 @@ export default function Accueil() {
           <h1 className="entree entree-1 mt-4 text-[clamp(36px,5.2vw,60px)] font-semibold">
             Signez plus des devis que vous chiffrez déjà, sans embaucher.
           </h1>
-          <p className="entree entree-2 mx-auto mt-6 max-w-[640px] text-[19px] leading-relaxed text-doux">
-            Onze assistants spécialisés suivent chaque devis jusqu&apos;à la réponse, réactivent vos clients dormants et
-            relancent vos factures. Ils préparent, votre équipe valide.
+          <p className="entree entree-2 mx-auto mt-6 max-w-[660px] text-[19px] leading-relaxed text-doux">
+            Onze assistants spécialisés vous rendent du temps, récupèrent le chiffre d&apos;affaires qui dort dans vos devis et
+            fluidifient les échanges entre vos services. Ils préparent, votre équipe valide.
           </p>
           <div className="entree entree-3 mt-9 flex flex-col justify-center gap-3 sm:flex-row">
             <Bouton href="/diagnostic" fleche>
@@ -62,7 +129,7 @@ export default function Accueil() {
             </Bouton>
           </div>
           <ul className="entree entree-3 mt-8 flex flex-wrap justify-center gap-x-7 gap-y-2 text-[15px] text-doux">
-            {["Branché sur vos outils", "Aucun logiciel à apprendre", "Pilote mesuré avec groupe témoin"].map((t) => (
+            {["Pilote de 90 jours, mesuré", "Résultat garanti par contrat", "Vos outils restent en place"].map((t) => (
               <li key={t} className="flex items-center gap-2">
                 <Check className="size-4 text-succes" aria-hidden="true" />
                 {t}
@@ -74,8 +141,55 @@ export default function Accueil() {
 
       <Outils />
 
-      {/* La visite guidée */}
+      {/* Les trois promesses */}
       <Section>
+        <TitreSection
+          centre
+          surtitre="Ce que vous y gagnez"
+          titre="Trois résultats, mesurés dans votre cockpit."
+        />
+        <div className="apparait-serie mt-14 grid gap-6 md:grid-cols-3">
+          {PROMESSES.map((p) => (
+            <article key={p.titre} className="carte-vive flex flex-col rounded-xl border border-trait bg-surface p-7">
+              <p.icone className="size-7 text-accent" aria-hidden="true" />
+              <h3 className="mt-5 text-[22px] font-semibold leading-snug">{p.titre}</h3>
+              <p className="mt-3 text-[16px] leading-relaxed text-doux">{p.texte}</p>
+              <div className="mt-auto flex items-center gap-3 pt-7">
+                <div className="flex -space-x-2">
+                  {p.qui.map((slug) => (
+                    <Image key={slug} src={`/assistants/${slug}.webp`} alt="" width={34} height={34} className="rounded-full ring-2 ring-surface" />
+                  ))}
+                </div>
+                <p className="text-[13px] leading-snug text-doux">{p.equipe}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        {/* Un petit risque */}
+        <div className="apparait mt-8 rounded-xl border border-trait bg-surface-2 p-7 md:p-9">
+          <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
+            <div>
+              <p className="surtitre">Un petit risque</p>
+              <h3 className="mt-2 text-[clamp(22px,2.4vw,28px)] font-semibold">Vous vérifiez sur vos chiffres avant d&apos;engager le reste.</h3>
+            </div>
+            <Link href="/tarifs#garanties" className="inline-flex shrink-0 items-center gap-1.5 text-[15px] font-semibold text-accent-encre hover:underline">
+              Lire les garanties <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </div>
+          <ul className="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+            {RISQUE.map(([t, d]) => (
+              <li key={t} className="border-t border-encre/70 pt-4">
+                <p className="text-[16px] font-semibold">{t}</p>
+                <p className="mt-1.5 text-[15px] leading-relaxed text-doux">{d}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Section>
+
+      {/* La visite guidée */}
+      <Section className="border-t border-trait bg-surface">
         <TitreSection
           centre
           surtitre="Le logiciel en une minute"
@@ -185,41 +299,41 @@ export default function Accueil() {
         </div>
       </section>
 
-      {/* Exemple chiffré */}
+      {/* Cas illustratifs */}
       <Section>
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.05fr] lg:items-center">
-          <TitreSection
-            surtitre="Ce que cela représente"
-            titre="Quelques points de signature en plus suffisent à changer une année."
-            intro="Voici le calcul, hypothèses comprises. Au diagnostic, nous le refaisons avec vos propres chiffres."
-          />
-          <div className="apparait carte-vive rounded-xl border border-trait bg-surface p-7 md:p-9">
-            <p className="text-[13px] font-semibold text-doux">Exemple illustratif, entreprise fictive</p>
-            <h3 className="mt-2 text-[22px] font-semibold">Une PME de 60 salariés qui vend sur devis</h3>
-            <p className="mt-1 text-[15px] text-doux">50 devis par mois, 8 000 € en moyenne, marge de 30 %</p>
-            <dl className="chiffres mt-7 divide-y divide-trait border-y border-trait">
-              {[
-                ["Devis relancés par Léa", "+3 points de signature", "43 200 €"],
-                ["Clients dormants réactivés par Max", "5 % de 80 clients à 15 000 € par an", "18 000 €"],
-              ].map(([t, h, v]) => (
-                <div key={t} className="flex items-start justify-between gap-4 py-4">
-                  <dt>
-                    <span className="block font-medium">{t}</span>
-                    <span className="text-[14px] text-doux">{h}</span>
-                  </dt>
-                  <dd className="whitespace-nowrap font-titre text-[21px] font-semibold">{v}</dd>
+        <TitreSection
+          surtitre="Trois cas pour se représenter le résultat"
+          titre="Ce que cela change, dans une entreprise comme la vôtre."
+          intro="Ces entreprises sont fictives et les chiffres sont des hypothèses, détaillées pour chaque cas. Au diagnostic, nous refaisons le calcul avec vos propres chiffres."
+        />
+        <div className="apparait-serie mt-14 grid gap-6 lg:grid-cols-3">
+          {CAS.map((c) => (
+            <article key={c.entreprise} className="carte-vive flex flex-col rounded-xl border border-trait bg-surface p-7">
+              <p className="text-[13px] font-semibold text-doux">Exemple illustratif, entreprise fictive</p>
+              <p className="mt-4 text-[14px] font-semibold text-accent-encre">{c.promesse}</p>
+              <h3 className="mt-1 text-[21px] font-semibold leading-snug">{c.entreprise}</h3>
+              <p className="mt-1 text-[14px] text-doux">{c.contexte}</p>
+              <dl className="mt-6 space-y-4 border-t border-trait pt-5 text-[15px] leading-relaxed">
+                <div>
+                  <dt className="font-semibold">Avant</dt>
+                  <dd className="mt-1 text-doux">{c.avant}</dd>
                 </div>
-              ))}
-            </dl>
-            <div className="mt-5 flex items-end justify-between gap-4">
-              <p className="text-[15px] text-doux">Marge récupérée sur un an</p>
-              <p className="chiffres whitespace-nowrap font-titre text-[34px] font-semibold text-accent">61 200 €</p>
-            </div>
-            <p className="mt-4 text-[13px] leading-relaxed text-doux">
-              Le gain réel dépend de votre volume de devis, de votre taux de signature et de votre marge.
-            </p>
-          </div>
+                <div>
+                  <dt className="font-semibold">Avec l&apos;équipe</dt>
+                  <dd className="mt-1 text-doux">{c.avec}</dd>
+                </div>
+              </dl>
+              <div className="mt-auto pt-7">
+                <p className="chiffres font-titre text-[34px] font-semibold leading-none text-accent">{c.chiffre}</p>
+                <p className="mt-2 text-[15px] font-medium">{c.legende}</p>
+                <p className="mt-2 text-[13px] leading-relaxed text-doux">{c.calcul}</p>
+              </div>
+            </article>
+          ))}
         </div>
+        <p className="mt-6 text-[13px] text-doux">
+          Le gain réel dépend de votre volume de devis, de votre taux de signature, de votre marge et de votre organisation.
+        </p>
       </Section>
 
       {/* Démarrer */}

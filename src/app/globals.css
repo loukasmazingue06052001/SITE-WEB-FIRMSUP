@@ -149,7 +149,7 @@ p { text-wrap: pretty; }
   mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
 }
 .roue {
-  --taille: clamp(1040px, 118vw, 1900px);
+  --taille: clamp(1240px, 122vw, 1960px);
   --tete: clamp(62px, 7vw, 100px);
   position: absolute;
   top: 28px;

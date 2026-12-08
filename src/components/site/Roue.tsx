@@ -3,6 +3,19 @@ import { ASSISTANTS } from "@/content/assistants"
 
 // Roue des assistants : les onze têtes tournent lentement sur un grand cercle dont on ne voit que le haut.
 // Animation en CSS seul (deux rotations opposées pour garder les visages droits), décorative.
+const MISSIONS: Record<string, string> = {
+  alex: "Trie vos e-mails",
+  hugo: "Accueille les demandes",
+  paul: "Lit vos documents",
+  lea: "Relance vos devis",
+  max: "Réveille vos clients",
+  nina: "Suit vos prospects",
+  jules: "Prépare vos rendez-vous",
+  sarah: "Fidélise vos clients",
+  victor: "Relance vos factures",
+  ines: "Répond à vos clients",
+  camille: "Écrit avec votre ton",
+}
 const TOUR = [...ASSISTANTS, ...ASSISTANTS]
 
 export function Roue() {
@@ -18,7 +31,7 @@ export function Roue() {
                   <span className="roue-tete" style={{ ["--couleur" as string]: a.couleur }}>
                     <Image src={`/assistants/${a.slug}.webp`} alt="" width={100} height={100} priority={i < 3 || i > TOUR.length - 3} />
                   </span>
-                  <span className="roue-nom">{a.prenom}</span>
+                  <span className="roue-nom">{MISSIONS[a.slug] ?? a.poste}</span>
                 </div>
               </div>
             </div>
