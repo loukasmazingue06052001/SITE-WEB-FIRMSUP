@@ -46,7 +46,7 @@ export default function MentionsLegalesPage() {
         {
           heading: "Responsabilité",
           paragraphs: [
-            "Firms'up s'efforce d'assurer l'exactitude et la mise à jour des informations diffusées sur le Site, mais ne peut garantir l'absence d'erreurs ou d'omissions. Les exemples chiffrés présentés sur le Site sont des illustrations fondées sur des entreprises fictives et des hypothèses indiquées : ils ne constituent pas un engagement de résultat. Les captures du logiciel montrent des données de démonstration. Les garanties applicables sont celles du contrat signé avec chaque client.",
+            "Firms'up s'efforce d'assurer l'exactitude et la mise à jour des informations diffusées sur le Site, mais ne peut garantir l'absence d'erreurs ou d'omissions. Les exemples chiffrés présentés sur le Site sont des illustrations fondées sur des entreprises fictives et une base de calcul indiquée : ils ne constituent pas un engagement de résultat. Les captures du logiciel montrent des données de démonstration. Les garanties applicables sont celles du contrat signé avec chaque client.",
             "Firms'up ne saurait être tenue responsable des dommages directs ou indirects résultant de l'accès au Site ou de son utilisation, ni du contenu des sites tiers accessibles par des liens.",
           ],
         },
