@@ -5,6 +5,7 @@ import { CONTACT_EMAIL } from "@/lib/forms"
 
 export const metadata: Metadata = {
   title: "Contact",
+  alternates: { canonical: "/contact" },
   description: "Une question sur les assistants, le cockpit ou les tarifs : écrivez-nous, nous répondons sous un jour ouvré.",
 }
 

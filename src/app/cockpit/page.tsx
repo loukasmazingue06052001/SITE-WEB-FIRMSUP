@@ -9,9 +9,10 @@ import apportValeur from "../../../public/cockpit/apport-de-valeur.webp"
 import menuAffaires from "../../../public/cockpit/menu-affaires.webp"
 
 export const metadata: Metadata = {
-  title: "Le cockpit",
+  title: "Le cockpit : un écran pour valider le travail des assistants",
+  alternates: { canonical: "/cockpit" },
   description:
-    "Ma journée, Valider, Affaires, Apport de valeur : le cockpit Firmsup réunit tout ce que préparent les assistants, sur ordinateur et sur téléphone.",
+    "Ma journée, Valider, Affaires, Apport de valeur : le cockpit Firms'up réunit tout ce que préparent les assistants, sur ordinateur et sur téléphone.",
 }
 
 const MA_JOURNEE = [
@@ -141,7 +142,7 @@ export default function PageCockpit() {
           inverse
           titre="Apport de valeur"
           texte="Ce que l'équipe vous rapporte, assistant par assistant : la marge récupérée sur les devis, les clients réactivés et les factures, et le temps rendu à vos salariés, valorisé au coût de chaque poste."
-          points={["Marge récupérée et temps gagné, séparés", "Trésorerie libérée affichée à part, jamais additionnée", "Le même calcul que celui du rapport de pilote"]}
+          points={["Marge récupérée et temps gagné, séparés", "Trésorerie libérée affichée à part, jamais additionnée", "Le même calcul que celui du rapport des 90 jours"]}
           visuel={
             <div className="zoom-defile ombre overflow-hidden rounded-xl border border-trait">
               <Image src={apportValeur} alt="L'onglet Apport de valeur : total gagné, temps libéré et détail par assistant" placeholder="blur" sizes="(min-width: 1024px) 640px, 100vw" className="h-auto w-full" />

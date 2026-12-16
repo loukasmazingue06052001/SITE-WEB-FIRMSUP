@@ -1,4 +1,4 @@
-// Les 11 assistants de Firmsup : source unique pour le menu, l'accueil et les fiches.
+// Les 11 assistants de Firms'up : source unique pour le menu, l'accueil et les fiches.
 // Texte tiré des fiches de poste (projet, 08/12/2026). Exemples = données de démonstration.
 
 export type Assistant = {

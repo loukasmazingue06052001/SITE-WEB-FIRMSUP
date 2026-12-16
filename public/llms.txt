@@ -1,0 +1,34 @@
+# Firms'up
+
+> Firms'up équipe les PME françaises qui vendent sur devis de onze assistants spécialisés dans le processus commercial, réunis dans un cockpit. Les assistants préparent (relances, saisies, briefs, encaissements), l'équipe de l'entreprise valide. Rien d'irréversible ne part sans validation humaine. Site : https://www.firmsup.fr
+
+## Ce que fait Firms'up
+
+- Relance de chaque devis à 3, 7 et 14 jours (Léa), clients qui cessent de commander repérés et recontactés (Max).
+- Tri des e-mails et des demandes entrantes (Alex, Hugo), saisie des commandes et documents reçus (Paul).
+- Suivi des prospects (Nina), brief avant rendez-vous (Jules), accueil et fidélisation (Sarah), relance des factures (Victor), assistance client (Inès), ton des messages (Camille).
+- Le logiciel s'adapte aux process de chaque entreprise : diagnostic des process, simplification, réglage des assistants, mesure des 90 premiers jours face à un groupe témoin.
+- Les outils existants (logiciel de gestion, messagerie) restent en place et ne sont pas modifiés.
+
+## Heures rendues par poste (scénario moyen, PME de 20 à 50 salariés, hypothèses vérifiées sur les chiffres du client pendant les 90 premiers jours)
+
+- Administration des ventes : environ 11,8 h par semaine et par personne.
+- Commercial : environ 7,4 h par semaine.
+- Chiffreur : environ 3,7 h par semaine.
+- Comptabilité : environ 2,7 h par semaine.
+- Direction : environ 1,9 h par semaine.
+
+## Tarifs (hors taxes, par utilisateur et par mois, minimum 3 utilisateurs)
+
+- Firms'up complet (11 assistants, cockpit, mobile, bureau 3D) : 149 € à l'année, 179 € sans engagement, mise en place 10 000 €.
+- Commercial (6 assistants) : 99 € à l'année, 119 € sans engagement, mise en place 6 000 €.
+- Relance (Léa et Max) : 59 € à l'année, 69 € sans engagement, mise en place 3 900 €.
+- Diagnostic : 2 000 €, déduit de la mise en place si signature sous 15 jours.
+
+## Pages utiles
+
+- [Tarifs et questions fréquentes](https://www.firmsup.fr/tarifs)
+- [Les 11 assistants](https://www.firmsup.fr/assistants)
+- [Le cockpit](https://www.firmsup.fr/cockpit)
+- [Réserver un diagnostic](https://www.firmsup.fr/diagnostic)
+- [À propos](https://www.firmsup.fr/about)

@@ -3,7 +3,8 @@ import type { Metadata } from "next"
 
 export const metadata: Metadata = {
   title: "Conditions d'utilisation",
-  description: "Conditions générales d'utilisation du site Firmsup.",
+  alternates: { canonical: "/cgu" },
+  description: "Conditions générales d'utilisation du site Firms'up.",
 }
 
 export default function CguPage() {
@@ -17,27 +18,27 @@ export default function CguPage() {
         {
           heading: "Objet",
           paragraphs: [
-            "Les présentes CGU définissent les conditions dans lesquelles les visiteurs accèdent au Site et utilisent les services d'information et de prise de contact qu'il propose : présentation des assistants et du cockpit Firmsup, tarifs, demande de diagnostic.",
-            "Elles ne se substituent pas au contrat de prestation signé entre Firmsup et ses clients, qui régit seul la fourniture des services (diagnostic, pilote, mise en place et abonnement). En cas de contradiction, le contrat de prestation prévaut.",
+            "Les présentes CGU définissent les conditions dans lesquelles les visiteurs accèdent au Site et utilisent les services d'information et de prise de contact qu'il propose : présentation des assistants et du cockpit Firms'up, tarifs, demande de diagnostic.",
+            "Elles ne se substituent pas au contrat de prestation signé entre Firms'up et ses clients, qui régit seul la fourniture des services (diagnostic, mise en place et abonnement). En cas de contradiction, le contrat de prestation prévaut.",
           ],
         },
         {
           heading: "Accès au site",
           paragraphs: [
-            "Le Site est accessible gratuitement, 24h/24 et 7j/7, sous réserve des interruptions nécessaires à sa maintenance ou de cas de force majeure. Firmsup ne garantit pas une disponibilité ininterrompue et ne saurait être tenue responsable d'une indisponibilité temporaire.",
+            "Le Site est accessible gratuitement, 24h/24 et 7j/7, sous réserve des interruptions nécessaires à sa maintenance ou de cas de force majeure. Firms'up ne garantit pas une disponibilité ininterrompue et ne saurait être tenue responsable d'une indisponibilité temporaire.",
           ],
         },
         {
           heading: "Services présentés",
           paragraphs: [
-            "Firmsup met en place et assure le suivi d'assistants spécialisés dans le processus commercial des entreprises, ainsi que d'un logiciel de pilotage (le cockpit), reliés aux outils existants du client.",
-            "Les prix affichés sur le Site sont indiqués hors taxes et à titre d'information. Ils ne constituent pas une offre ferme : seule la proposition écrite remise au client, puis le contrat signé, engagent Firmsup. Les garanties décrites sur le Site s'appliquent dans les conditions prévues par ce contrat.",
+            "Firms'up met en place et assure le suivi d'assistants spécialisés dans le processus commercial des entreprises, ainsi que d'un logiciel de pilotage (le cockpit), reliés aux outils existants du client.",
+            "Les prix affichés sur le Site sont indiqués hors taxes et à titre d'information. Ils ne constituent pas une offre ferme : seule la proposition écrite remise au client, puis le contrat signé, engagent Firms'up. Les garanties décrites sur le Site s'appliquent dans les conditions prévues par ce contrat.",
           ],
         },
         {
           heading: "Demande de diagnostic",
           paragraphs: [
-            "La demande effectuée via le Site est sans engagement. Elle donne lieu à un premier échange gratuit d'environ 30 minutes. Elle ne crée aucune obligation d'achat pour le visiteur ni aucune obligation de contracter pour Firmsup. Le diagnostic lui-même est une prestation payante, qui fait l'objet d'un accord distinct.",
+            "La demande effectuée via le Site est sans engagement. Elle donne lieu à un premier échange gratuit d'environ 30 minutes. Elle ne crée aucune obligation d'achat pour le visiteur ni aucune obligation de contracter pour Firms'up. Le diagnostic lui-même est une prestation payante, qui fait l'objet d'un accord distinct.",
           ],
         },
         {
@@ -67,7 +68,7 @@ export default function CguPage() {
         {
           heading: "Modification des CGU",
           paragraphs: [
-            "Firmsup peut faire évoluer les présentes CGU à tout moment. La version applicable est celle en ligne à la date de consultation du Site, identifiée par sa date de mise à jour.",
+            "Firms'up peut faire évoluer les présentes CGU à tout moment. La version applicable est celle en ligne à la date de consultation du Site, identifiée par sa date de mise à jour.",
           ],
         },
         {

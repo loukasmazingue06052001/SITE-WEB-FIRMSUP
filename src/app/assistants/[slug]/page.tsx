@@ -17,7 +17,11 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const a = assistant((await params).slug)
   if (!a) return {}
-  return { title: `${a.prenom}, ${a.poste.toLowerCase()}`, description: `${a.mission} ${a.phrase}` }
+  return {
+    title: `${a.prenom}, ${a.poste.toLowerCase()}`,
+    description: `${a.mission} ${a.phrase}`,
+    alternates: { canonical: `/assistants/${a.slug}` },
+  }
 }
 
 export default async function FicheAssistant({ params }: Props) {

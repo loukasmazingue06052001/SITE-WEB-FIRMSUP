@@ -82,7 +82,7 @@ export const FICHES: Record<string, Fiche> = {
     soulage: "Les commerciaux et les chiffreurs",
     declencheurs: [
       "Un devis est envoyé, lu dans votre logiciel de gestion ou saisi",
-      "Pendant le pilote, une moitié des devis tirée au sort n'est pas relancée et sert de groupe témoin",
+      "Pendant les 90 premiers jours, une moitié des devis tirée au sort n'est pas relancée et sert de groupe témoin",
     ],
     etapes: [
       "Suit chaque devis ouvert, son montant et son interlocuteur",

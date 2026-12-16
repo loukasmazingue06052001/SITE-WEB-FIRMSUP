@@ -1,15 +1,41 @@
+import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, Check, Clock, FileText, Lock, PauseCircle, ShieldCheck, UserCheck, Users, Wallet } from "lucide-react"
+import { PACKS } from "@/content/packs"
 import { Bouton } from "@/components/site/Bouton"
 import { AppelFinal } from "@/components/site/AppelFinal"
 import { VisiteGuidee } from "@/components/site/VisiteGuidee"
-import { Roue } from "@/components/site/Roue"
+import { HeroEquipe } from "@/components/site/HeroEquipe"
+import { HeuresParPoste } from "@/components/site/HeuresParPoste"
+import { Calculateur } from "@/components/site/Calculateur"
+import { FaconDeTravailler } from "@/components/site/FaconDeTravailler"
 import { Outils } from "@/components/site/Outils"
 import { Section, TitreSection } from "@/components/site/Section"
 import { ASSISTANTS } from "@/content/assistants"
-import { CHIFFRES_SOURCES, GARANTIES, PARCOURS, SECURITE_POINTS } from "@/content/offre"
+import { CHIFFRES_SOURCES, GARANTIES, SECURITE_POINTS } from "@/content/offre"
 import apportValeur from "../../public/cockpit/apport-de-valeur.webp"
+
+export const metadata: Metadata = { alternates: { canonical: "/" } }
+
+const LOGICIEL = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Firms'up",
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web, iOS, Android",
+  inLanguage: "fr",
+  publisher: { "@id": "https://www.firmsup.fr/#organisation" },
+  description:
+    "Onze assistants spécialisés et un cockpit pour le processus commercial des PME : relance des devis, clients dormants, saisie des documents, préparation des rendez-vous, encaissement des factures.",
+  offers: PACKS.map((p) => ({
+    "@type": "Offer",
+    name: p.nom,
+    price: p.annuel,
+    priceCurrency: "EUR",
+    url: "https://www.firmsup.fr/tarifs",
+  })),
+}
 
 const FUITES = [
   {
@@ -31,40 +57,6 @@ const FUITES = [
     texte: "Relancer un bon client gêne, alors la relance attend. Pendant ce temps, vous financez sa trésorerie avec la vôtre.",
     avec: "Victor relance chaque facture au bon moment, sur le bon ton.",
   },
-]
-
-const PROMESSES = [
-  {
-    icone: Clock,
-    titre: "Récupérer du temps, sans embaucher",
-    texte:
-      "Le tri des e-mails, la ressaisie des documents, la préparation des rendez-vous et les relances ne reposent plus sur vos salariés. Ils valident en quelques minutes ce qui leur prenait des heures.",
-    qui: ["alex", "paul", "jules", "ines"],
-    equipe: "Alex, Paul, Jules et Inès",
-  },
-  {
-    icone: Wallet,
-    titre: "Récupérer du chiffre d'affaires",
-    texte:
-      "Chaque devis est relancé jusqu'à la réponse, chaque client qui cesse de commander est recontacté, chaque facture est suivie jusqu'au paiement. Le chiffre d'affaires déjà travaillé ne se perd plus.",
-    qui: ["lea", "max", "nina", "victor"],
-    equipe: "Léa, Max, Nina et Victor",
-  },
-  {
-    icone: Users,
-    titre: "Fluidifier les échanges dans vos services",
-    texte:
-      "Commerce, administration des ventes et comptabilité partagent le même écran. Chacun sait quoi valider, qui appeler et où en est chaque affaire, sans e-mail interne ni réunion de plus.",
-    qui: ["hugo", "sarah", "camille"],
-    equipe: "Hugo, Sarah et Camille",
-  },
-]
-
-const RISQUE = [
-  ["Un diagnostic qui vous reste", "Le rapport chiffré vous appartient, que vous poursuiviez ou non."],
-  ["Un pilote avant le programme", "90 jours sur une partie de vos devis, comparés à un groupe témoin. Son prix est déduit de la suite."],
-  ["Un résultat garanti", "Si la marge récupérée ne couvre pas le prix du pilote, nous continuons gratuitement jusqu'à ce qu'elle le couvre."],
-  ["Rien à défaire", "Vos outils ne sont pas modifiés et vos données restent exportables. Vous arrêtez sans chantier de retour."],
 ]
 
 const CAS = [
@@ -105,31 +97,30 @@ const ICONES_SECURITE = [UserCheck, Lock, PauseCircle, Clock]
 export default function Accueil() {
   return (
     <main>
-      {/* Haut de page : la roue des assistants, puis les textes centrés dessous */}
-      <section className="relative overflow-hidden">
-        <Roue />
-        <div className="relative mx-auto max-w-[820px] px-5 pb-16 pt-[clamp(200px,21vw,330px)] text-center md:px-8 md:pb-20">
+      {/* Haut de page : le message, puis l'équipe autour du cockpit */}
+      <section className="relative overflow-hidden pb-16 md:pb-20">
+        <div className="relative mx-auto max-w-[860px] px-5 pt-16 text-center md:px-8 md:pt-24">
           <p className="surtitre entree inline-flex items-center gap-2.5">
             <span className="pouls inline-block size-2 rounded-full bg-succes" aria-hidden="true" />
             Pour les PME qui vendent sur devis
           </p>
           <h1 className="entree entree-1 mt-4 text-[clamp(36px,5.2vw,60px)] font-semibold">
-            Signez plus des devis que vous chiffrez déjà, sans embaucher.
+            Des heures rendues à chaque poste, de la marge en plus, sans embaucher.
           </h1>
-          <p className="entree entree-2 mx-auto mt-6 max-w-[660px] text-[19px] leading-relaxed text-doux">
-            Onze assistants spécialisés vous rendent du temps, récupèrent le chiffre d&apos;affaires qui dort dans vos devis et
-            fluidifient les échanges entre vos services. Ils préparent, votre équipe valide.
+          <p className="entree entree-2 mx-auto mt-6 max-w-[680px] text-[19px] leading-relaxed text-doux">
+            Firms&apos;up réunit onze assistants spécialisés et un cockpit. Ils relancent vos devis, saisissent vos documents, préparent vos
+            rendez-vous et suivent vos factures. Votre équipe valide, d&apos;un geste.
           </p>
           <div className="entree entree-3 mt-9 flex flex-col justify-center gap-3 sm:flex-row">
             <Bouton href="/diagnostic" fleche>
-              Réserver un diagnostic
+              Réserver mon diagnostic
             </Bouton>
-            <Bouton href="/assistants" variante="contour">
-              Découvrir les assistants
+            <Bouton href="#calculateur" variante="contour">
+              Calculer mes heures gagnées
             </Bouton>
           </div>
           <ul className="entree entree-3 mt-8 flex flex-wrap justify-center gap-x-7 gap-y-2 text-[15px] text-doux">
-            {["Pilote de 90 jours, mesuré", "Résultat garanti par contrat", "Vos outils restent en place"].map((t) => (
+            {["Réglé sur vos process", "Résultat garanti par contrat", "Vos outils restent en place"].map((t) => (
               <li key={t} className="flex items-center gap-2">
                 <Check className="size-4 text-succes" aria-hidden="true" />
                 {t}
@@ -137,56 +128,37 @@ export default function Accueil() {
             ))}
           </ul>
         </div>
+        <HeroEquipe />
       </section>
 
       <Outils />
 
-      {/* Les trois promesses */}
+      {/* Les heures rendues, poste par poste */}
       <Section>
         <TitreSection
           centre
-          surtitre="Ce que vous y gagnez"
-          titre="Trois résultats, mesurés dans votre cockpit."
+          surtitre="La rentabilité, poste par poste"
+          titre="Combien d'heures chaque poste récupère."
+          intro="Scénario moyen d'une PME de 20 à 50 salariés, temps de validation déduit. Au diagnostic, nous refaisons le calcul avec vos chiffres."
         />
-        <div className="apparait-serie mt-14 grid gap-6 md:grid-cols-3">
-          {PROMESSES.map((p) => (
-            <article key={p.titre} className="carte-vive flex flex-col rounded-xl border border-trait bg-surface p-7">
-              <p.icone className="size-7 text-accent" aria-hidden="true" />
-              <h3 className="mt-5 text-[22px] font-semibold leading-snug">{p.titre}</h3>
-              <p className="mt-3 text-[16px] leading-relaxed text-doux">{p.texte}</p>
-              <div className="mt-auto flex items-center gap-3 pt-7">
-                <div className="flex -space-x-2">
-                  {p.qui.map((slug) => (
-                    <Image key={slug} src={`/assistants/${slug}.webp`} alt="" width={34} height={34} className="rounded-full ring-2 ring-surface" />
-                  ))}
-                </div>
-                <p className="text-[13px] leading-snug text-doux">{p.equipe}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        {/* Un petit risque */}
-        <div className="apparait mt-8 rounded-xl border border-trait bg-surface-2 p-7 md:p-9">
-          <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
-            <div>
-              <p className="surtitre">Un petit risque</p>
-              <h3 className="mt-2 text-[clamp(22px,2.4vw,28px)] font-semibold">Vous vérifiez sur vos chiffres avant d&apos;engager le reste.</h3>
-            </div>
-            <Link href="/tarifs#garanties" className="inline-flex shrink-0 items-center gap-1.5 text-[15px] font-semibold text-accent-encre hover:underline">
-              Lire les garanties <ArrowRight className="size-4" aria-hidden="true" />
-            </Link>
-          </div>
-          <ul className="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
-            {RISQUE.map(([t, d]) => (
-              <li key={t} className="border-t border-encre/70 pt-4">
-                <p className="text-[16px] font-semibold">{t}</p>
-                <p className="mt-1.5 text-[15px] leading-relaxed text-doux">{d}</p>
-              </li>
-            ))}
-          </ul>
+        <div className="mt-14">
+          <HeuresParPoste />
         </div>
       </Section>
+
+      {/* Le calculateur */}
+      <Section id="calculateur" className="border-t border-trait">
+        <TitreSection
+          surtitre="Votre calcul"
+          titre="Ce que vaut le temps rendu dans votre entreprise."
+          intro="Indiquez combien de personnes occupent chaque poste. Le calcul applique les heures du scénario moyen et le coût horaire chargé de chaque poste."
+        />
+        <div className="mt-12">
+          <Calculateur />
+        </div>
+      </Section>
+
+      <FaconDeTravailler />
 
       {/* La visite guidée */}
       <Section className="border-t border-trait bg-surface">
@@ -336,19 +308,34 @@ export default function Accueil() {
         </p>
       </Section>
 
-      {/* Démarrer */}
+      {/* Les packs */}
       <Section className="border-t border-trait">
-        <TitreSection surtitre="Comment démarrer" titre="Vous mesurez avant d'engager quoi que ce soit." />
-        <ol className="apparait-serie mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
-          {PARCOURS.map((e, i) => (
-            <li key={e.titre} className="border-t border-encre/80 pt-6">
-              <p className="text-[14px] font-semibold text-doux">Étape {i + 1}</p>
-              <h3 className="mt-2 text-[21px] font-semibold">{e.titre}</h3>
-              <p className="mt-1 text-[14px] font-medium text-succes">{e.duree}</p>
-              <p className="mt-4 text-[16px] leading-relaxed text-doux">{e.texte}</p>
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <TitreSection
+            surtitre="Tarifs"
+            titre="Un prix par utilisateur, affiché."
+            intro="Trois packs selon ce que vous voulez confier. Payé à l'année, vous économisez l'équivalent de deux mois."
+          />
+          <Link href="/tarifs" className="inline-flex shrink-0 items-center gap-1.5 text-[15px] font-semibold text-accent-encre hover:underline">
+            Voir les tarifs détaillés <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+        </div>
+        <ul className="apparait-serie mt-12 grid gap-6 md:grid-cols-3">
+          {PACKS.map((p) => (
+            <li
+              key={p.slug}
+              className={`carte-vive flex flex-col rounded-xl border p-7 ${p.recommande ? "border-violet bg-surface" : "border-trait bg-surface"}`}
+            >
+              {p.recommande && <p className="text-[13px] font-semibold text-accent-encre">Recommandé</p>}
+              <h3 className={`${p.recommande ? "mt-1" : ""} text-[21px] font-semibold`}>{p.nom}</h3>
+              <p className="mt-1 text-[15px] text-doux">{p.pourQui}</p>
+              <p className="chiffres mt-6 font-titre text-[34px] font-semibold leading-none">
+                {p.annuel} €<span className="ml-1.5 font-sans text-[14px] font-normal text-doux">HT / utilisateur / mois</span>
+              </p>
+              <p className="mt-2 text-[13.5px] text-doux">À l&apos;année. {p.mensuel} € sans engagement.</p>
             </li>
           ))}
-        </ol>
+        </ul>
       </Section>
 
       {/* Garanties et données */}
@@ -394,7 +381,7 @@ export default function Accueil() {
           <TitreSection
             surtitre="Nos 5 premiers clients"
             titre="Nous démarrons, et nous préférons vous le dire."
-            intro="Firmsup n'a pas encore de clients à vous présenter. C'est pourquoi chaque pilote est mesuré avec un groupe témoin et pourquoi nos garanties portent sur le résultat. Les 5 premières entreprises reçoivent le bonus fondateur, en échange d'un témoignage et d'un cas chiffré."
+            intro="Firms'up n'a pas encore de clients à vous présenter. C'est pourquoi les 90 premiers jours sont mesurés avec un groupe témoin et pourquoi nos garanties portent sur le résultat. Les 5 premières entreprises reçoivent le bonus fondateur, en échange d'un témoignage et d'un cas chiffré."
           />
           <ul className="apparait divide-y divide-trait rounded-xl border border-trait bg-surface">
             {["Une analyse de rentabilité de vos devis", "Des revues de résultats dans vos locaux", "Vos 10 plus gros devis relancés par téléphone"].map(
@@ -410,6 +397,7 @@ export default function Accueil() {
       </Section>
 
       <AppelFinal />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(LOGICIEL) }} />
     </main>
   )
 }

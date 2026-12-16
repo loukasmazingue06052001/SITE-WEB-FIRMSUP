@@ -3,9 +3,10 @@ import { AppelFinal } from "@/components/site/AppelFinal"
 import { EnTetePage, Section, TitreSection } from "@/components/site/Section"
 
 export const metadata: Metadata = {
-  title: "À propos",
+  title: "À propos de Firms'up : méthode et principes",
+  alternates: { canonical: "/about" },
   description:
-    "Firmsup équipe les PME d'assistants spécialisés dans le processus commercial. Notre méthode, nos principes, et où nous en sommes.",
+    "Firms'up équipe les PME d'assistants spécialisés dans le processus commercial. Notre méthode, nos principes, et où nous en sommes.",
 }
 
 const PRINCIPES = [
@@ -29,7 +30,7 @@ export default function PageAPropos() {
       <EnTetePage
         surtitre="À propos"
         titre="Nous aidons les PME à ne plus rien laisser sans suite."
-        intro="Dans une PME, tout le monde est occupé à chiffrer, à produire et à livrer. Le suivi commercial passe après. Firmsup confie ce suivi à une équipe d'assistants spécialisés, sous le contrôle de vos salariés."
+        intro="Dans une PME, tout le monde est occupé à chiffrer, à produire et à livrer. Le suivi commercial passe après. Firms'up confie ce suivi à une équipe d'assistants spécialisés, sous le contrôle de vos salariés."
       />
 
       <Section>
@@ -37,7 +38,7 @@ export default function PageAPropos() {
           <TitreSection surtitre="Où nous en sommes" titre="Une jeune entreprise, qui le dit." />
           <div className="max-w-[680px] space-y-5 text-[17px] leading-relaxed text-doux">
             <p>
-              Firmsup démarre. Nous n&apos;avons pas encore de clients à vous présenter, et nous ne publierons ni faux logos ni
+              Firms&apos;up démarre. Nous n&apos;avons pas encore de clients à vous présenter, et nous ne publierons ni faux logos ni
               témoignages arrangés.
             </p>
             <p>

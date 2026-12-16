@@ -12,10 +12,11 @@ const COLONNES = [
     ],
   },
   {
-    titre: "Firmsup",
+    titre: "Firms'up",
     liens: [
       { label: "À propos", href: "/about" },
       { label: "Contact", href: "/contact" },
+      { label: "Suivre Firms'up dans Google", href: "https://www.google.com/preferences/favorites?q=firmsup.fr" },
     ],
   },
   {
@@ -35,7 +36,7 @@ export function Footer() {
         <div>
           <Logo />
           <p className="mt-4 max-w-[300px] text-[15px] text-doux">
-            L&apos;équipe spécialiste du processus commercial des PME. L&apos;IA propose, vous décidez.
+            Onze assistants spécialisés et un cockpit pour les PME qui vendent sur devis. L&apos;IA propose, votre équipe décide.
           </p>
         </div>
         {COLONNES.map((c) => (
@@ -44,9 +45,15 @@ export function Footer() {
             <ul className="space-y-2.5">
               {c.liens.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="text-[15px] text-doux transition-colors hover:text-encre">
-                    {l.label}
-                  </Link>
+                  {l.href.startsWith("http") ? (
+                    <a href={l.href} target="_blank" rel="noopener" className="text-[15px] text-doux transition-colors hover:text-encre">
+                      {l.label}
+                    </a>
+                  ) : (
+                    <Link href={l.href} className="text-[15px] text-doux transition-colors hover:text-encre">
+                      {l.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
@@ -55,7 +62,7 @@ export function Footer() {
       </div>
       <div className="border-t border-trait">
         <div className="mx-auto flex max-w-[1200px] flex-col gap-2 px-5 py-6 text-[13px] text-doux md:flex-row md:justify-between md:px-8">
-          <p>© {new Date().getFullYear()} Firmsup. Entreprise française.</p>
+          <p>© {new Date().getFullYear()} Firms&apos;up. Entreprise française.</p>
           <p>Ce site n&apos;utilise aucun cookie publicitaire ni de mesure d&apos;audience.</p>
         </div>
       </div>

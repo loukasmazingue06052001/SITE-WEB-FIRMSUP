@@ -3,7 +3,8 @@ import { Check } from "lucide-react"
 import { Formulaire } from "@/components/site/Formulaire"
 
 export const metadata: Metadata = {
-  title: "Réserver un diagnostic",
+  title: "Réserver un diagnostic de vos process commerciaux",
+  alternates: { canonical: "/diagnostic" },
   description:
     "Un premier échange gratuit de 30 minutes pour vérifier que le diagnostic « Devis perdus » vous sera utile. Sans engagement.",
 }

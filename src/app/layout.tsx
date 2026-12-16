@@ -10,16 +10,31 @@ const outfit = localFont({ src: "./fonts/outfit-latin-wght-normal.woff2", weight
 const dmSans = localFont({ src: "./fonts/dm-sans-latin-wght-normal.woff2", weight: "100 1000", variable: "--font-dmsans", display: "swap" })
 const mono = localFont({ src: "./fonts/jetbrains-mono-latin-wght-normal.woff2", weight: "100 800", variable: "--font-mono-jb", display: "swap" })
 
-const TITRE = "Firmsup : signez plus des devis que vous chiffrez déjà, sans embaucher"
+const TITRE = "Firms'up : assistants IA pour les PME qui vendent sur devis"
 const DESCRIPTION =
-  "Onze assistants spécialisés suivent vos devis, réactivent vos clients dormants et relancent vos factures. Pour les PME qui vendent sur devis. L'IA propose, vous décidez."
+  "Onze assistants spécialisés relancent vos devis, saisissent vos documents et suivent vos factures. Des heures rendues à chaque poste, sans embaucher."
+
+// Données structurées de l'entreprise, lues par Google, Bing et les moteurs de réponse
+const ORGANISATION = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://www.firmsup.fr/#organisation",
+  name: "Firms'up",
+  alternateName: ["Firmsup", "firmsup"],
+  url: "https://www.firmsup.fr",
+  logo: "https://www.firmsup.fr/seo/apple-touch-icon.png",
+  description:
+    "Firms'up équipe les PME qui vendent sur devis de onze assistants spécialisés dans le processus commercial, réunis dans un cockpit où l'équipe valide chaque proposition.",
+  areaServed: { "@type": "Country", name: "France" },
+  knowsLanguage: "fr",
+}
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.firmsup.fr"),
-  title: { default: TITRE, template: "%s · Firmsup" },
+  title: { default: TITRE, template: "%s · Firms'up" },
   description: DESCRIPTION,
   icons: { icon: "/seo/favicon.png", apple: "/seo/apple-touch-icon.png" },
-  openGraph: { title: TITRE, description: DESCRIPTION, type: "website", locale: "fr_FR", siteName: "Firmsup" },
+  openGraph: { title: TITRE, description: DESCRIPTION, type: "website", locale: "fr_FR", siteName: "Firms'up" },
 }
 
 export const viewport: Viewport = {
@@ -45,6 +60,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <Header />
           <div id="contenu">{children}</div>
           <Footer />
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANISATION) }} />
         </ThemeProvider>
       </body>
     </html>

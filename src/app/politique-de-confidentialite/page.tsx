@@ -3,7 +3,8 @@ import type { Metadata } from "next"
 
 export const metadata: Metadata = {
   title: "Politique de confidentialité",
-  description: "Données collectées par le site Firmsup, finalités, prestataires et droits des personnes.",
+  alternates: { canonical: "/politique-de-confidentialite" },
+  description: "Données collectées par le site Firms'up, finalités, prestataires et droits des personnes.",
 }
 
 export default function PolitiqueConfidentialitePage() {
@@ -17,8 +18,8 @@ export default function PolitiqueConfidentialitePage() {
         {
           heading: "Responsable de traitement",
           paragraphs: [
-            "Le responsable du traitement des données collectées sur le site firmsup.fr est Firmsup, [forme juridique et adresse - À compléter]. Contact : firmsupfrance@gmail.com.",
-            "Dans le cadre des prestations fournies à ses clients, Firmsup agit en qualité de sous-traitant au sens du RGPD : le client reste responsable de traitement de ses propres données. Un accord de traitement des données (DPA) est signé au démarrage de chaque mission.",
+            "Le responsable du traitement des données collectées sur le site firmsup.fr est Firms'up, [forme juridique et adresse - À compléter]. Contact : firmsupfrance@gmail.com.",
+            "Dans le cadre des prestations fournies à ses clients, Firms'up agit en qualité de sous-traitant au sens du RGPD : le client reste responsable de traitement de ses propres données. Un accord de traitement des données (DPA) est signé au démarrage de chaque mission.",
           ],
         },
         {
@@ -57,7 +58,7 @@ export default function PolitiqueConfidentialitePage() {
         {
           heading: "Destinataires et sous-traitants",
           paragraphs: [
-            "Les données sont accessibles aux seules personnes habilitées de Firmsup. Elles sont traitées par les prestataires techniques strictement nécessaires au service :",
+            "Les données sont accessibles aux seules personnes habilitées de Firms'up. Elles sont traitées par les prestataires techniques strictement nécessaires au service :",
           ],
           list: [
             "Vercel Inc. (États-Unis) : hébergement du Site. Reçoit les données techniques de connexion (adresse IP, journaux).",
@@ -75,7 +76,7 @@ export default function PolitiqueConfidentialitePage() {
         {
           heading: "Cookies",
           paragraphs: [
-            "Le Site n'utilise pas de cookies publicitaires ni de traceurs tiers à des fins de suivi. Votre choix de thème clair ou sombre est mémorisé dans votre navigateur, sans cookie et sans être transmis à Firmsup. Seuls des cookies strictement nécessaires au fonctionnement technique peuvent être déposés ; ils sont exemptés de consentement. Si des outils de mesure d'audience étaient ajoutés à l'avenir, cette politique serait mise à jour et votre consentement recueilli au préalable.",
+            "Le Site n'utilise pas de cookies publicitaires ni de traceurs tiers à des fins de suivi. Votre choix de thème clair ou sombre est mémorisé dans votre navigateur, sans cookie et sans être transmis à Firms'up. Seuls des cookies strictement nécessaires au fonctionnement technique peuvent être déposés ; ils sont exemptés de consentement. Si des outils de mesure d'audience étaient ajoutés à l'avenir, cette politique serait mise à jour et votre consentement recueilli au préalable.",
           ],
         },
         {

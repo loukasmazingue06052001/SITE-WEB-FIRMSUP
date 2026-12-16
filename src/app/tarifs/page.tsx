@@ -1,52 +1,43 @@
 import type { Metadata } from "next"
-import { Check, ShieldCheck } from "lucide-react"
+import { Check, ShieldCheck, X } from "lucide-react"
 import { AppelFinal } from "@/components/site/AppelFinal"
 import { Bouton } from "@/components/site/Bouton"
 import { Faq } from "@/components/site/Faq"
+import { PacksTarifs } from "@/components/site/PacksTarifs"
 import { EnTetePage, Section, TitreSection } from "@/components/site/Section"
 import { FAQ } from "@/content/faq"
 import { GARANTIES, PARCOURS } from "@/content/offre"
+import { LIGNES_COMPARAISON, PACKS } from "@/content/packs"
 
 export const metadata: Metadata = {
-  title: "Tarifs et questions fréquentes",
+  title: "Tarifs : prix par utilisateur, 3 packs",
   description:
-    "Diagnostic à 2 000 € HT, pilote de 90 jours à partir de 3 900 € HT, programme complet à partir de 790 € HT par mois. Grille complète, garanties et réponses aux questions.",
+    "Firms'up complet à 149 € HT par utilisateur et par mois à l'année, Commercial à 99 €, Relance à 59 €. Mise en place, garanties et réponses aux questions.",
+  alternates: { canonical: "/tarifs" },
 }
 
-const GRILLE = [
-  { taille: "20 à 49 salariés", pilote: "3 900 €", miseEnPlace: "10 000 €", mensuel: "790 €", annee1: "19 480 €" },
-  { taille: "50 à 99 salariés", pilote: "4 900 €", miseEnPlace: "12 500 €", mensuel: "1 090 €", annee1: "25 580 €", repere: true },
-  { taille: "100 à 200 salariés", pilote: "6 900 €", miseEnPlace: "15 000 €", mensuel: "1 400 €", annee1: "31 800 €" },
-]
-
-const INCLUS = [
-  {
-    titre: "Dans le pilote de 90 jours",
-    items: [
-      "Léa, relance des devis à J+3, J+7 et J+14",
-      "Max, clients dormants et alerte de baisse",
-      "Le cockpit : Ma journée, Valider, Affaires",
-      "Premiers résultats 7 jours après vos exports",
-      "3 revues de résultats",
-      "Rapport final avec groupe témoin",
-    ],
-  },
-  {
-    titre: "Dans le programme complet",
-    items: [
-      "Les 11 assistants, reliés par un tri unique des e-mails",
-      "Le cockpit sur ordinateur et sur téléphone, le bureau live",
-      "L'onglet Apport de valeur",
-      "Les modules de gestion, activables selon vos besoins",
-      "La formation de votre équipe, par rôle",
-      "Une revue de valeur chaque trimestre",
-      "Assistance sous 4 heures ouvrées, 1 heure si un envoi est bloqué",
-      "Rebranchement offert si vous changez de logiciel de gestion dans les 24 mois",
-    ],
-  },
-]
-
 export default function PageTarifs() {
+  const offres = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: "Firms'up",
+    description: "Onze assistants spécialisés et un cockpit pour le processus commercial des PME qui vendent sur devis.",
+    brand: { "@type": "Brand", name: "Firms'up" },
+    offers: PACKS.map((p) => ({
+      "@type": "Offer",
+      name: p.nom,
+      price: p.annuel,
+      priceCurrency: "EUR",
+      url: "https://www.firmsup.fr/tarifs",
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price: p.annuel,
+        priceCurrency: "EUR",
+        valueAddedTaxIncluded: false,
+        unitText: "utilisateur et par mois, facturé à l'année",
+      },
+    })),
+  }
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -61,25 +52,89 @@ export default function PageTarifs() {
     <main>
       <EnTetePage
         surtitre="Tarifs"
-        titre="Des prix affichés, un engagement progressif."
-        intro="Vous commencez par mesurer, puis par essayer. Le prix de chaque étape est déduit de la suivante. Tous les prix sont indiqués hors taxes."
+        titre="Un prix par utilisateur. Moins cher à l'année."
+        intro="Trois packs selon ce que vous voulez confier aux assistants. Le plus complet est celui qui rend le plus d'heures à votre entreprise. Tous les prix sont hors taxes."
       />
 
       <Section>
-        <TitreSection surtitre="Le parcours" titre="Trois étapes, dans cet ordre." />
+        <PacksTarifs />
+      </Section>
+
+      <Section className="border-t border-trait bg-surface">
+        <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-center">
+          <TitreSection
+            surtitre="Pour situer le prix"
+            titre="Environ 7 € par utilisateur et par jour ouvré."
+            intro="Le pack complet à 149 € par mois revient à environ 7 € par jour ouvré. En face, un mi-temps d'administration des ventes coûte environ 17 600 à 29 600 € par an, charges comprises (estimation Hauts-de-France)."
+          />
+          <ul className="apparait divide-y divide-trait rounded-xl border border-trait bg-fond">
+            {[
+              "Notre règle : vous gardez au moins trois fois ce que vous payez, vérifié au diagnostic sur vos chiffres.",
+              "Sinon, nous vous proposons un pack plus léger, ou rien du tout.",
+              "Vos licences de logiciel de gestion et de messagerie restent à votre nom et ne sont pas facturées par Firms'up.",
+            ].map((t) => (
+              <li key={t} className="flex gap-3 px-5 py-4 text-[15.5px] leading-relaxed">
+                <Check className="mt-1 size-4 shrink-0 text-succes" aria-hidden="true" />
+                {t}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Section>
+
+      <Section className="border-t border-trait">
+        <TitreSection surtitre="Comparer les packs" titre="Ce que contient chaque pack." />
+        <div className="apparait mt-12 overflow-x-auto rounded-xl border border-trait">
+          <table className="w-full min-w-[680px] text-left text-[15px]">
+            <thead className="bg-surface-2 text-[14px]">
+              <tr>
+                <th scope="col" className="px-5 py-4 font-semibold text-doux">
+                  <span className="sr-only">Élément</span>
+                </th>
+                {PACKS.map((p) => (
+                  <th key={p.slug} scope="col" className={`px-5 py-4 font-semibold ${p.recommande ? "text-accent-encre" : ""}`}>
+                    {p.nom}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-trait">
+              {LIGNES_COMPARAISON.map((l) => (
+                <tr key={l.label} className="bg-fond">
+                  <th scope="row" className="px-5 py-3.5 font-medium">{l.label}</th>
+                  {l.valeurs.map((v, i) => (
+                    <td key={i} className={`px-5 py-3.5 ${i === 0 ? "bg-violet/[0.04]" : ""}`}>
+                      {v === "Oui" ? (
+                        <Check className="size-4 text-succes" aria-label="Oui" />
+                      ) : v === "Non" ? (
+                        <X className="size-4 text-doux/60" aria-label="Non" />
+                      ) : (
+                        <span className="chiffres">{v}</span>
+                      )}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Section>
+
+      <Section className="border-t border-trait bg-surface">
+        <TitreSection surtitre="Comment démarrer" titre="Trois étapes, dans cet ordre." />
         <ol className="mt-12 grid gap-px overflow-hidden rounded-xl border border-trait bg-trait md:grid-cols-3">
           {PARCOURS.map((e, i) => (
-            <li key={e.titre} className="flex flex-col bg-surface p-7">
+            <li key={e.titre} className="flex flex-col bg-fond p-7">
               <p className="text-[14px] font-semibold text-doux">Étape {i + 1}</p>
               <h3 className="mt-2 text-[22px] font-semibold">{e.titre}</h3>
-              <p className="chiffres mt-4 font-titre text-[30px] font-semibold text-accent">
-                {["2 000 €", "dès 3 900 €", "dès 790 € / mois"][i]}
+              <p className="chiffres mt-4 font-titre text-[26px] font-semibold text-accent">
+                {["2 000 €", "Selon le pack", "Inclus"][i]}
               </p>
               <p className="mt-1 text-[14px] text-doux">
                 {[
                   "Déduit de la mise en place si vous signez sous 15 jours",
-                  "Déduit de la mise en place si vous poursuivez",
-                  "Après une mise en place, selon votre taille",
+                  "10 000 €, 6 000 € ou 3 900 €, une seule fois",
+                  e.duree,
                 ][i]}
               </p>
               <p className="mt-5 text-[15px] leading-relaxed text-doux">{e.texte}</p>
@@ -88,95 +143,7 @@ export default function PageTarifs() {
         </ol>
       </Section>
 
-      <Section className="border-t border-trait bg-surface">
-        <TitreSection
-          surtitre="La grille complète"
-          titre="Le prix dépend de la taille de votre entreprise."
-          intro="Le diagnostic est au même prix pour tous : 2 000 € HT."
-        />
-
-        {/* Tableau sur ordinateur */}
-        <div className="apparait mt-12 hidden overflow-hidden rounded-xl border border-trait md:block">
-          <table className="chiffres w-full text-left text-[16px]">
-            <thead className="bg-surface-2 text-[14px] text-doux">
-              <tr>
-                <th scope="col" className="px-6 py-4 font-semibold">Taille de l&apos;entreprise</th>
-                <th scope="col" className="px-6 py-4 text-right font-semibold">Pilote 90 jours</th>
-                <th scope="col" className="px-6 py-4 text-right font-semibold">Mise en place complète</th>
-                <th scope="col" className="px-6 py-4 text-right font-semibold">Abonnement mensuel</th>
-                <th scope="col" className="px-6 py-4 text-right font-semibold">Total de la 1re année</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-trait">
-              {GRILLE.map((g) => (
-                <tr key={g.taille} className="bg-fond">
-                  <th scope="row" className="px-6 py-5 font-semibold">{g.taille}</th>
-                  <td className="px-6 py-5 text-right">{g.pilote}</td>
-                  <td className="px-6 py-5 text-right">{g.miseEnPlace}</td>
-                  <td className="px-6 py-5 text-right">{g.mensuel}</td>
-                  <td className="px-6 py-5 text-right font-titre text-[19px] font-semibold">{g.annee1}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        {/* Cartes sur téléphone */}
-        <div className="mt-10 space-y-4 md:hidden">
-          {GRILLE.map((g) => (
-            <div key={g.taille} className="apparait carte-vive chiffres rounded-xl border border-trait bg-fond p-6">
-              <h3 className="text-[19px] font-semibold">{g.taille}</h3>
-              <dl className="mt-4 divide-y divide-trait text-[15px]">
-                {[
-                  ["Pilote 90 jours", g.pilote],
-                  ["Mise en place complète", g.miseEnPlace],
-                  ["Abonnement mensuel", g.mensuel],
-                ].map(([k, v]) => (
-                  <div key={k} className="flex justify-between gap-4 py-2.5">
-                    <dt className="text-doux">{k}</dt>
-                    <dd className="font-medium">{v}</dd>
-                  </div>
-                ))}
-                <div className="flex items-baseline justify-between gap-4 pt-3">
-                  <dt className="font-semibold">Total de la 1re année</dt>
-                  <dd className="font-titre text-[21px] font-semibold text-accent">{g.annee1}</dd>
-                </div>
-              </dl>
-            </div>
-          ))}
-        </div>
-
-        <ul className="mt-8 space-y-2 text-[14px] leading-relaxed text-doux">
-          <li>Prix hors taxes. Le total de la première année comprend la mise en place complète et 12 mois d&apos;abonnement, hors diagnostic.</li>
-          <li>Le prix du pilote est déduit de la mise en place si vous poursuivez. Celui du diagnostic l&apos;est si vous signez sous 15 jours.</li>
-          <li>Notre règle : vous gardez au moins trois fois ce que vous payez, vérifié au diagnostic sur vos chiffres. Sinon, nous proposons seulement le pilote.</li>
-        </ul>
-      </Section>
-
-      <Section className="border-t border-trait">
-        <TitreSection surtitre="Ce qui est inclus" titre="Tout est réalisé pour vous." />
-        <div className="mt-12 grid gap-12 md:grid-cols-2">
-          {INCLUS.map((c) => (
-            <div key={c.titre} className="apparait border-t border-encre/80 pt-6">
-              <h3 className="text-[20px] font-semibold">{c.titre}</h3>
-              <ul className="mt-5 space-y-3 text-[16px]">
-                {c.items.map((t) => (
-                  <li key={t} className="flex gap-3">
-                    <Check className="mt-1 size-4 shrink-0 text-succes" aria-hidden="true" />
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-        <p className="mt-10 max-w-[760px] text-[15px] leading-relaxed text-doux">
-          Vos licences de logiciel de gestion et de messagerie restent à votre nom et ne sont pas facturées par Firmsup. Les factures restent
-          émises par votre logiciel de gestion : le cockpit les affiche en lecture seule.
-        </p>
-      </Section>
-
-      <Section id="garanties" className="border-t border-trait bg-surface">
+      <Section id="garanties" className="border-t border-trait">
         <TitreSection surtitre="Nos garanties" titre="Le risque est de notre côté." />
         <div className="apparait-serie mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
           {GARANTIES.map((g) => (
@@ -207,6 +174,7 @@ export default function PageTarifs() {
 
       <AppelFinal />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(offres) }} />
     </main>
   )
 }

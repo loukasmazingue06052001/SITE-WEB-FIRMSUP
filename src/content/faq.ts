@@ -14,15 +14,15 @@ export const FAQ: Theme[] = [
       },
       {
         q: "Chez nous, c'est le prix et le délai qui font signer, pas la relance.",
-        r: "C'est possible, et le pilote sert à le vérifier. Une partie de vos devis est relancée, l'autre sert de groupe témoin. Au bout de 90 jours, vous comparez les deux taux de signature sur vos propres affaires.",
+        r: "C'est possible, et les 90 premiers jours servent à le vérifier. Une partie de vos devis est relancée, l'autre sert de groupe témoin. Au bout de 90 jours, vous comparez les deux taux de signature sur vos propres affaires.",
       },
       {
         q: "Mon carnet de commandes est plein en ce moment.",
         r: "Les assistants ne servent pas seulement à remplir le carnet. Ils surveillent les clients réguliers qui ralentissent, retirent de la ressaisie à votre équipe et accélèrent l'encaissement. Un carnet plein aujourd'hui se sécurise pour demain.",
       },
       {
-        q: "Firmsup est jeune. Avez-vous des références ?",
-        r: "Pas encore, et nous préférons le dire. C'est la raison d'être du pilote mesuré et des garanties de résultat : vous n'avez pas à nous croire sur parole. Les 5 premiers clients reçoivent le bonus fondateur en échange d'un témoignage et d'un cas chiffré.",
+        q: "Firms'up est jeune. Avez-vous des références ?",
+        r: "Pas encore, et nous préférons le dire. C'est la raison d'être des 90 premiers jours mesurés et des garanties de résultat : vous n'avez pas à nous croire sur parole. Les 5 premiers clients reçoivent le bonus fondateur en échange d'un témoignage et d'un cas chiffré.",
       },
       {
         q: "Je préfère embaucher quelqu'un, au moins je sais ce que j'achète.",
@@ -34,7 +34,7 @@ export const FAQ: Theme[] = [
       },
       {
         q: "Quelle différence avec ChatGPT ou un assistant généraliste ?",
-        r: "Un assistant généraliste répond quand on l'interroge. Les assistants Firmsup sont branchés sur vos devis, vos factures et votre messagerie : ils savent quel devis attend depuis 7 jours et préparent la relance sans qu'on le leur demande. Ils suivent des règles d'envoi strictes et rien d'irréversible ne part sans validation.",
+        r: "Un assistant généraliste répond quand on l'interroge. Les assistants Firms'up sont branchés sur vos devis, vos factures et votre messagerie : ils savent quel devis attend depuis 7 jours et préparent la relance sans qu'on le leur demande. Ils suivent des règles d'envoi strictes et rien d'irréversible ne part sans validation.",
       },
       {
         q: "Je dois convaincre mon associé, mon directeur financier ou mon groupe.",
@@ -105,7 +105,19 @@ export const FAQ: Theme[] = [
     questions: [
       {
         q: "C'est cher pour une structure comme la nôtre.",
-        r: "Nous appliquons une règle : vous devez garder au moins trois fois ce que vous payez, vérifié au diagnostic sur vos chiffres. Si ce n'est pas le cas, nous vous proposons seulement le pilote.",
+        r: "Nous appliquons une règle : vous devez garder au moins trois fois ce que vous payez, vérifié au diagnostic sur vos chiffres. Si ce n'est pas le cas, nous vous proposons un pack plus léger, comme Relance.",
+      },
+      {
+        q: "Qu'est-ce qu'un utilisateur ?",
+        r: "Un membre de votre équipe qui valide les propositions des assistants dans le cockpit : un commercial, une personne de l'administration des ventes, un comptable, le dirigeant. Le pack se souscrit à partir de 3 utilisateurs.",
+      },
+      {
+        q: "Annuel ou sans engagement : quelle différence ?",
+        r: "Le même service. Payé à l'année, le prix par utilisateur baisse, ce qui revient à environ deux mois offerts. Sans engagement, vous pouvez arrêter chaque mois.",
+      },
+      {
+        q: "Peut-on commencer petit puis passer au pack complet ?",
+        r: "Oui. Vous pouvez commencer par le pack Relance, qui rapporte le plus vite. Le passage à un pack plus large se fait à tout moment.",
       },
       {
         q: "Le diagnostic est-il vraiment utile s'il est payant ?",

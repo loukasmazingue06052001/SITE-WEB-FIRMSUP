@@ -5,7 +5,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  /* Charte Firmsup */
+  /* Charte Firms'up */
   --color-violet: #6C3CE1;
   --color-violet-deep: #4A22B0;
   --color-vert: #2ECC8A;
@@ -252,3 +252,53 @@ p { text-wrap: pretty; }
     scroll-behavior: auto !important;
   }
 }
+
+/* ── Cartes de l'équipe autour du message (haut de l'accueil) ── */
+.carte-equipe {
+  width: 84px;
+  text-align: center;
+  transform: translateY(calc(var(--decal) * 14px)) scale(calc(1 - var(--decal) * 0.07));
+  opacity: calc(1 - var(--decal) * 0.16);
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.35s;
+}
+.carte-equipe-photo {
+  display: block;
+  width: 84px;
+  height: 104px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--trait), var(--ombre);
+  transition: box-shadow 0.35s;
+}
+.carte-equipe-photo img { width: 100%; height: 100%; object-fit: cover; }
+.carte-equipe[data-actif] { opacity: 1; transform: translateY(calc(var(--decal) * 14px - 10px)) scale(1.04); }
+.carte-equipe[data-actif] .carte-equipe-photo { box-shadow: 0 0 0 2px var(--fond), 0 0 0 4px var(--couleur), var(--ombre); }
+
+/* Petite pulsation quand une action réussit */
+.valide-pouls { animation: valide-pouls 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+@keyframes valide-pouls {
+  0% { transform: scale(0.96); }
+  55% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+/* Apparition par balayage (masque) plutôt que simple fondu */
+@supports (animation-timeline: view()) {
+  .balayage {
+    animation: balayage linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 45%;
+  }
+}
+@keyframes balayage {
+  from { clip-path: inset(0 100% 0 0); opacity: 0.4; }
+  to { clip-path: inset(0 0 0 0); opacity: 1; }
+}
+
+/* Coche qui se trace (assistants en action) */
+@keyframes coche { from { transform: scale(0.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.coche { animation: coche 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+/* Curseur du nombre d'utilisateurs */
+input[type="range"].curseur { accent-color: var(--accent); height: 28px; }

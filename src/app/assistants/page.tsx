@@ -7,7 +7,8 @@ import { EnTetePage, Section, TitreSection } from "@/components/site/Section"
 import { assistant } from "@/content/assistants"
 
 export const metadata: Metadata = {
-  title: "Nos assistants",
+  title: "Nos 11 assistants IA pour le processus commercial",
+  alternates: { canonical: "/assistants" },
   description:
     "Onze assistants spécialisés, de la demande entrante à l'encaissement : relance des devis, clients dormants, documents, encaissement. Ils préparent, votre équipe valide.",
 }

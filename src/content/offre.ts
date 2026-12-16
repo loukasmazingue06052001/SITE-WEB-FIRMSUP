@@ -19,19 +19,19 @@ export const PARCOURS = [
     titre: "Le diagnostic",
     duree: "2 heures d'entretien, rapport sous 5 jours ouvrés",
     texte:
-      "Nous mesurons ce que vos devis sans suite, vos clients dormants et vos retards de paiement vous coûtent, sur vos propres chiffres. Le rapport vous appartient, que vous poursuiviez ou non.",
+      "Nous échangeons longuement sur vos process, poste par poste, et nous mesurons sur vos chiffres le temps et la marge en jeu. Le rapport vous appartient, que vous poursuiviez ou non.",
   },
   {
-    titre: "Le pilote de 90 jours",
+    titre: "La mise en place",
     duree: "Premiers résultats en 7 jours",
     texte:
-      "Léa et Max démarrent sur une partie de vos devis et de vos clients. L'autre partie sert de groupe témoin : à la fin, vous comparez les deux, chiffres à l'appui.",
+      "Nous simplifions vos process, branchons les assistants sur votre logiciel de gestion et votre messagerie, les réglons sur vos règles et formons votre équipe.",
   },
   {
-    titre: "Le programme complet",
-    duree: "Les 11 assistants, le cockpit et le mobile",
+    titre: "Les 90 premiers jours, mesurés",
+    duree: "Puis une revue de valeur chaque trimestre",
     texte:
-      "Si le pilote est concluant, toute l'équipe se met au travail, branchée sur votre logiciel de gestion et votre messagerie. Le prix du pilote est déduit de la mise en place.",
+      "Une partie de vos devis et de vos clients sert de groupe témoin : à 90 jours, vous comparez les deux, chiffres à l'appui. Ensuite, nous ajustons chaque trimestre.",
   },
 ]
 
@@ -39,8 +39,8 @@ export const GARANTIES = [
   {
     titre: "Nous continuons jusqu'à ce que cela paie",
     texte:
-      "Si, après 90 jours, la marge des affaires signées après une relance ou d'un client réactivé n'atteint pas le prix du pilote, nous poursuivons gratuitement jusqu'à ce qu'elle l'atteigne.",
-    condition: "Conditions : exports transmis sous 5 jours ouvrés, messages traités sous 48 heures, au moins 30 devis par mois et relances maintenues pendant le pilote. La règle de calcul est écrite dans le contrat avant le démarrage.",
+      "Si, après 90 jours, la marge des affaires signées après une relance ou d'un client réactivé n'atteint pas le prix de la mise en place, nous poursuivons gratuitement jusqu'à ce qu'elle l'atteigne.",
+    condition: "Conditions : exports transmis sous 5 jours ouvrés, messages traités sous 48 heures, au moins 30 devis par mois et relances maintenues pendant les 90 jours. La règle de calcul est écrite dans le contrat avant le démarrage.",
   },
   {
     titre: "Des résultats en 7 jours",
