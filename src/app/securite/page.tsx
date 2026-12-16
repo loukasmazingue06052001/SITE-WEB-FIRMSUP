@@ -46,7 +46,7 @@ export default function PageSecurite() {
         <TitreSection
           surtitre="Votre prestataire informatique"
           titre="Nous travaillons avec lui, pas à côté."
-          intro="Nous lui présentons les accès demandés, toujours en lecture quand c'est possible, et le dossier de sécurité avant la mise en place. Rien n'est installé sur vos postes."
+          intro="Nous lui présentons les accès demandés, toujours en lecture quand c'est possible, et le dossier de sécurité avant la mise en place."
         />
       </Section>
       <AppelFinal

@@ -65,7 +65,7 @@ export function Header() {
       }`}
     >
       <nav aria-label="Navigation principale" className="mx-auto flex h-[72px] max-w-[1200px] items-center justify-between px-5 md:px-8">
-        <Link href="/" aria-label="Firms'up, accueil">
+        <Link href="/" aria-label="firmsup, accueil">
           <Logo />
         </Link>
 

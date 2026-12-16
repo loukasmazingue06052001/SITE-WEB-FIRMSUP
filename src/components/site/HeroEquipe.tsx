@@ -99,7 +99,6 @@ function BoutonMaintenir({ onValide, envoi }: { onValide: () => void; envoi: str
       onKeyDown={(e) => (e.key === " " || e.key === "Enter") && !e.repeat && commencer()}
       onKeyUp={arreter}
       className="relative inline-flex h-11 select-none items-center overflow-hidden rounded-[10px] bg-violet px-5 text-[14px] font-semibold text-white"
-      aria-label="Maintenir appuyé pour valider"
     >
       <span className="absolute inset-y-0 left-0 bg-violet-deep" style={{ width: `${progres * 100}%` }} aria-hidden="true" />
       <span className="relative">Maintenir pour valider</span>
@@ -204,15 +203,17 @@ export function HeroEquipe() {
               </AnimatePresence>
             </div>
           </div>
-          <div className="mt-4 flex justify-center gap-1.5">
+          <div className="mt-3 flex justify-center gap-0.5">
             {MESSAGES.map((m, i) => (
               <button
                 key={m.slug}
                 type="button"
                 onClick={() => setIndice(i)}
-                className={`h-1.5 rounded-full transition-all ${i === indice ? "w-6 bg-accent" : "w-1.5 bg-trait"}`}
+                className="inline-flex h-6 min-w-6 items-center justify-center"
                 aria-label={`Voir le message de ${ASSISTANTS.find((a) => a.slug === m.slug)?.prenom}`}
-              />
+              >
+                <span className={`block h-1.5 rounded-full transition-all ${i === indice ? "w-6 bg-accent" : "w-1.5 bg-trait"}`} />
+              </button>
             ))}
           </div>
         </div>

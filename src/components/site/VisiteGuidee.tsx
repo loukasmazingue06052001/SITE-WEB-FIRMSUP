@@ -60,7 +60,7 @@ export function VisiteGuidee({ className = "" }: { className?: string }) {
           {lecture ? <Pause className="size-4" /> : <Play className="size-4" />}
         </button>
       </div>
-      <figcaption className="mt-3 text-[13px] text-doux">
+      <figcaption className="mt-3 text-[13px] text-encre/80">
         Visite guidée du bureau live, sur la démonstration Forgeval Industrie. Données fictives.
       </figcaption>
     </figure>

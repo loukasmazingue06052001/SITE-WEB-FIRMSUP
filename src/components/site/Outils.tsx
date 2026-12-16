@@ -1,7 +1,7 @@
 import { OUTILS_GESTION, OUTILS_QUOTIDIEN, type Outil } from "@/content/outils"
 
 // Bandeau des outils auxquels les assistants se branchent. Deux rangées qui défilent en sens opposés, en CSS seul.
-function Pastille({ outil }: { outil: Outil }) {
+export function Pastille({ outil }: { outil: Outil }) {
   return (
     <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-md bg-white ring-1 ring-black/5" aria-hidden="true">
       {outil.trace ? (
