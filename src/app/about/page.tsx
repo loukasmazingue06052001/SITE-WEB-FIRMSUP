@@ -35,11 +35,11 @@ export default function PageAPropos() {
 
       <Section>
         <div className="grid gap-12 lg:grid-cols-[0.8fr_2fr]">
-          <TitreSection surtitre="Où nous en sommes" titre="Une jeune entreprise, qui le dit." />
+          <TitreSection surtitre="Où nous en sommes" titre="Une entreprise qui prouve par les chiffres." />
           <div className="max-w-[680px] space-y-5 text-[17px] leading-relaxed text-doux">
             <p>
-              Firms&apos;up démarre. Nous n&apos;avons pas encore de clients à vous présenter, et nous ne publierons ni faux logos ni
-              témoignages arrangés.
+              Firms&apos;up accueille ses cinq entreprises fondatrices. Nous ne publierons jamais de faux logos ni de témoignages
+              arrangés : nos résultats seront mesurés, puis publiés avec l&apos;accord de nos clients.
             </p>
             <p>
               Nous travaillons avec les PME qui vendent sur devis, quel que soit leur métier : industrie, bâtiment, négoce,

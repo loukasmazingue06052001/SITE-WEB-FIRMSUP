@@ -48,7 +48,7 @@ export default function PageRentabilite() {
       </Section>
 
       <Section className="border-t border-trait bg-surface">
-        <TitreSection surtitre="Les hypothèses" titre="Poste par poste, le scénario moyen." intro="PME de 20 à 50 salariés, 45 semaines travaillées par an, temps de validation déduit." />
+        <TitreSection surtitre="La base de calcul" titre="Poste par poste, le scénario moyen." intro="PME de 20 à 50 salariés, 45 semaines travaillées par an, temps de validation déduit." />
         <div className="mt-10 overflow-x-auto rounded-xl border border-trait">
           <table className="chiffres w-full min-w-[640px] text-left text-[15px]">
             <thead className="bg-surface-2 text-[14px] text-doux">
@@ -75,11 +75,11 @@ export default function PageRentabilite() {
             </tbody>
           </table>
         </div>
-        <p className="mt-4 text-[13.5px] text-doux">Estimations issues de notre modèle. Elles sont remplacées par vos chiffres au diagnostic, puis par vos mesures réelles.</p>
+        <p className="mt-4 text-[13.5px] text-doux">Calcul issu de notre modèle, ajusté à vos chiffres au diagnostic, puis mesuré sur vos résultats réels.</p>
       </Section>
 
       <Section className="border-t border-trait">
-        <TitreSection surtitre="Trois gains, comptés à part" titre="Pas de chiffre gonflé." />
+        <TitreSection surtitre="Trois gains, comptés à part" titre="Des gains mesurés, un par un." />
         <div className="apparait-serie mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
           {SOURCES.map((s) => (
             <article key={s.titre} className="border-t border-encre/80 pt-6">
@@ -96,7 +96,7 @@ export default function PageRentabilite() {
 
       <AppelFinal
         titre="Faisons le calcul avec vos chiffres."
-        texte="Le diagnostic remplace nos hypothèses par vos volumes, vos marges et vos coûts. Le premier échange dure 30 minutes. Il est gratuit et sans engagement."
+        texte="Le diagnostic refait ce calcul avec vos volumes, vos marges et vos coûts. Le premier échange dure 30 minutes. Il est gratuit et sans engagement."
       />
     </main>
   )

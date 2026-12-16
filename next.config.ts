@@ -47,7 +47,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/produits", destination: "/assistants", permanent: true },
       { source: "/comment-ca-marche", destination: "/", permanent: true },
-      { source: "/ce-que-ca-vous-rapporte", destination: "/tarifs", permanent: true },
+      { source: "/ce-que-ca-vous-rapporte", destination: "/rentabilite", permanent: true },
       { source: "/faq", destination: "/tarifs#questions", permanent: true },
       { source: "/audit", destination: "/diagnostic", permanent: true },
     ];

@@ -65,7 +65,7 @@ export default function PageTarifs() {
           <TitreSection
             surtitre="Pour situer le prix"
             titre="Environ 7 € par utilisateur et par jour ouvré."
-            intro="Le pack complet à 149 € par mois revient à environ 7 € par jour ouvré. En face, un mi-temps d'administration des ventes coûte environ 17 600 à 29 600 € par an, charges comprises (estimation Hauts-de-France)."
+            intro="Le pack complet à 149 € par mois revient à environ 7 € par jour ouvré. En face, un mi-temps d'administration des ventes coûte environ 17 600 à 29 600 € par an, charges comprises (repère Hauts-de-France)."
           />
           <ul className="apparait divide-y divide-trait rounded-xl border border-trait bg-fond">
             {[

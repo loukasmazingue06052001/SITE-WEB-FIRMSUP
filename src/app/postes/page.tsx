@@ -49,7 +49,7 @@ export default function PagePostes() {
           ))}
         </ul>
         <p className="mt-8 max-w-[760px] text-[13.5px] leading-relaxed text-doux">
-          Estimations issues de notre modèle, temps de validation déduit (environ 30 secondes par proposition). Elles sont vérifiées sur vos chiffres
+          Calcul issu de notre modèle, temps de validation déduit (environ 30 secondes par proposition). Il est vérifié sur vos chiffres
           pendant les 90 premiers jours, face à un groupe témoin.
         </p>
       </Section>

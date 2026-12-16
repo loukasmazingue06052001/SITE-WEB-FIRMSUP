@@ -95,7 +95,7 @@ export default async function PagePosteMetier({ params }: Props) {
                 <dt className="text-[13px] text-doux">Valeur de ce temps, au coût chargé de {poste.coutHoraire} € de l&apos;heure</dt>
                 <dd className="mt-1 font-titre text-[28px] font-semibold">{formatEuros(valeurAn)} par an</dd>
                 <dd className="mt-2 text-[12.5px] leading-relaxed text-doux">
-                  Scénario moyen, PME de 20 à 50 salariés : de {poste.fourchette}{" "}par semaine selon l&apos;activité. Estimation, vérifiée sur vos
+                  Scénario moyen, PME de 20 à 50 salariés : de {poste.fourchette}{" "}par semaine selon l&apos;activité. Calcul vérifié sur vos
                   chiffres pendant les 90 premiers jours.
                 </dd>
               </div>

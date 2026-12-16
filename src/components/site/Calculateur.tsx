@@ -55,7 +55,7 @@ export function Calculateur() {
       </div>
       <div className="flex flex-col justify-between bg-nuit p-7 text-white md:p-8">
         <div>
-          <p className="text-[15px] font-semibold text-vert">Votre estimation</p>
+          <p className="text-[15px] font-semibold text-vert">Votre résultat</p>
           <p className="chiffres mt-4 font-titre text-[clamp(44px,5vw,60px)] font-semibold leading-none">
             {Math.round(heuresAn).toLocaleString("fr-FR")} h
           </p>
@@ -68,8 +68,8 @@ export function Calculateur() {
           </p>
         </div>
         <p className="mt-8 text-[12.5px] leading-relaxed text-white/50">
-          Scénario moyen, {SEMAINES_PAR_AN} semaines par an. Heures et coûts horaires sont des hypothèses de notre modèle, que nous
-          remplaçons par vos chiffres au diagnostic. Ce calcul ne compte pas les devis signés en plus ni la trésorerie encaissée plus tôt.
+          Scénario moyen, {SEMAINES_PAR_AN} semaines par an. Heures et coûts horaires issus de notre modèle de calcul,
+          ajustés à vos chiffres au diagnostic. Ce calcul ne compte pas les devis signés en plus ni la trésorerie encaissée plus tôt.
         </p>
       </div>
     </div>

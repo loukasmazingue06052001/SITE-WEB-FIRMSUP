@@ -44,7 +44,7 @@ export default function CguPage() {
         {
           heading: "Exemples et démonstrations",
           paragraphs: [
-            "Les exemples chiffrés du Site reposent sur des entreprises fictives et sur des hypothèses indiquées à côté de chaque exemple. Les captures et la vidéo du logiciel montrent une entreprise de démonstration et des données fictives. Ces éléments ne constituent ni un devis ni une promesse de résultat.",
+            "Les exemples chiffrés du Site reposent sur des entreprises fictives et sur une base de calcul indiquée à côté de chaque exemple. Les captures et la vidéo du logiciel montrent une entreprise de démonstration et des données fictives. Ces éléments ne constituent ni un devis ni une promesse de résultat.",
           ],
         },
         {

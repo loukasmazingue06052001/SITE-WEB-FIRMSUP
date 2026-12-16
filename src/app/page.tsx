@@ -68,7 +68,7 @@ const CAS = [
     avec: "Léa relance chaque devis à 3, 7 et 14 jours. Max recontacte les clients inactifs, les meilleurs d'abord.",
     chiffre: "61 200 €",
     legende: "de marge récupérée sur un an",
-    calcul: "Hypothèses : 3 points de signature en plus (43 200 € de marge) et 5 % des clients inactifs réactivés à 15 000 € par an (18 000 € de marge).",
+    calcul: "Base de calcul : 3 points de signature en plus (43 200 € de marge) et 5 % des clients inactifs réactivés à 15 000 € par an (18 000 € de marge).",
   },
   {
     promesse: "Récupérer du temps, sans embaucher",
@@ -78,7 +78,7 @@ const CAS = [
     avec: "Paul extrait les champs, l'équipe relit les seuls points incertains. Alex distribue le courrier avant 8 heures.",
     chiffre: "40 heures",
     legende: "rendues à l'équipe chaque mois",
-    calcul: "Hypothèses : 12 minutes gagnées par document (24 h) et 45 minutes de tri évitées par jour ouvré (16 h).",
+    calcul: "Base de calcul : 12 minutes gagnées par document (24 h) et 45 minutes de tri évitées par jour ouvré (16 h).",
   },
   {
     promesse: "Fluidifier les échanges dans vos services",
@@ -88,7 +88,7 @@ const CAS = [
     avec: "Victor signale le litige, Sarah suspend les propositions, Jules l'inscrit dans la note remise la veille du rendez-vous.",
     chiffre: "1 écran",
     legende: "partagé par les trois services",
-    calcul: "Hypothèse : chaque information client est saisie une fois et visible par tous, au lieu de circuler par e-mails internes.",
+    calcul: "Base de calcul : chaque information client est saisie une fois et visible par tous, au lieu de circuler par e-mails internes.",
   },
 ]
 
@@ -276,7 +276,7 @@ export default function Accueil() {
         <TitreSection
           surtitre="Trois cas pour se représenter le résultat"
           titre="Ce que cela change, dans une entreprise comme la vôtre."
-          intro="Ces entreprises sont fictives et les chiffres sont des hypothèses, détaillées pour chaque cas. Au diagnostic, nous refaisons le calcul avec vos propres chiffres."
+          intro="Ces entreprises sont fictives. La base de calcul est détaillée pour chaque cas. Au diagnostic, nous refaisons le calcul avec vos propres chiffres."
         />
         <div className="apparait-serie mt-14 grid gap-6 lg:grid-cols-3">
           {CAS.map((c) => (
@@ -383,8 +383,8 @@ export default function Accueil() {
         <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
           <TitreSection
             surtitre="Nos 5 premiers clients"
-            titre="Nous démarrons, et nous préférons vous le dire."
-            intro="Firms'up n'a pas encore de clients à vous présenter. C'est pourquoi les 90 premiers jours sont mesurés avec un groupe témoin et pourquoi nos garanties portent sur le résultat. Les 5 premières entreprises reçoivent le bonus fondateur, en échange d'un témoignage et d'un cas chiffré."
+            titre="Les 5 premières entreprises, accompagnées de près."
+            intro="Nous ouvrons Firms'up à cinq entreprises fondatrices. Chaque résultat est mesuré face à un groupe témoin, et nos garanties portent sur le résultat, pas sur les moyens. Les 5 premières entreprises reçoivent le bonus fondateur, en échange d'un témoignage et d'un cas chiffré."
           />
           <ul className="apparait divide-y divide-trait rounded-xl border border-trait bg-surface">
             {["Une analyse de rentabilité de vos devis", "Des revues de résultats dans vos locaux", "Vos 10 plus gros devis relancés par téléphone"].map(

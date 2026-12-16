@@ -14,6 +14,7 @@ Cible : dirigeants de PME. Registre 100 % professionnel.
 - Un même terme pour une même notion : voir le lexique, section 1 de `REDACTION.md`.
 - Jamais de prix, de délai ou d'engagement qui ne figure pas déjà sur le site. Aucun chiffre non sourcé.
 - Site en français uniquement.
+- Aucun mot qui dévalorise l'offre aux yeux du visiteur (demande de Loukas, 16/12/2026) : pas « hypothèse », « estimation », « nous démarrons », « jeune entreprise ». Écrire « base de calcul », « calcul issu de notre modèle », « mesuré sur vos chiffres ». L'honnêteté reste la règle : on ne cache pas l'absence de clients, on la formule positivement (« cinq entreprises fondatrices »).
 - Nom de la marque : « Firms'up » dans les textes (dans le JSX : Firms&apos;up), « firmsup » pour le domaine et le logo.
 
 ## Contenu

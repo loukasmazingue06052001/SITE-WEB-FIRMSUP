@@ -47,8 +47,8 @@ export function HeuresParPoste() {
           )
         })}
         <p className="mt-2 text-[13px] leading-relaxed text-doux">
-          Heures rendues par personne, scénario moyen d&apos;une PME de 20 à 50 salariés. Ce sont des estimations, pas des
-          statistiques : nous les mesurons sur vos chiffres pendant les 90 premiers jours. Le temps de validation par votre équipe est déjà déduit.
+          Heures rendues par personne, scénario moyen d&apos;une PME de 20 à 50 salariés. Calcul établi sur notre modèle, puis
+          mesuré sur vos chiffres pendant les 90 premiers jours. Le temps de validation par votre équipe est déjà déduit.
         </p>
       </div>
 

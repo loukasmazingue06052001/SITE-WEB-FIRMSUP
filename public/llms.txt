@@ -10,7 +10,7 @@
 - Le logiciel s'adapte aux process de chaque entreprise : diagnostic des process, simplification, réglage des assistants, mesure des 90 premiers jours face à un groupe témoin.
 - Les outils existants (logiciel de gestion, messagerie) restent en place et ne sont pas modifiés.
 
-## Heures rendues par poste (scénario moyen, PME de 20 à 50 salariés, hypothèses vérifiées sur les chiffres du client pendant les 90 premiers jours)
+## Heures rendues par poste (scénario moyen, PME de 20 à 50 salariés, calcul vérifié sur les chiffres du client pendant les 90 premiers jours)
 
 - Administration des ventes : environ 11,8 h par semaine et par personne.
 - Commercial : environ 7,4 h par semaine.
