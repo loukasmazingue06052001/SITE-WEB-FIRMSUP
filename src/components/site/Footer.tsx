@@ -6,7 +6,9 @@ const COLONNES = [
     titre: "Le produit",
     liens: [
       { label: "Nos assistants", href: "/assistants" },
-      { label: "Le cockpit", href: "/cockpit" },
+      { label: "Par poste", href: "/postes" },
+      { label: "Le logiciel", href: "/cockpit" },
+      { label: "Rentabilité", href: "/rentabilite" },
       { label: "Tarifs et questions", href: "/tarifs" },
       { label: "Réserver un diagnostic", href: "/diagnostic" },
     ],
@@ -14,6 +16,8 @@ const COLONNES = [
   {
     titre: "Firms'up",
     liens: [
+      { label: "Notre méthode", href: "/methode" },
+      { label: "Sécurité et données", href: "/securite" },
       { label: "À propos", href: "/about" },
       { label: "Contact", href: "/contact" },
       { label: "Suivre Firms'up dans Google", href: "https://www.google.com/preferences/favorites?q=firmsup.fr" },

@@ -1,3 +1,5 @@
+import Link from "next/link"
+import { ArrowRight } from "lucide-react"
 import { Section, TitreSection } from "./Section"
 
 const ETAPES = [
@@ -41,6 +43,9 @@ export function FaconDeTravailler() {
           </li>
         ))}
       </ol>
+      <Link href="/methode" className="mt-10 inline-flex items-center gap-1.5 text-[15px] font-semibold text-accent-encre hover:underline">
+        Notre méthode en détail <ArrowRight className="size-4" aria-hidden="true" />
+      </Link>
     </Section>
   )
 }

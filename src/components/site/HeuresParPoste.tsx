@@ -90,8 +90,8 @@ export function HeuresParPoste() {
             .join(", ")
             .replace(/, ([^,]*)$/, " et $1")}
           .{" "}
-          <Link href={`/assistants/${poste.assistants[0]}`} className="inline-flex items-center gap-1 font-semibold text-accent-encre hover:underline">
-            Voir leurs fiches de poste <ArrowRight className="size-3.5" aria-hidden="true" />
+          <Link href={`/postes/${poste.slug}`} className="inline-flex items-center gap-1 font-semibold text-accent-encre hover:underline">
+            Le détail pour ce poste <ArrowRight className="size-3.5" aria-hidden="true" />
           </Link>
         </p>
       </div>

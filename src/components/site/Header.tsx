@@ -11,7 +11,8 @@ import { ThemeToggle } from "./ThemeToggle"
 import { Bouton } from "./Bouton"
 
 const LIENS = [
-  { label: "Le cockpit", href: "/cockpit" },
+  { label: "Par poste", href: "/postes" },
+  { label: "Le logiciel", href: "/cockpit" },
   { label: "Tarifs", href: "/tarifs" },
 ]
 

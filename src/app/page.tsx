@@ -371,6 +371,9 @@ export default function Accueil() {
                 )
               })}
             </ul>
+            <Link href="/securite" className="mt-8 inline-block text-[14px] font-semibold text-accent-encre hover:underline">
+              Sécurité et données en détail
+            </Link>
           </div>
         </div>
       </Section>
