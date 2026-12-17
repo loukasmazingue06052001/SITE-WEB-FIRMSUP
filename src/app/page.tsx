@@ -3,10 +3,11 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, Check, Clock, FileText, Lock, PauseCircle, ShieldCheck, UserCheck, Users, Wallet } from "lucide-react"
 import { PACKS } from "@/content/packs"
-import { Bouton } from "@/components/site/Bouton"
 import { AppelFinal } from "@/components/site/AppelFinal"
 import { VisiteGuidee } from "@/components/site/VisiteGuidee"
-import { HeroEquipe } from "@/components/site/HeroEquipe"
+import { HeroResultat } from "@/components/site/HeroResultat"
+import { CarrouselAssistants } from "@/components/site/CarrouselAssistants"
+import { LigneTracee } from "@/components/site/LigneTracee"
 import { HeuresParPoste } from "@/components/site/HeuresParPoste"
 import { Calculateur } from "@/components/site/Calculateur"
 import { FaconDeTravailler } from "@/components/site/FaconDeTravailler"
@@ -97,39 +98,24 @@ const ICONES_SECURITE = [UserCheck, Lock, PauseCircle, Clock]
 export default function Accueil() {
   return (
     <main>
-      {/* Haut de page : le message, puis l'équipe autour du cockpit */}
-      <section className="relative overflow-hidden pb-16 md:pb-20">
-        <div className="relative mx-auto max-w-[860px] px-5 pt-16 text-center md:px-8 md:pt-24">
-          <p className="surtitre entree inline-flex items-center gap-2.5">
-            <span className="pouls inline-block size-2 rounded-full bg-succes" aria-hidden="true" />
-            Pour les PME qui vendent sur devis
-          </p>
-          <h1 className="entree entree-1 mt-4 text-[clamp(36px,5.2vw,60px)] font-semibold">
-            Des heures rendues à chaque poste, de la marge en plus, sans embaucher.
-          </h1>
-          <p className="entree entree-2 mx-auto mt-6 max-w-[680px] text-[19px] leading-relaxed text-doux">
-            Firms&apos;up réunit onze assistants spécialisés et un cockpit. Ils relancent vos devis, saisissent vos documents, préparent vos
-            rendez-vous et suivent vos factures. Votre équipe valide, d&apos;un geste.
-          </p>
-          <div className="entree entree-3 mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-            <Bouton href="/diagnostic" fleche>
-              Réserver mon diagnostic
-            </Bouton>
-            <Bouton href="#calculateur" variante="contour">
-              Calculer mes heures gagnées
-            </Bouton>
+      {/* Haut de page : le résultat et le logiciel, puis l'équipe. Une ligne se trace du titre jusque sous le carrousel. */}
+      <LigneTracee>
+        <section>
+          <HeroResultat />
+        </section>
+        <section aria-labelledby="titre-equipe-carrousel" className="pb-20 pt-20 md:pb-28 md:pt-24">
+          <div className="mx-auto mb-10 flex max-w-[1200px] flex-wrap items-end justify-between gap-4 px-5 md:px-8">
+            <h2 id="titre-equipe-carrousel" className="text-[clamp(26px,3vw,36px)] font-semibold">
+              Onze assistants, un métier chacun
+            </h2>
+            <Link href="/assistants" className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-accent-encre hover:underline">
+              Voir les onze fiches
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
           </div>
-          <ul className="entree entree-3 mt-8 flex flex-wrap justify-center gap-x-7 gap-y-2 text-[15px] text-doux">
-            {["Réglé sur vos process", "Résultat garanti par contrat", "Vos outils restent en place"].map((t) => (
-              <li key={t} className="flex items-center gap-2">
-                <Check className="size-4 text-succes" aria-hidden="true" />
-                {t}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <HeroEquipe />
-      </section>
+          <CarrouselAssistants />
+        </section>
+      </LigneTracee>
 
       <Outils />
 

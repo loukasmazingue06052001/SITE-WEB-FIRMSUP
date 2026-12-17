@@ -302,3 +302,69 @@ p { text-wrap: pretty; }
 
 /* Curseur du nombre d'utilisateurs */
 input[type="range"].curseur { accent-color: var(--accent); height: 28px; }
+
+/* ── Boutons « verre liquide » : surface translucide, reflet en haut, bord lumineux ── */
+.bouton-verre {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  height: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 26px;
+  border-radius: 999px;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--encre);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 78%, transparent), color-mix(in srgb, var(--surface) 46%, transparent));
+  -webkit-backdrop-filter: blur(14px) saturate(1.7);
+  backdrop-filter: blur(14px) saturate(1.7);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.75),
+    inset 0 -1px 0 0 rgba(22, 17, 58, 0.06),
+    0 0 0 1px var(--trait),
+    0 10px 28px -12px rgba(22, 17, 58, 0.28);
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.25s;
+}
+.dark .bouton-verre {
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.25),
+    0 0 0 1px var(--trait),
+    0 10px 28px -12px rgba(0, 0, 0, 0.7);
+}
+/* Reflet qui glisse au survol */
+.bouton-verre::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.5) 48%, transparent 62%);
+  background-size: 250% 100%;
+  background-position: 120% 0;
+  transition: background-position 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.dark .bouton-verre::before { background-image: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.16) 48%, transparent 62%); }
+.bouton-verre:hover { transform: translateY(-2px); }
+.bouton-verre:hover::before { background-position: -30% 0; }
+.bouton-verre:active { transform: translateY(0) scale(0.98); }
+
+.bouton-verre-plein {
+  color: #fff;
+  background: linear-gradient(180deg, rgba(124, 77, 240, 0.92), rgba(84, 40, 201, 0.92));
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.45),
+    inset 0 -2px 6px 0 rgba(22, 17, 58, 0.25),
+    0 0 0 1px rgba(84, 40, 201, 0.6),
+    0 14px 30px -12px rgba(108, 60, 225, 0.65);
+}
+.dark .bouton-verre-plein {
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.4),
+    inset 0 -2px 6px 0 rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(140, 102, 242, 0.7),
+    0 14px 34px -12px rgba(140, 102, 242, 0.6);
+}
+.bouton-verre-plein::before { background-image: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.35) 48%, transparent 62%); }
