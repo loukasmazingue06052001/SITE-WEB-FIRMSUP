@@ -21,8 +21,8 @@ export function CarteProfil({ a }: { a: Pick<Assistant, "slug" | "prenom" | "pos
         const y = (e.clientY - r.top) / r.height
         el.style.setProperty("--px", `${x * 100}%`)
         el.style.setProperty("--py", `${y * 100}%`)
-        el.style.setProperty("--ry", `${(x - 0.5) * 12}deg`)
-        el.style.setProperty("--rx", `${(0.5 - y) * 12}deg`)
+        el.style.setProperty("--ry", `${(x - 0.5) * 7}deg`)
+        el.style.setProperty("--rx", `${(0.5 - y) * 7}deg`)
       }}
       onPointerLeave={(e) => {
         e.currentTarget.style.setProperty("--rx", "0deg")

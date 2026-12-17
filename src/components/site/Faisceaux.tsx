@@ -43,22 +43,27 @@ export function Faisceaux({
         const ny = r.top + r.height / 2 - z.top
         const horizontal = Math.abs(nx - cx) > Math.abs(ny - cy)
         let a: [number, number], b: [number, number], d: string
+        const E = 7 // écart entre le trait et les bords qu'il relie
         if (horizontal) {
           const versDroite = nx < cx
-          a = [versDroite ? r.right - z.left : r.left - z.left, ny]
-          b = [versDroite ? c.left - z.left : c.right - z.left, cy]
+          a = [versDroite ? r.right - z.left + E : r.left - z.left - E, ny]
+          b = [versDroite ? c.left - z.left - E : c.right - z.left + E, cy]
           const m = (a[0] + b[0]) / 2
           d = sortie ? `M${b[0]},${b[1]} C${m},${b[1]} ${m},${a[1]} ${a[0]},${a[1]}` : `M${a[0]},${a[1]} C${m},${a[1]} ${m},${b[1]} ${b[0]},${b[1]}`
         } else {
           const versBas = ny < cy
-          a = [nx, versBas ? r.bottom - z.top : r.top - z.top]
-          b = [cx, versBas ? c.top - z.top : c.bottom - z.top]
+          a = [nx, versBas ? r.bottom - z.top + E : r.top - z.top - E]
+          b = [cx, versBas ? c.top - z.top - E : c.bottom - z.top + E]
           const m = (a[1] + b[1]) / 2
           d = sortie ? `M${b[0]},${b[1]} C${b[0]},${m} ${a[0]},${m} ${a[0]},${a[1]}` : `M${a[0]},${a[1]} C${a[0]},${m} ${b[0]},${m} ${b[0]},${b[1]}`
         }
         return { d, sortie }
       }
-      const t = [...gauche.current.map((n) => relier(n, false)), ...droite.current.map((n) => relier(n, true))].filter((x): x is Trace => !!x)
+      // En colonne (téléphone), seule la carte voisine de l'avatar est reliée : aucun trait ne passe derrière une carte
+      const enColonne = (centre.current?.offsetLeft ?? 0) < (gauche.current[0]?.offsetWidth ?? 0)
+      const g = enColonne ? gauche.current.filter(Boolean).slice(-1) : gauche.current
+      const dr = enColonne ? droite.current.filter(Boolean).slice(0, 1) : droite.current
+      const t = [...g.map((n) => relier(n, false)), ...dr.map((n) => relier(n, true))].filter((x): x is Trace => !!x)
       setTraces(t)
       setTaille({ w: z.width, h: z.height })
     }

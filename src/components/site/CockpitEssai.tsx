@@ -12,14 +12,14 @@ export function CockpitEssai({ slug, prenom, exemple, aValider }: { slug: string
   const [valide, setValide] = useState(false)
   return (
     <div
-      className="encart-lumiere rounded-[22px] border border-trait bg-surface p-6"
+      className="encart-lumiere rounded-[22px] bg-surface p-6 shadow-[inset_0_0_0_1px_var(--trait)]"
       onPointerMove={(e) => {
         const r = e.currentTarget.getBoundingClientRect()
         e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`)
         e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`)
       }}
     >
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
         <p className="text-[14px] font-semibold">Dans le cockpit</p>
         <span className="text-[12px] text-doux">Exemple, données de démonstration</span>
       </div>

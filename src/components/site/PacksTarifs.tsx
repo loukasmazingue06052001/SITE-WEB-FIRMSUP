@@ -99,7 +99,7 @@ function CartePack({ p, annuel, utilisateurs, rang }: { p: Pack; annuel: boolean
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "0px 0px -8% 0px" }}
       transition={{ duration: 0.6, delay: rang * 0.06, ease: [0.2, 0.7, 0.2, 1] }}
-      className={`relative flex flex-col rounded-[28px] border p-1.5 ${
+      className={`relative flex flex-col rounded-[28px] border p-1.5 ${p.recommande ? "md:col-span-2 xl:col-span-1" : ""} ${
         sombre
           ? "border-violet/60 bg-nuit text-white shadow-[0_30px_70px_-30px_rgba(108,60,225,0.6)] dark:bg-[#1B1548]"
           : "border-trait bg-surface"
@@ -113,7 +113,7 @@ function CartePack({ p, annuel, utilisateurs, rang }: { p: Pack; annuel: boolean
             <span className="shrink-0 rounded-full bg-vert px-2.5 py-1 text-[11.5px] font-semibold text-nuit">Recommandé</span>
           )}
         </div>
-        <p className={`mt-1 text-[14.5px] lg:min-h-[44px] ${doux}`}>{p.pourQui}</p>
+        <p className={`mt-1 text-[14.5px] xl:min-h-[44px] ${doux}`}>{p.pourQui}</p>
         <div className="mt-4">
           <AvatarsBulle personnes={personnes} sombre={sombre} />
         </div>
@@ -134,7 +134,7 @@ function CartePack({ p, annuel, utilisateurs, rang }: { p: Pack; annuel: boolean
 
         <Link
           href={`/diagnostic?pack=${p.slug}`}
-          className={`group bouton-verre mt-5 w-full justify-center !rounded-full ${sombre ? "bouton-verre-plein" : ""}`}
+          className={`group bouton-verre mt-5 w-full justify-center whitespace-nowrap !rounded-full ${sombre ? "bouton-verre-plein" : ""}`}
         >
           Réserver mon diagnostic
           <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
@@ -143,7 +143,7 @@ function CartePack({ p, annuel, utilisateurs, rang }: { p: Pack; annuel: boolean
         <dl className={`chiffres mt-5 space-y-2 rounded-2xl p-4 text-[14.5px] ${sombre ? "bg-white/[0.07]" : "bg-surface-2"}`}>
           <div className="flex justify-between gap-3">
             <dt className={doux}>Pour {utilisateurs} utilisateurs</dt>
-            <dd className="font-semibold">
+            <dd className="whitespace-nowrap font-semibold">
               <Compteur valeur={prix * utilisateurs} suffixe=" €" /> / mois
             </dd>
           </div>
@@ -207,7 +207,7 @@ export function PacksTarifs() {
       </div>
 
       {/* Les trois packs, le plus complet en premier */}
-      <div className="mt-10 grid gap-5 lg:grid-cols-[1.18fr_1fr_1fr] lg:items-stretch">
+      <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-[1.18fr_1fr_1fr] xl:items-stretch">
         {PACKS.map((p, i) => (
           <CartePack key={p.slug} p={p} annuel={annuel} utilisateurs={utilisateurs} rang={i} />
         ))}

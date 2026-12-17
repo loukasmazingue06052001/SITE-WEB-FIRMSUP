@@ -46,7 +46,7 @@ export default function PageAssistants() {
       </EnTetePage>
 
       {/* Les onze, en carrousel, comme sur l'accueil */}
-      <section className="overflow-hidden pb-6 pt-14 md:pt-16" aria-label="Les onze assistants">
+      <section className="overflow-hidden border-b border-trait pb-16 pt-14 md:pb-20 md:pt-16" aria-label="Les onze assistants">
         <CarrouselAssistants />
       </section>
 

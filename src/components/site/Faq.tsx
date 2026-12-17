@@ -14,7 +14,8 @@ export function Faq({ questions }: { questions: Question[] }) {
         const actif = ouvert === i
         const Icone = actif ? Minus : Plus
         return (
-          <li key={x.q} className="border-b border-trait last:border-b-0">
+          <li key={x.q} className={`relative border-b border-trait transition-colors duration-200 last:border-b-0 ${actif ? "bg-surface-2/60" : ""}`}>
+            <span className={`absolute bottom-3 left-2 top-3 w-1 rounded-full transition-colors duration-200 ${actif ? "bg-accent" : "bg-transparent"}`} aria-hidden="true" />
             <h3>
               <button
                 type="button"
@@ -22,10 +23,8 @@ export function Faq({ questions }: { questions: Question[] }) {
                 aria-expanded={actif}
                 aria-controls={`faq-r-${i}`}
                 onClick={() => setOuvert(actif ? null : i)}
-                className={`flex min-h-[64px] w-full items-center gap-4 border-l-[6px] py-4 pl-4 pr-5 text-left text-[16.5px] transition-colors duration-200 md:pl-5 md:text-[17.5px] ${
-                  actif
-                    ? "border-l-accent bg-surface-2/60 font-semibold text-encre"
-                    : "border-l-trait font-medium text-doux hover:border-l-accent/50 hover:bg-surface-2/30 hover:text-encre"
+                className={`flex min-h-[64px] w-full items-center gap-4 py-4 pl-6 pr-5 text-left text-[16.5px] transition-colors duration-200 md:pl-7 md:text-[17.5px] ${
+                  actif ? "font-semibold text-encre" : "font-medium text-doux hover:text-encre"
                 }`}
               >
                 <Icone className={`size-5 shrink-0 transition-colors ${actif ? "text-accent" : "text-doux"}`} aria-hidden="true" />
@@ -36,12 +35,10 @@ export function Faq({ questions }: { questions: Question[] }) {
               id={`faq-r-${i}`}
               role="region"
               aria-labelledby={`faq-q-${i}`}
-              className={`grid border-l-[6px] transition-[grid-template-rows] duration-300 ease-in-out ${
-                actif ? "grid-rows-[1fr] border-l-accent bg-surface-2/60" : "grid-rows-[0fr] border-l-trait"
-              }`}
+              className={`grid transition-[grid-template-rows] duration-300 ease-in-out ${actif ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
             >
               <div className="overflow-hidden" inert={!actif}>
-                <p className="max-w-[700px] pb-6 pl-[52px] pr-5 pt-1 text-[16px] leading-relaxed text-doux md:pl-[56px]">{x.r}</p>
+                <p className="max-w-[700px] pb-6 pl-[60px] pr-6 pt-1 text-[16px] leading-relaxed text-doux md:pl-[64px]">{x.r}</p>
               </div>
             </div>
           </li>

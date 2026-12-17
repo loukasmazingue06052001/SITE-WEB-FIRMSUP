@@ -21,7 +21,7 @@ export function AvatarsBulle({ personnes, sombre = false }: { personnes: Personn
     // La bulle reste dans la largeur de la rangée, même au-dessus du premier et du dernier avatar
     const largeur = el.parentElement?.offsetWidth ?? 0
     const centre = el.offsetLeft + el.offsetWidth / 2
-    setPos({ left: Math.min(Math.max(centre, 84), Math.max(84, largeur - 84)), top: el.offsetTop })
+    setPos({ left: Math.min(Math.max(centre, 84), Math.max(84, largeur - 84)), top: el.offsetTop + el.offsetHeight })
     setActif(i)
   }
   const sortir = () => {
@@ -36,11 +36,11 @@ export function AvatarsBulle({ personnes, sombre = false }: { personnes: Personn
         {p && (
           <motion.div
             role="tooltip"
-            initial={{ opacity: 0, x: "-50%", y: "-80%", scale: 0.95, left: pos.left, top: pos.top - 10 }}
-            animate={{ opacity: 1, x: "-50%", y: "-100%", scale: 1, left: pos.left, top: pos.top - 10 }}
-            exit={{ opacity: 0, x: "-50%", y: "-80%", scale: 0.95 }}
+            initial={{ opacity: 0, x: "-50%", y: -6, scale: 0.95, left: pos.left, top: pos.top + 8 }}
+            animate={{ opacity: 1, x: "-50%", y: 0, scale: 1, left: pos.left, top: pos.top + 8 }}
+            exit={{ opacity: 0, x: "-50%", y: -6, scale: 0.95 }}
             transition={{ type: "spring", stiffness: 300, damping: 25 }}
-            className="pointer-events-none absolute z-30 whitespace-nowrap rounded-xl border border-trait bg-surface/85 px-3 py-1.5 text-[13px] text-encre shadow-[0_8px_30px_rgba(22,17,58,0.18)] backdrop-blur-xl"
+            className="pointer-events-none absolute z-30 whitespace-nowrap rounded-xl border border-trait bg-surface px-3 py-1 text-[13px] text-encre shadow-[0_8px_30px_rgba(22,17,58,0.18)]"
           >
             <AnimatePresence mode="wait">
               <motion.span
@@ -83,6 +83,10 @@ export function AvatarsBulle({ personnes, sombre = false }: { personnes: Personn
           </li>
         ))}
       </ul>
+      {/* Espace réservé à la bulle : elle ne recouvre jamais le texte voisin */}
+      <p className={`mt-2 h-7 text-[13px] leading-7 transition-opacity duration-150 ${p ? "opacity-0" : ""} ${sombre ? "text-white/55" : "text-doux"}`}>
+        {personnes.length} assistant{personnes.length > 1 ? "s" : ""}
+      </p>
     </div>
   )
 }
