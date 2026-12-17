@@ -1,5 +1,6 @@
 // Les trois packs, validés par Loukas le 16/12/2026. Prix hors taxes, par utilisateur et par mois.
-// Construits à partir de la grille du 23/11/2026 (environ 150 € par utilisateur pour l'offre complète).
+// Prix alignés le 17/12/2026 sur la grille voulue par Loukas (790, 1 090 et 1 400 € par mois selon la taille) :
+// à 99 € par utilisateur, 8, 11 et 14 utilisateurs donnent 792, 1 089 et 1 386 €.
 
 export type Pack = {
   slug: string
@@ -25,8 +26,8 @@ export const PACKS: Pack[] = [
     nom: "Firms'up complet",
     pourQui: "Toute la chaîne, de la demande au paiement.",
     recommande: true,
-    annuel: 149,
-    mensuel: 179,
+    annuel: 99,
+    mensuel: 119,
     miseEnPlace: 10000,
     assistants: ["alex", "hugo", "paul", "lea", "max", "nina", "jules", "sarah", "victor", "ines", "camille"],
     essentiel: [
@@ -45,8 +46,8 @@ export const PACKS: Pack[] = [
     slug: "commercial",
     nom: "Commercial",
     pourQui: "Votre équipe commerciale, du devis au client fidèle.",
-    annuel: 99,
-    mensuel: 119,
+    annuel: 69,
+    mensuel: 79,
     miseEnPlace: 6000,
     assistants: ["lea", "max", "nina", "jules", "sarah", "camille"],
     essentiel: [
@@ -64,8 +65,8 @@ export const PACKS: Pack[] = [
     slug: "relance",
     nom: "Relance",
     pourQui: "Démarrer par ce qui rapporte le plus vite.",
-    annuel: 59,
-    mensuel: 69,
+    annuel: 39,
+    mensuel: 49,
     miseEnPlace: 3900,
     assistants: ["lea", "max"],
     essentiel: [

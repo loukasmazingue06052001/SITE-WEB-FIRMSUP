@@ -14,7 +14,7 @@ import { LIGNES_COMPARAISON, PACKS } from "@/content/packs"
 export const metadata: Metadata = {
   title: "Tarifs : prix par utilisateur, 3 packs",
   description:
-    "Firms'up complet à 149 € HT par utilisateur et par mois à l'année, Commercial à 99 €, Relance à 59 €. Mise en place, garanties et réponses aux questions.",
+    "Firms'up complet à 99 € HT par utilisateur et par mois à l'année, Commercial à 69 €, Relance à 39 €. Mise en place, garanties et réponses aux questions.",
   alternates: { canonical: "/tarifs" },
 }
 
@@ -67,12 +67,12 @@ export default function PageTarifs() {
           <div>
             <p className="surtitre">Pour situer le prix</p>
             <TexteRevele
-              texte="Environ 7 € par utilisateur et par jour ouvré."
-              fort={["7", "€"]}
+              texte="Moins de 5 € par utilisateur et par jour ouvré."
+              fort={["5", "€"]}
               className="mt-3 font-titre text-[clamp(34px,4.6vw,58px)] font-semibold leading-[1.08]"
             />
             <p className="mt-6 max-w-[560px] text-[18px] leading-relaxed text-doux">
-              Le pack complet à 149 € par mois revient à environ 7 € par jour ouvré. En face, un mi-temps d&apos;administration des ventes coûte
+              Le pack complet à 99 € par mois revient à moins de 5 € par jour ouvré. En face, un mi-temps d&apos;administration des ventes coûte
               environ 17 600 à 29 600 € par an, charges comprises (repère Hauts-de-France).
             </p>
           </div>
