@@ -611,3 +611,19 @@ input[type="range"].curseur { accent-color: var(--accent); height: 28px; }
 .faisceau-impulsion { stroke-dasharray: 0.22 1.4; stroke-dashoffset: 0.22; animation: faisceau-file 3s cubic-bezier(0.5, 0, 0.3, 1) infinite; }
 @keyframes faisceau-file { from { stroke-dashoffset: 0.22; } 70%, to { stroke-dashoffset: -1; } }
 @media (prefers-reduced-motion: reduce) { .faisceau-impulsion { animation: none; opacity: 0; } }
+
+/* ── Vidéo qui s'ouvre en grand (onglet Le logiciel) ── */
+.dialogue-video {
+  width: min(1100px, calc(100vw - 32px));
+  max-width: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  overflow: visible;
+}
+.dialogue-video::backdrop { background: rgba(10, 8, 30, 0.78); backdrop-filter: blur(6px); }
+.dialogue-video[open] { animation: dialogue-ouvre 0.32s cubic-bezier(0.2, 0.7, 0.2, 1); }
+@keyframes dialogue-ouvre { from { opacity: 0; transform: scale(0.94); } }
+@media (prefers-reduced-motion: reduce) { .dialogue-video[open] { animation: none; } }
