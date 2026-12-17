@@ -9,14 +9,14 @@ type Props = {
   className?: string
 }
 
-// Trois styles seulement : plein (action principale), contour, clair (sur fond sombre).
+// Trois styles seulement : plein (action principale), contour, clair (sur fond sombre). Tous en verre.
 export function Bouton({ href, children, variante = "plein", fleche = false, className = "" }: Props) {
-  const base =
-    "group inline-flex h-12 items-center justify-center gap-2 rounded-[10px] px-6 text-[15px] font-semibold transition-colors duration-200"
+  // Boutons « verre » (reflet qui glisse au survol), définis dans globals.css
+  const base = "group bouton-verre"
   const styles = {
-    plein: "bg-violet text-white hover:bg-violet-deep",
-    contour: "border border-trait bg-surface text-encre hover:border-encre/40",
-    clair: "bg-white text-nuit hover:bg-white/90",
+    plein: "bouton-verre-plein",
+    contour: "",
+    clair: "bouton-verre-clair",
   }[variante]
   return (
     <Link href={href} className={`${base} ${styles} ${className}`}>

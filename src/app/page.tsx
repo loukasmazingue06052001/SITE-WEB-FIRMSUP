@@ -14,6 +14,7 @@ import { FaconDeTravailler } from "@/components/site/FaconDeTravailler"
 import { Integrations } from "@/components/site/Integrations"
 import { GrilleLumiere } from "@/components/site/GrilleLumiere"
 import { Compteur } from "@/components/site/Compteur"
+import { BarreCalcul } from "@/components/site/BarreCalcul"
 import { Section, TitreSection } from "@/components/site/Section"
 import { ASSISTANTS } from "@/content/assistants"
 import { CHIFFRES_SOURCES, GARANTIES, SECURITE_POINTS } from "@/content/offre"
@@ -132,6 +133,13 @@ export default function Accueil() {
         />
         <div className="mt-14">
           <HeuresParPoste />
+        </div>
+        <div className="mt-12 flex flex-col items-center gap-3 text-center">
+          <Link href="#calculateur" className="bouton-verre bouton-verre-plein">
+            Faire le calcul avec mes effectifs
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+          <p className="text-[14px] text-doux">Trente secondes, sans laisser vos coordonnées.</p>
         </div>
       </Section>
 
@@ -415,6 +423,7 @@ export default function Accueil() {
       </Section>
 
       <AppelFinal />
+      <BarreCalcul />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(LOGICIEL) }} />
     </main>
   )
