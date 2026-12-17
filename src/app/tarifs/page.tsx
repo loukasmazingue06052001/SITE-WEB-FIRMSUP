@@ -1,11 +1,13 @@
 import type { Metadata } from "next"
-import { Check, ShieldCheck, X } from "lucide-react"
+import { BarChart3, Check, ClipboardCheck, PlugZap, ShieldCheck, X } from "lucide-react"
 import { AppelFinal } from "@/components/site/AppelFinal"
 import { Bouton } from "@/components/site/Bouton"
 import { Faq } from "@/components/site/Faq"
+import { GrilleLumiere } from "@/components/site/GrilleLumiere"
 import { PacksTarifs } from "@/components/site/PacksTarifs"
+import { TexteRevele } from "@/components/site/TexteRevele"
 import { EnTetePage, Section, TitreSection } from "@/components/site/Section"
-import { FAQ } from "@/content/faq"
+import { FAQ_CLES } from "@/content/faq"
 import { GARANTIES, PARCOURS } from "@/content/offre"
 import { LIGNES_COMPARAISON, PACKS } from "@/content/packs"
 
@@ -41,7 +43,7 @@ export default function PageTarifs() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: FAQ.flatMap((t) => t.questions).map((x) => ({
+    mainEntity: FAQ_CLES.map((x) => ({
       "@type": "Question",
       name: x.q,
       acceptedAnswer: { "@type": "Answer", text: x.r },
@@ -61,12 +63,19 @@ export default function PageTarifs() {
       </Section>
 
       <Section className="border-t border-trait bg-surface">
-        <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-center">
-          <TitreSection
-            surtitre="Pour situer le prix"
-            titre="Environ 7 € par utilisateur et par jour ouvré."
-            intro="Le pack complet à 149 € par mois revient à environ 7 € par jour ouvré. En face, un mi-temps d'administration des ventes coûte environ 17 600 à 29 600 € par an, charges comprises (repère Hauts-de-France)."
-          />
+        <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-center">
+          <div>
+            <p className="surtitre">Pour situer le prix</p>
+            <TexteRevele
+              texte="Environ 7 € par utilisateur et par jour ouvré."
+              fort={["7", "€"]}
+              className="mt-3 font-titre text-[clamp(34px,4.6vw,58px)] font-semibold leading-[1.08]"
+            />
+            <p className="mt-6 max-w-[560px] text-[18px] leading-relaxed text-doux">
+              Le pack complet à 149 € par mois revient à environ 7 € par jour ouvré. En face, un mi-temps d&apos;administration des ventes coûte
+              environ 17 600 à 29 600 € par an, charges comprises (repère Hauts-de-France).
+            </p>
+          </div>
           <ul className="apparait divide-y divide-trait rounded-xl border border-trait bg-fond">
             {[
               "Notre règle : vous gardez au moins trois fois ce que vous payez, vérifié au diagnostic sur vos chiffres.",
@@ -122,51 +131,62 @@ export default function PageTarifs() {
 
       <Section className="border-t border-trait bg-surface">
         <TitreSection surtitre="Comment démarrer" titre="Trois étapes, dans cet ordre." />
-        <ol className="mt-12 grid gap-px overflow-hidden rounded-xl border border-trait bg-trait md:grid-cols-3">
-          {PARCOURS.map((e, i) => (
-            <li key={e.titre} className="flex flex-col bg-fond p-7">
-              <p className="text-[14px] font-semibold text-doux">Étape {i + 1}</p>
-              <h3 className="mt-2 text-[22px] font-semibold">{e.titre}</h3>
-              <p className="chiffres mt-4 font-titre text-[26px] font-semibold text-accent">
-                {["2 000 €", "Selon le pack", "Inclus"][i]}
-              </p>
-              <p className="mt-1 text-[14px] text-doux">
-                {[
-                  "Déduit de la mise en place si vous signez sous 15 jours",
-                  "10 000 €, 6 000 € ou 3 900 €, une seule fois",
-                  e.duree,
-                ][i]}
-              </p>
-              <p className="mt-5 text-[15px] leading-relaxed text-doux">{e.texte}</p>
-            </li>
-          ))}
+        <ol className="parcours parcours-3 relative mt-12 grid gap-5 md:grid-cols-3">
+          <span className="parcours-rail max-md:hidden" aria-hidden="true">
+            <span className="parcours-impulsion" />
+          </span>
+          {PARCOURS.map((e, i) => {
+            const Icone = [ClipboardCheck, PlugZap, BarChart3][i] ?? ClipboardCheck
+            return (
+              <li key={e.titre} className="relative z-10 flex flex-col items-center text-center">
+                <span className="inline-flex size-12 items-center justify-center rounded-2xl border border-trait bg-fond text-accent shadow-[var(--ombre)]">
+                  <Icone className="size-5" aria-hidden="true" />
+                </span>
+                <div className="apparait mt-5 flex w-full flex-1 flex-col rounded-[22px] border border-trait bg-fond p-6 text-left md:p-7">
+                  <p className="text-[12px] font-semibold tracking-[0.08em] text-doux">ÉTAPE 0{i + 1}</p>
+                  <h3 className="mt-2 text-[21px] font-semibold">{e.titre}</h3>
+                  <p className="chiffres mt-4 font-titre text-[26px] font-semibold text-accent">{["2 000 €", "Selon le pack", "Inclus"][i]}</p>
+                  <p className="mt-1 text-[14px] text-doux">
+                    {["Déduit de la mise en place si vous signez sous 15 jours", "10 000 €, 6 000 € ou 3 900 €, une seule fois", e.duree][i]}
+                  </p>
+                  <p className="mt-5 text-[15px] leading-relaxed text-doux">{e.texte}</p>
+                </div>
+              </li>
+            )
+          })}
         </ol>
       </Section>
 
       <Section id="garanties" className="border-t border-trait">
         <TitreSection surtitre="Nos garanties" titre="Le risque est de notre côté." />
-        <div className="apparait-serie mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
-          {GARANTIES.map((g) => (
-            <div key={g.titre} className="apparait">
-              <ShieldCheck className="size-7 text-succes" aria-hidden="true" />
-              <h3 className="mt-4 text-[20px] font-semibold">{g.titre}</h3>
-              <p className="mt-3 text-[16px] leading-relaxed">{g.texte}</p>
-              <p className="mt-3 text-[14px] leading-relaxed text-doux">{g.condition}</p>
-            </div>
+        <GrilleLumiere className="mt-12 grid gap-4 md:grid-cols-3">
+          {GARANTIES.map((g, i) => (
+            <article key={g.titre} className="carte-lumiere flex flex-col p-6 md:p-7">
+              <div className="flex items-center justify-between">
+                <span className="inline-flex size-11 items-center justify-center rounded-2xl bg-[color-mix(in_srgb,var(--succes)_14%,transparent)] text-succes">
+                  <ShieldCheck className="size-5" aria-hidden="true" />
+                </span>
+                <span className="chiffres font-titre text-[14px] font-semibold text-doux">0{i + 1}</span>
+              </div>
+              <h3 className="mt-5 text-[20px] font-semibold">{g.titre}</h3>
+              <p className="mb-5 mt-3 text-[16px] leading-relaxed">{g.texte}</p>
+              <p className="mt-auto border-t border-dashed border-trait pt-4 text-[13.5px] leading-relaxed text-doux">{g.condition}</p>
+            </article>
           ))}
-        </div>
+        </GrilleLumiere>
       </Section>
 
       <Section id="questions" className="border-t border-trait">
         <TitreSection
           surtitre="Questions fréquentes"
-          titre="Les objections que nous entendons, et nos réponses."
+          titre="Les questions qui reviennent le plus, et nos réponses."
           intro="Si la vôtre n'y figure pas, posez-la pendant le premier échange."
+          centre
         />
-        <div className="mt-14">
-          <Faq />
+        <div className="mt-12">
+          <Faq questions={FAQ_CLES} />
         </div>
-        <div className="mt-14 flex flex-col items-start gap-4 rounded-xl border border-trait bg-surface p-7 md:flex-row md:items-center md:justify-between">
+        <div className="mx-auto mt-8 flex max-w-[860px] flex-col items-start gap-4 rounded-xl border border-trait bg-surface p-7 md:flex-row md:items-center md:justify-between">
           <p className="text-[17px] font-medium">Une autre question ?</p>
           <Bouton href="/contact" variante="contour">Nous écrire</Bouton>
         </div>

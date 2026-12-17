@@ -1,7 +1,7 @@
 // Questions et objections, reprises de l'offre (étape 3, partie B) et de l'analyse concurrentielle.
 // Source unique de la FAQ affichée sur la page Tarifs.
 
-export type Question = { q: string; r: string }
+export type Question = { q: string; r: string; cle?: boolean }
 export type Theme = { titre: string; questions: Question[] }
 
 export const FAQ: Theme[] = [
@@ -62,6 +62,7 @@ export const FAQ: Theme[] = [
         r: "Le système fonctionne sans connexion directe : il s'appuie sur vos exports et sur votre messagerie, et n'a besoin d'aucun accès en écriture à l'ERP.",
       },
       {
+        cle: true,
         q: "En combien de temps voit-on un résultat ?",
         r: "Sept jours après réception de vos exports, la liste chiffrée de vos devis ouverts est dans le cockpit et les premières relances sont prêtes. C'est l'une de nos trois garanties.",
       },
@@ -79,6 +80,7 @@ export const FAQ: Theme[] = [
         r: "Les messages sont rédigés dans le ton de votre entreprise et validés par vos commerciaux. Ils portent une mention indiquant qu'ils ont été préparés avec l'aide d'une IA. Les envois se limitent aux heures de bureau, à un message tous les 3 jours ouvrés au plus, et s'arrêtent dès que le client répond.",
       },
       {
+        cle: true,
         q: "L'IA peut se tromper. Qui garde la main ?",
         r: "Votre équipe. Chaque message destiné à un client passe par l'onglet Valider. Une proposition non validée sous 48 heures ouvrées expire sans être envoyée. Si un message part par notre faute avec une erreur, le mois est offert et la règle corrigée sous 24 heures.",
       },
@@ -104,6 +106,7 @@ export const FAQ: Theme[] = [
     titre: "Prix, données et engagement",
     questions: [
       {
+        cle: true,
         q: "C'est cher pour une structure comme la nôtre.",
         r: "Nous appliquons une règle : vous devez garder au moins trois fois ce que vous payez, vérifié au diagnostic sur vos chiffres. Si ce n'est pas le cas, nous vous proposons un pack plus léger, comme Relance.",
       },
@@ -112,22 +115,27 @@ export const FAQ: Theme[] = [
         r: "Un membre de votre équipe qui valide les propositions des assistants dans le cockpit : un commercial, une personne de l'administration des ventes, un comptable, le dirigeant. Le pack se souscrit à partir de 3 utilisateurs.",
       },
       {
+        cle: true,
         q: "Annuel ou sans engagement : quelle différence ?",
         r: "Le même service. Payé à l'année, le prix par utilisateur baisse, ce qui revient à environ deux mois offerts. Sans engagement, vous pouvez arrêter chaque mois.",
       },
       {
+        cle: true,
         q: "Peut-on commencer petit puis passer au pack complet ?",
         r: "Oui. Vous pouvez commencer par le pack Relance, qui rapporte le plus vite. Le passage à un pack plus large se fait à tout moment.",
       },
       {
+        cle: true,
         q: "Le diagnostic est-il vraiment utile s'il est payant ?",
         r: "C'est un livrable : un rapport chiffré que vous conservez et pouvez utiliser sans nous. Son prix est déduit de la mise en place si vous signez dans les 15 jours.",
       },
       {
+        cle: true,
         q: "Nos plans et nos prix sont confidentiels. Où vont nos données ?",
         r: "Chaque client dispose d'une instance isolée. Vos données ne sont pas mélangées à celles d'une autre entreprise et restent exportables à tout moment. Nous vous remettons un dossier de sécurité qui détaille les traitements et les accès.",
       },
       {
+        cle: true,
         q: "Que se passe-t-il si nous arrêtons ?",
         r: "Vous exportez l'ensemble de vos données. Votre ERP et votre messagerie n'ont pas été modifiés : rien n'est à défaire de votre côté.",
       },
@@ -142,3 +150,7 @@ export const FAQ: Theme[] = [
     ],
   },
 ]
+
+// Questions affichées sur la page Tarifs : les plus importantes seulement (choix de Loukas, 17/12/2026), le prix d'abord.
+const ORDRE_CLES = ["Prix, données et engagement", "La mise en place", "L'équipe et vos clients", "Avant de décider"]
+export const FAQ_CLES: Question[] = ORDRE_CLES.flatMap((t) => FAQ.find((x) => x.titre === t)?.questions ?? []).filter((x) => x.cle)

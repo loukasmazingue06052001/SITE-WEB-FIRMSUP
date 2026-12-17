@@ -553,3 +553,6 @@ input[type="range"].curseur { accent-color: var(--accent); height: 28px; }
   50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 16%, transparent); }
 }
 @media (prefers-reduced-motion: reduce) { .demo-pouls { animation: none; } }
+
+/* Parcours à trois étapes (Tarifs) : le rail relie les trois pastilles */
+.parcours-3 > .parcours-rail { left: 16.67%; right: 16.67%; }
