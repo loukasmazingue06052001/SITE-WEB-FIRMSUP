@@ -192,7 +192,7 @@ export default function PageTarifs() {
         </div>
       </Section>
 
-      <AppelFinal />
+      <AppelFinal liens />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(offres) }} />
     </main>

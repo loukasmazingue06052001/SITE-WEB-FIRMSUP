@@ -556,3 +556,8 @@ input[type="range"].curseur { accent-color: var(--accent); height: 28px; }
 
 /* Parcours à trois étapes (Tarifs) : le rail relie les trois pastilles */
 .parcours-3 > .parcours-rail { left: 16.67%; right: 16.67%; }
+
+/* Barre de comparaison des postes : elle se remplit quand la carte entre à l'écran */
+@supports (animation-timeline: view()) {
+  .barre-poste { transform-origin: 0 50%; animation: trait-defile linear both; animation-timeline: view(); animation-range: entry 10% entry 70%; }
+}
