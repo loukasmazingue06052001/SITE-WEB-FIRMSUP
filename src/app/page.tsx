@@ -11,11 +11,14 @@ import { LigneTracee } from "@/components/site/LigneTracee"
 import { HeuresParPoste } from "@/components/site/HeuresParPoste"
 import { Calculateur } from "@/components/site/Calculateur"
 import { FaconDeTravailler } from "@/components/site/FaconDeTravailler"
-import { Outils } from "@/components/site/Outils"
+import { Integrations } from "@/components/site/Integrations"
+import { GrilleLumiere } from "@/components/site/GrilleLumiere"
+import { Compteur } from "@/components/site/Compteur"
 import { Section, TitreSection } from "@/components/site/Section"
 import { ASSISTANTS } from "@/content/assistants"
 import { CHIFFRES_SOURCES, GARANTIES, SECURITE_POINTS } from "@/content/offre"
 import apportValeur from "../../public/cockpit/apport-de-valeur.webp"
+import menuAffaires from "../../public/cockpit/menu-affaires.webp"
 
 export const metadata: Metadata = { alternates: { canonical: "/" } }
 
@@ -117,7 +120,7 @@ export default function Accueil() {
         </section>
       </LigneTracee>
 
-      <Outils />
+      <Integrations />
 
       {/* Les heures rendues, poste par poste */}
       <Section>
@@ -157,34 +160,60 @@ export default function Accueil() {
         <VisiteGuidee className="zoom-defile mt-12" />
       </Section>
 
-      {/* Le constat */}
+      {/* Le constat : grille de cartes éclairées par la souris */}
       <Section className="border-t border-trait">
         <TitreSection
           surtitre="Le constat"
           titre="Un devis se perd rarement sur un non. Il se perd dans le silence."
           intro="Vos équipes chiffrent, produisent et livrent. Le suivi passe après, et c'est là que la marge s'échappe, sans bruit."
         />
-        <div className="apparait-serie mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
-          {FUITES.map((f) => (
-            <article key={f.titre} className="flex flex-col border-t border-encre/80 pt-6">
-              <f.icone className="size-6 text-accent" aria-hidden="true" />
-              <h3 className="mt-4 text-[21px] font-semibold">{f.titre}</h3>
-              <p className="mt-3 text-[16px] leading-relaxed text-doux">{f.texte}</p>
-              <p className="mt-5 text-[15px] font-medium">{f.avec}</p>
+        <GrilleLumiere className="mt-12 grid gap-4 md:grid-cols-6">
+          {FUITES.map((f, i) => (
+            <article key={f.titre} className={`carte-lumiere flex flex-col p-7 ${i === 0 ? "md:col-span-6 lg:col-span-4" : "md:col-span-3 lg:col-span-2"}`}>
+              <div className={i === 0 ? "lg:max-w-[46%]" : ""}>
+                <span className="inline-flex size-11 items-center justify-center rounded-xl bg-accent/10 text-accent">
+                  <f.icone className="size-5" aria-hidden="true" />
+                </span>
+                <h3 className="mt-5 text-[22px] font-semibold">{f.titre}</h3>
+                <p className="mt-3 text-[16px] leading-relaxed text-doux">{f.texte}</p>
+                <p className="mt-5 flex gap-2 text-[15px] font-medium">
+                  <Check className="mt-1 size-4 shrink-0 text-succes" aria-hidden="true" />
+                  {f.avec}
+                </p>
+              </div>
+              {i === 0 && (
+                <figure className="hors-flux relative mt-7 lg:absolute lg:-right-8 lg:top-8 lg:mt-0 lg:w-[54%]">
+                  <Image
+                    src={menuAffaires}
+                    alt="Le menu Affaires du logiciel, avec les devis à relancer"
+                    placeholder="blur"
+                    sizes="(min-width: 1024px) 420px, 100vw"
+                    className="ombre h-auto w-full rounded-xl border border-trait"
+                  />
+                  <figcaption className="sr-only">Données de démonstration</figcaption>
+                </figure>
+              )}
             </article>
           ))}
-        </div>
-        <dl className="apparait mt-14 grid gap-px overflow-hidden rounded-xl border border-trait bg-trait md:grid-cols-2">
-          {CHIFFRES_SOURCES.map((c) => (
-            <div key={c.valeur} className="bg-surface p-7">
-              <dt className="chiffres font-titre text-[38px] font-semibold text-accent">{c.valeur}</dt>
-              <dd className="mt-2">
-                <p className="text-[16px]">{c.texte}</p>
-                <p className="mt-2 text-[13px] text-doux">Source : {c.source}</p>
-              </dd>
-            </div>
-          ))}
-        </dl>
+          {CHIFFRES_SOURCES.map((c) => {
+            const [nombre, ...unite] = c.valeur.split(" ")
+            const valeur = Number(nombre!.replace(",", "."))
+            return (
+              <div key={c.valeur} className="carte-lumiere p-7 md:col-span-3 lg:col-span-2">
+                <p className="font-titre text-[44px] font-semibold leading-none text-accent">
+                  <Compteur valeur={valeur} decimales={nombre!.includes(",") ? 1 : 0} suffixe={` ${unite.join(" ")}`} />
+                </p>
+                <p className="mt-4 text-[16px] leading-relaxed">{c.texte}</p>
+                <p className="mt-3 text-[13px] text-doux">Source : {c.source}</p>
+              </div>
+            )
+          })}
+        </GrilleLumiere>
+        <p className="mt-8 text-[15px]">
+          <Link href="#calculateur" className="inline-flex items-center gap-1.5 font-semibold text-accent-encre hover:underline">
+            Chiffrer ce que cela représente chez vous <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+        </p>
       </Section>
 
       {/* L'équipe */}

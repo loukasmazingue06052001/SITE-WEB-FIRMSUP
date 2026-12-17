@@ -368,3 +368,105 @@ input[type="range"].curseur { accent-color: var(--accent); height: 28px; }
     0 14px 34px -12px rgba(140, 102, 242, 0.6);
 }
 .bouton-verre-plein::before { background-image: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.35) 48%, transparent 62%); }
+
+/* ── Système solaire des intégrations : trois orbites inclinées en 3D, en CSS seul ── */
+.solaire { position: relative; height: 400px; perspective: 1200px; --k: 1; }
+@media (max-width: 640px) { .solaire { height: 280px; --k: 0.54; } }
+.solaire-plan {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: scale(var(--k)) rotateX(60deg);
+}
+.solaire-orbite {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  border: 1.5px dashed color-mix(in srgb, var(--accent) 34%, transparent);
+  transform-style: preserve-3d;
+  animation: solaire-tour var(--t) linear infinite;
+}
+.solaire-planete {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: rotate(var(--a)) translateX(var(--r)) rotate(calc(-1 * var(--a)));
+}
+/* Chaque logo tourne en sens inverse de son orbite et se redresse face au visiteur */
+.solaire-face { position: absolute; transform-style: preserve-3d; animation: solaire-contre var(--t) linear infinite; }
+.solaire-contenu { position: absolute; display: flex; flex-direction: column; align-items: center; transform: translate(-50%, -62%); }
+.solaire-centre { position: absolute; transform: rotateX(-60deg) translate(-50%, -50%); transform-origin: 0 0; }
+.solaire:hover .solaire-orbite, .solaire:hover .solaire-face { animation-play-state: paused; }
+@keyframes solaire-tour { to { transform: rotateZ(360deg); } }
+@keyframes solaire-contre {
+  from { transform: rotateZ(0deg) rotateX(-60deg); }
+  to { transform: rotateZ(-360deg) rotateX(-60deg); }
+}
+
+/* ── Parcours animé (façon de travailler) : une impulsion parcourt le rail entre les étapes ── */
+.parcours-rail {
+  position: absolute;
+  left: 12.5%;
+  right: 12.5%;
+  top: 24px;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--trait);
+}
+.parcours-impulsion {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 22%;
+  background: linear-gradient(90deg, transparent, #2ECC8A 40%, var(--accent));
+  animation: parcours 3.6s cubic-bezier(0.5, 0, 0.3, 1) infinite;
+}
+@keyframes parcours { from { transform: translateX(-100%); } to { transform: translateX(460%); } }
+
+/* ── Cartes éclairées par la souris (le constat) ── */
+.carte-lumiere {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid var(--trait);
+  background: var(--surface);
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.3s;
+}
+.carte-lumiere > *:not(.hors-flux) { position: relative; z-index: 2; }
+.carte-lumiere > .hors-flux { z-index: 2; }
+/* Halo intérieur */
+.carte-lumiere::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(340px circle at var(--mx, -400px) var(--my, -400px), color-mix(in srgb, var(--accent) 13%, transparent), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.35s;
+  pointer-events: none;
+}
+/* Bord lumineux */
+.carte-lumiere::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: radial-gradient(260px circle at var(--mx, -400px) var(--my, -400px), var(--accent), transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity 0.35s;
+  pointer-events: none;
+}
+.grille-lumiere:hover .carte-lumiere::before, .grille-lumiere:hover .carte-lumiere::after { opacity: 1; }
+.carte-lumiere:hover { transform: translateY(-3px); box-shadow: var(--ombre); }

@@ -11,3 +11,15 @@ export function Logo({ className = "" }: { className?: string }) {
     </span>
   )
 }
+
+// Le symbole seul (quatre carrés), pour les fonds sombres
+export function Marque({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 28 28" fill="none" className={className} aria-hidden="true">
+      <rect x="0" y="0" width="12" height="12" rx="3" fill="#8C66F2" />
+      <rect x="16" y="0" width="12" height="12" rx="3" fill="#8C66F2" />
+      <rect x="0" y="16" width="12" height="12" rx="3" fill="#8C66F2" />
+      <rect x="16" y="16" width="12" height="12" rx="3" fill="#2ECC8A" />
+    </svg>
+  )
+}
