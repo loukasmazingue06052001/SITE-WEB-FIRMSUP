@@ -252,3 +252,18 @@ export const FICHES: Record<string, Fiche> = {
     },
   },
 }
+
+// Ce que chaque assistant consulte, découpé en pastilles pour le schéma « Ce qui entre, ce qui sort » (mêmes éléments que `lit`).
+export const SOURCES: Record<string, string[]> = {
+  alex: ["Votre messagerie (Gmail ou Outlook)", "L'agenda", "L'état de chaque contact"],
+  hugo: ["Le formulaire du site", "La boîte de réception", "Votre barème"],
+  paul: ["Les pièces jointes", "Les dictées", "Les dossiers clients"],
+  lea: ["Les devis envoyés", "Les réponses reçues, transmises par Alex"],
+  max: ["L'historique des commandes, en lecture seule", "L'historique des factures, en lecture seule"],
+  nina: ["Les séquences demandées", "Les réponses reçues"],
+  jules: ["L'agenda", "La fiche complète du contact"],
+  sarah: ["Les devis acceptés", "Les notes de satisfaction", "Les signaux de Victor et d'Inès"],
+  victor: ["Les factures, en lecture seule", "Les règlements, en lecture seule"],
+  ines: ["La boîte du service client", "Votre base de connaissances", "Votre logiciel de gestion, en lecture seule"],
+  camille: ["Vos messages validés", "Vos corrections"],
+}

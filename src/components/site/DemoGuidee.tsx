@@ -47,7 +47,7 @@ const ETAPES: { cle: Etape; nom: string }[] = [
 const DUREE_MAINTIEN = 1100 // millisecondes
 
 // Bouton à maintenir : rien ne part sur un clic involontaire, comme dans le logiciel.
-function BoutonMaintenir({ onValide }: { onValide: () => void }) {
+export function BoutonMaintenir({ onValide, libelle = "Maintenir pour valider et envoyer" }: { onValide: () => void; libelle?: string }) {
   const [avance, setAvance] = useState(0)
   const [aide, setAide] = useState(false)
   const depart = useRef<number | null>(null)
@@ -105,7 +105,7 @@ function BoutonMaintenir({ onValide }: { onValide: () => void }) {
         <span aria-hidden="true" className="absolute inset-y-0 left-0 bg-vert/90" style={{ width: `${avance * 100}%` }} />
         <span className="relative inline-flex items-center gap-2">
           <ShieldCheck className="size-4" aria-hidden="true" />
-          Maintenir pour valider et envoyer
+          {libelle}
         </span>
       </button>
       <p className={`mt-2 text-[13px] ${aide ? "font-medium text-accent-encre" : "text-doux"}`} aria-live="polite">

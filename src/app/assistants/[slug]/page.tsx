@@ -2,11 +2,16 @@ import Image from "next/image"
 import Link from "next/link"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
-import { ArrowLeft, ArrowRight, Check, UserCheck, X } from "lucide-react"
+import { ArrowLeft, ArrowRight, Check, Gauge, MessageCircle, UserCheck, Users, X, Zap } from "lucide-react"
 import { AppelFinal } from "@/components/site/AppelFinal"
+import { CockpitEssai } from "@/components/site/CockpitEssai"
+import { Faisceaux } from "@/components/site/Faisceaux"
+import { Frise } from "@/components/site/Frise"
+import { GrilleLumiere } from "@/components/site/GrilleLumiere"
+import { TexteDecoupe } from "@/components/site/TexteDecoupe"
 import { Section } from "@/components/site/Section"
 import { ASSISTANTS, assistant } from "@/content/assistants"
-import { FICHES } from "@/content/fiches"
+import { FICHES, SOURCES } from "@/content/fiches"
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -32,12 +37,15 @@ export default async function FicheAssistant({ params }: Props) {
   const suiv = ASSISTANTS[(i + 1) % ASSISTANTS.length]!
 
   const f = FICHES[a.slug]!
+  const sources = SOURCES[a.slug] ?? [f.lit]
   const reperes = [
-    ["Ce que " + a.prenom + " consulte", f.lit],
-    ["Ce que " + a.prenom + " vous remet", f.produit],
-    ["Le poste soulagé", f.soulage],
-    ["Son ton", f.ton],
-    ["Avec le reste de l'équipe", f.relais],
+    { titre: "Son ton", texte: f.ton, Icone: MessageCircle },
+    { titre: "Avec le reste de l'équipe", texte: f.relais, Icone: Users },
+    {
+      titre: "Ce qui est mesuré",
+      texte: `${a.mesure} ${a.gain === "argent" ? "Son apport se compte en marge récupérée, dans l'onglet Apport de valeur." : "Son temps gagné est valorisé au coût horaire du poste qu'il soulage, dans l'onglet Apport de valeur."}`,
+      Icone: Gauge,
+    },
   ]
 
   const colonnes = [
@@ -62,27 +70,11 @@ export default async function FicheAssistant({ params }: Props) {
                   <p className="text-[17px] font-medium" style={{ color: a.couleur }}>{a.poste}</p>
                 </div>
               </div>
-              <p className="mt-8 font-titre text-[clamp(22px,2.4vw,28px)] font-medium leading-snug">« {a.phrase} »</p>
+              <TexteDecoupe texte={`« ${a.phrase} »`} className="mt-8 font-titre text-[clamp(22px,2.4vw,28px)] font-medium leading-snug" />
               <p className="mt-5 max-w-[600px] text-[18px] leading-relaxed text-doux">{a.mission}</p>
             </div>
-            <div className="entree entree-2 rounded-xl border border-trait bg-surface p-6">
-              <div className="flex items-center justify-between">
-                <p className="text-[14px] font-semibold">Dans le cockpit</p>
-                <span className="text-[12px] text-doux">Exemple, données fictives</span>
-              </div>
-              <div className="mt-4 flex gap-3 rounded-lg bg-surface-2 p-4">
-                <Image src={`/assistants/${a.slug}.webp`} alt="" width={32} height={32} className="size-8 rounded-full" />
-                <p className="text-[15px] leading-relaxed">{a.exemple}</p>
-              </div>
-              {a.valide[0] && !a.valide[0].startsWith("Rien") && (
-                <div className="mt-4 flex gap-2">
-                  <span className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg bg-vert text-[13px] font-semibold text-nuit">
-                    <Check className="size-4" aria-hidden="true" /> Valider
-                  </span>
-                  <span className="inline-flex h-9 flex-1 items-center justify-center rounded-lg border border-trait text-[13px] font-semibold">Modifier</span>
-                  <span className="inline-flex h-9 flex-1 items-center justify-center rounded-lg border border-trait text-[13px] font-semibold text-doux">Rejeter</span>
-                </div>
-              )}
+            <div className="entree entree-2">
+              <CockpitEssai slug={a.slug} prenom={a.prenom} exemple={a.exemple} aValider={!!a.valide[0] && !a.valide[0].startsWith("Rien")} />
             </div>
           </div>
         </div>
@@ -90,37 +82,47 @@ export default async function FicheAssistant({ params }: Props) {
 
       <Section>
         <h2 className="text-[clamp(26px,3vw,34px)] font-semibold">Sa fiche de poste</h2>
-        <div className="mt-10 grid gap-12 lg:grid-cols-[1fr_1.35fr]">
-          <div className="apparait">
-            <h3 className="text-[19px] font-semibold">Quand {a.prenom} intervient</h3>
-            <ul className="mt-5 space-y-3.5 text-[16px] leading-relaxed text-doux">
-              {f.declencheurs.map((t) => (
-                <li key={t} className="flex gap-3">
-                  <span className="mt-[9px] size-1.5 shrink-0 rounded-full" style={{ background: a.couleur }} aria-hidden="true" />
-                  {t}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="apparait">
+
+        <h3 className="mt-10 text-[19px] font-semibold">Quand {a.prenom} intervient</h3>
+        <GrilleLumiere className="mt-5 flex flex-col gap-4 md:flex-row">
+          {f.declencheurs.map((t) => (
+            <div key={t} className="carte-lumiere flex flex-1 items-start gap-3.5 p-5">
+              <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl" style={{ background: `color-mix(in srgb, ${a.couleur} 16%, transparent)`, color: a.couleur }}>
+                <Zap className="size-4" aria-hidden="true" />
+              </span>
+              <p className="text-[15.5px] leading-relaxed">{t}</p>
+            </div>
+          ))}
+        </GrilleLumiere>
+
+        <h3 className="mt-16 text-[19px] font-semibold">Ce qui entre, ce qui sort</h3>
+        <div className="mt-6 rounded-[26px] border border-trait bg-surface-2/50 p-6 md:p-10">
+          <Faisceaux
+            sources={sources}
+            sorties={[
+              { titre: `Ce que ${a.prenom} vous remet`, texte: f.produit },
+              { titre: "Le poste soulagé", texte: f.soulage },
+            ]}
+            slug={a.slug}
+            prenom={a.prenom}
+            couleur={a.couleur}
+          />
+        </div>
+
+        <div className="mt-16 grid gap-8 lg:grid-cols-[0.8fr_2fr]">
+          <div className="lg:sticky lg:top-28 lg:self-start">
             <h3 className="text-[19px] font-semibold">Son travail, étape par étape</h3>
-            <ol className="mt-5 divide-y divide-trait border-y border-trait">
-              {f.etapes.map((t, n) => (
-                <li key={t} className="flex gap-4 py-3.5 text-[16px] leading-relaxed">
-                  <span className="chiffres w-5 shrink-0 font-titre font-semibold" style={{ color: a.couleur }}>
-                    {n + 1}
-                  </span>
-                  {t}
-                </li>
-              ))}
-            </ol>
+            <p className="mt-3 text-[15.5px] leading-relaxed text-doux">
+              Dans cet ordre, à chaque fois. Tout ce qui part chez un client passe par l&apos;onglet Valider.
+            </p>
           </div>
+          <Frise etapes={f.etapes} />
         </div>
 
         <h3 className="mt-16 text-[19px] font-semibold">Ses limites, écrites noir sur blanc</h3>
-        <div className="apparait mt-6 grid gap-px overflow-hidden rounded-xl border border-trait bg-trait md:grid-cols-3">
+        <GrilleLumiere className="mt-6 grid gap-4 md:grid-cols-3">
           {colonnes.map((c) => (
-            <div key={c.titre} className="bg-surface p-7">
+            <div key={c.titre} className="carte-lumiere p-6 md:p-7">
               <p className="flex items-center gap-2 text-[16px] font-semibold">
                 <c.icone className={`size-5 ${c.couleur}`} aria-hidden="true" />
                 {c.titre}
@@ -132,24 +134,21 @@ export default async function FicheAssistant({ params }: Props) {
               </ul>
             </div>
           ))}
-        </div>
+        </GrilleLumiere>
 
-        <dl className="apparait mt-12 divide-y divide-trait border-y border-trait">
-          {reperes.map(([t, d]) => (
-            <div key={t} className="grid gap-1 py-4 md:grid-cols-[260px_1fr] md:gap-8">
-              <dt className="text-[15px] font-semibold">{t}</dt>
-              <dd className="text-[15px] leading-relaxed text-doux">{d}</dd>
+        <GrilleLumiere className="mt-4 grid gap-4 md:grid-cols-3">
+          {reperes.map((r) => (
+            <div key={r.titre} className="carte-lumiere p-6">
+              <p className="flex items-center gap-2 text-[15px] font-semibold">
+                <r.Icone className="size-4 text-accent" aria-hidden="true" />
+                {r.titre}
+              </p>
+              <p className="mt-3 text-[15px] leading-relaxed text-doux">{r.texte}</p>
             </div>
           ))}
-        </dl>
-        <div className="mt-8 flex flex-col gap-2 rounded-xl border border-trait p-6 md:flex-row md:items-center md:gap-6">
-          <p className="shrink-0 text-[15px] font-semibold">Ce qui est mesuré</p>
-          <p className="text-[15px] text-doux">
-            {a.mesure} {a.gain === "argent" ? "Son apport se compte en marge récupérée, dans l'onglet Apport de valeur." : "Son temps gagné est valorisé au coût horaire du poste qu'il soulage, dans l'onglet Apport de valeur."}
-          </p>
-        </div>
+        </GrilleLumiere>
 
-        <div className="apparait mt-16 grid gap-8 rounded-xl border border-trait bg-surface p-7 md:p-9 lg:grid-cols-[0.8fr_2fr]">
+        <div className="apparait mt-16 grid gap-8 rounded-[22px] border border-trait bg-surface p-7 md:p-9 lg:grid-cols-[0.8fr_2fr]">
           <div>
             <p className="text-[13px] font-semibold text-doux">Exemple illustratif, entreprise fictive</p>
             <h3 className="mt-2 text-[22px] font-semibold leading-snug">{f.cas.entreprise}</h3>
@@ -192,7 +191,7 @@ export default async function FicheAssistant({ params }: Props) {
         </div>
       </section>
 
-      <AppelFinal />
+      <AppelFinal liens />
     </main>
   )
 }

@@ -561,3 +561,53 @@ input[type="range"].curseur { accent-color: var(--accent); height: 28px; }
 @supports (animation-timeline: view()) {
   .barre-poste { transform-origin: 0 50%; animation: trait-defile linear both; animation-timeline: view(); animation-range: entry 10% entry 70%; }
 }
+
+/* ── Carte de profil des assistants : inclinaison et reflet sous la souris ── */
+.carte-profil {
+  display: block;
+  height: 100%;
+  perspective: 900px;
+  --rx: 0deg; --ry: 0deg; --px: 50%; --py: 0%;
+}
+.carte-profil-interieur {
+  position: relative;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 26px;
+  border: 1px solid var(--trait);
+  background:
+    radial-gradient(120% 70% at 50% 0%, color-mix(in srgb, var(--teinte) 26%, transparent), transparent 70%),
+    linear-gradient(160deg, color-mix(in srgb, var(--teinte) 10%, var(--surface)), var(--surface) 55%, color-mix(in srgb, var(--accent) 9%, var(--surface)));
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s, border-color 0.35s;
+  will-change: transform;
+}
+.carte-profil:hover .carte-profil-interieur {
+  transition-duration: 0.08s, 0.35s, 0.35s;
+  border-color: color-mix(in srgb, var(--teinte) 55%, transparent);
+  box-shadow: 0 24px 50px -24px color-mix(in srgb, var(--teinte) 60%, transparent);
+}
+.carte-profil-reflet {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  border-radius: inherit;
+  background:
+    radial-gradient(260px circle at var(--px) var(--py), rgba(255, 255, 255, 0.5), transparent 60%),
+    linear-gradient(115deg, transparent 35%, color-mix(in srgb, var(--teinte) 22%, transparent) 48%, rgba(46, 204, 138, 0.16) 54%, transparent 66%);
+  background-size: 100% 100%, 220% 220%;
+  background-position: 0 0, var(--px) var(--py);
+  mix-blend-mode: soft-light;
+  opacity: 0;
+  transition: opacity 0.35s;
+  pointer-events: none;
+}
+.carte-profil:hover .carte-profil-reflet { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .carte-profil-interieur { transform: none; } }
+
+/* ── Faisceaux animés (fiche d'assistant) : une impulsion parcourt chaque tracé ── */
+.faisceau-impulsion { stroke-dasharray: 0.22 1.4; stroke-dashoffset: 0.22; animation: faisceau-file 3s cubic-bezier(0.5, 0, 0.3, 1) infinite; }
+@keyframes faisceau-file { from { stroke-dashoffset: 0.22; } 70%, to { stroke-dashoffset: -1; } }
+@media (prefers-reduced-motion: reduce) { .faisceau-impulsion { animation: none; opacity: 0; } }

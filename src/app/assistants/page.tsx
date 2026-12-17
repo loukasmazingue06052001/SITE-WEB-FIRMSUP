@@ -1,8 +1,10 @@
-import Image from "next/image"
-import Link from "next/link"
 import type { Metadata } from "next"
-import { ArrowRight, Check, UserCheck, X } from "lucide-react"
+import { Check, UserCheck, X } from "lucide-react"
 import { AppelFinal } from "@/components/site/AppelFinal"
+import { CarrouselAssistants } from "@/components/site/CarrouselAssistants"
+import { CarteProfil } from "@/components/site/CarteProfil"
+import { FilEtapes, NoeudFil } from "@/components/site/FilEtapes"
+import { LigneAnimee, ListeAnimee } from "@/components/site/ListeAnimee"
 import { EnTetePage, Section, TitreSection } from "@/components/site/Section"
 import { assistant } from "@/content/assistants"
 
@@ -43,65 +45,48 @@ export default function PageAssistants() {
         </div>
       </EnTetePage>
 
-      {ETAPES.map((e, i) => (
-        <Section key={e.titre} className={i % 2 === 1 ? "border-t border-trait bg-surface" : "border-t border-trait"}>
-          <div className="grid gap-10 lg:grid-cols-[0.8fr_2fr]">
-            <div>
-              <p className="text-[14px] font-semibold text-doux">Étape {i + 1} sur 4</p>
-              <h2 className="mt-2 text-[28px] font-semibold">{e.titre}</h2>
-              <p className="mt-3 text-[16px] leading-relaxed text-doux">{e.texte}</p>
-            </div>
-            <div className="grid gap-4 md:grid-cols-2">
-              {e.slugs.map((s) => {
-                const a = assistant(s)!
-                return (
-                  <Link
-                    key={a.slug}
-                    href={`/assistants/${a.slug}`}
-                    className="apparait group flex flex-col rounded-xl border border-trait bg-fond p-6 transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-encre/30"
-                  >
-                    <div className="flex items-center gap-4">
-                      <Image src={`/assistants/${a.slug}.webp`} alt={`Avatar de ${a.prenom}`} width={56} height={56} className="tete-vive rounded-full" />
-                      <div>
-                        <h3 className="text-[20px] font-semibold">{a.prenom}</h3>
-                        <p className="text-[14px] font-medium" style={{ color: a.couleur }}>{a.poste}</p>
-                      </div>
-                    </div>
-                    <p className="mt-4 text-[16px] leading-relaxed">{a.mission}</p>
-                    <ul className="mt-4 space-y-1.5 text-[14px] text-doux">
-                      {a.autonome.slice(0, 3).map((t) => (
-                        <li key={t} className="flex gap-2">
-                          <Check className="mt-0.5 size-4 shrink-0 text-succes" aria-hidden="true" />
-                          {t}
-                        </li>
-                      ))}
-                    </ul>
-                    <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-[14px] font-semibold text-accent-encre">
-                      Fiche de poste <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-                    </span>
-                  </Link>
-                )
-              })}
-            </div>
-          </div>
-        </Section>
-      ))}
+      {/* Les onze, en carrousel, comme sur l'accueil */}
+      <section className="overflow-hidden pb-6 pt-14 md:pt-16" aria-label="Les onze assistants">
+        <CarrouselAssistants />
+      </section>
 
-      <Section className="border-t border-trait">
+      {/* Les quatre étapes du parcours client, reliées par un fil qui se trace au défilement */}
+      <Section>
+        <TitreSection surtitre="Le parcours de vos clients" titre="Quatre étapes, un assistant à chaque poste." />
+        <FilEtapes className="mt-14">
+          {ETAPES.map((e, i) => (
+            <div key={e.titre} className={`relative ${i < ETAPES.length - 1 ? "pb-16 md:pb-20" : ""}`}>
+              <NoeudFil>{i + 1}</NoeudFil>
+              <p className="text-[14px] font-semibold text-doux">Étape {i + 1} sur 4</p>
+              <h2 className="mt-1 text-[clamp(24px,2.8vw,32px)] font-semibold">{e.titre}</h2>
+              <p className="mt-2 max-w-[560px] text-[16.5px] leading-relaxed text-doux">{e.texte}</p>
+              <ul className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {e.slugs.map((s) => (
+                  <li key={s}>
+                    <CarteProfil a={assistant(s)!} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </FilEtapes>
+      </Section>
+
+      <Section className="border-t border-trait bg-surface">
         <div className="grid gap-10 lg:grid-cols-[0.8fr_2fr]">
           <TitreSection surtitre="Les règles communes" titre="Une équipe encadrée." />
-          <ol className="divide-y divide-trait border-y border-trait">
+          <ListeAnimee className="space-y-3" pas={0.22}>
             {REGLES.map((r, i) => (
-              <li key={r} className="flex gap-5 py-5 text-[16px] leading-relaxed">
+              <LigneAnimee key={r} className="flex gap-5 rounded-[20px] border border-trait bg-fond px-5 py-4 text-[16px] leading-relaxed md:px-6">
                 <span className="chiffres w-6 shrink-0 font-titre text-[18px] font-semibold text-accent">{i + 1}</span>
                 {r}
-              </li>
+              </LigneAnimee>
             ))}
-          </ol>
+          </ListeAnimee>
         </div>
       </Section>
 
-      <AppelFinal titre="Quels assistants vous rapporteraient le plus ?" texte="Le diagnostic le mesure sur vos chiffres et fixe l'ordre de mise en place. Le premier échange dure 30 minutes. Il est gratuit et sans engagement." />
+      <AppelFinal liens titre="Quels assistants vous rapporteraient le plus ?" texte="Le diagnostic le mesure sur vos chiffres et fixe l'ordre de mise en place. Le premier échange dure 30 minutes. Il est gratuit et sans engagement." />
     </main>
   )
 }
