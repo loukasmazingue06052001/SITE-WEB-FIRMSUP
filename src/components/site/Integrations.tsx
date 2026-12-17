@@ -51,6 +51,9 @@ function SystemeSolaire() {
   }, [])
   return (
     <div ref={ref} className="solaire" role="img" aria-label={`Outils de gestion compatibles : ${OUTILS_GESTION.map((o) => o.nom).join(", ")}`}>
+      {/* L'icône reste hors du plan 3D : elle est ainsi dessinée nette, à sa taille exacte */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/images/firmsup-icone.webp" alt="" width={144} height={144} className="solaire-centre" />
       <div className="solaire-plan">
         {ORBITES.map((o, n) => (
           <div
@@ -80,10 +83,6 @@ function SystemeSolaire() {
             ))}
           </div>
         ))}
-        <span className="solaire-centre">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/firmsup-icone.webp" alt="" width={72} height={72} className="size-[72px] max-w-none drop-shadow-[0_0_26px_rgba(108,60,225,0.5)]" />
-        </span>
       </div>
     </div>
   )

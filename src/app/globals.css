@@ -401,7 +401,16 @@ input[type="range"].curseur { accent-color: var(--accent); height: 28px; }
 /* Chaque logo tourne en sens inverse de son orbite et se redresse face au visiteur */
 .solaire-face { position: absolute; transform-style: preserve-3d; animation: solaire-contre var(--t) linear infinite; }
 .solaire-contenu { position: absolute; display: flex; flex-direction: column; align-items: center; transform: translate(-50%, -62%); }
-.solaire-centre { position: absolute; transform: rotateX(-60deg) translate(-50%, -50%); transform-origin: 0 0; }
+.solaire-centre {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(72px * var(--k));
+  height: calc(72px * var(--k));
+  max-width: none;
+  translate: -50% -50%;
+  filter: drop-shadow(0 0 22px rgba(108, 60, 225, 0.45));
+}
 .solaire:hover .solaire-orbite, .solaire:hover .solaire-face { animation-play-state: paused; }
 @keyframes solaire-tour { to { transform: rotateZ(360deg); } }
 @keyframes solaire-contre {
