@@ -18,7 +18,7 @@ export default function PolitiqueConfidentialitePage() {
         {
           heading: "Responsable de traitement",
           paragraphs: [
-            "Le responsable du traitement des données collectées sur le site firmsup.fr est Firms'up, [forme juridique et adresse - À compléter]. Contact : firmsupfrance@gmail.com.",
+            "Le responsable du traitement des données collectées sur le site firmsup.fr est la société Firmsup (marque Firms'up), SASU au capital de 100 €, RCS Paris 131 238 982, dont le siège est situé 173 rue de Courcelles, 75017 Paris. Contact : firmsupfrance@gmail.com.",
             "Dans le cadre des prestations fournies à ses clients, Firms'up agit en qualité de sous-traitant au sens du RGPD : le client reste responsable de traitement de ses propres données. Un accord de traitement des données (DPA) est signé au démarrage de chaque mission.",
           ],
         },
@@ -69,7 +69,7 @@ export default function PolitiqueConfidentialitePage() {
         {
           heading: "Transferts hors de l'Union européenne",
           paragraphs: [
-            "Nous privilégions un hébergement européen lorsque c'est possible. Certains prestataires traitent toutefois des données aux États-Unis. Pour Vercel et Google, le mécanisme d'encadrement des transferts est [À compléter].",
+            "Nous privilégions un hébergement européen lorsque c'est possible. Certains prestataires traitent toutefois des données aux États-Unis. Pour Vercel et Google, les transferts sont encadrés par le cadre de protection des données UE–États-Unis (Data Privacy Framework), auquel ces sociétés adhèrent, et par les clauses contractuelles types de la Commission européenne.",
             "Sur demande, nous vous fournissons toute précision sur ces prestataires et leur localisation.",
           ],
         },

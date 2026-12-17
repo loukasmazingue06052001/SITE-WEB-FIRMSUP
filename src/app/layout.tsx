@@ -25,6 +25,11 @@ const ORGANISATION = {
   logo: "https://www.firmsup.fr/seo/apple-touch-icon.png",
   description:
     "Firms'up équipe les PME qui vendent sur devis de onze assistants spécialisés dans le processus commercial, réunis dans un cockpit où l'équipe valide chaque proposition.",
+  legalName: "Firmsup",
+  taxID: "131238982",
+  vatID: "FR69131238982",
+  address: { "@type": "PostalAddress", streetAddress: "173 rue de Courcelles", postalCode: "75017", addressLocality: "Paris", addressCountry: "FR" },
+  founder: { "@type": "Person", name: "Loukas Mazingue" },
   areaServed: { "@type": "Country", name: "France" },
   knowsLanguage: "fr",
 }

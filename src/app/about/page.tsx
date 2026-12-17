@@ -43,7 +43,7 @@ export default function PageAPropos() {
             </p>
             <p>
               Nous travaillons avec les PME qui vendent sur devis, quel que soit leur métier : industrie, bâtiment, négoce,
-              services aux entreprises. Nous sommes installés dans les Hauts-de-France et nous intervenons partout en France.
+              services aux entreprises. Notre siège est à Paris et nous intervenons partout en France, en particulier dans les Hauts-de-France.
             </p>
             <p>
               Nous cherchons nos 5 premiers clients. En échange d&apos;un témoignage et d&apos;un cas chiffré, ils reçoivent une analyse

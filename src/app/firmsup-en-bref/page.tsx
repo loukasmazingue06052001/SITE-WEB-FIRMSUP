@@ -27,7 +27,7 @@ export default function PageEnBref() {
     ["Méthode", "Diagnostic des process, simplification, réglage des assistants sur les règles de l'entreprise, puis 90 premiers jours mesurés face à un groupe témoin et une revue de valeur chaque trimestre."],
     ["Outils compatibles", "Logiciels de gestion et ERP (Sage, EBP, Cegid, Odoo, Divalto, SAP Business One…), messageries Outlook et Gmail, CRM. Les outils sont lus, jamais modifiés."],
     ["Garanties", "Résultats en 7 jours, poursuite gratuite si la marge récupérée ne couvre pas la mise en place à 90 jours, mois offert en cas de message gênant envoyé par erreur."],
-    ["Implantation", "Entreprise française, installée dans les Hauts-de-France, qui intervient partout en France."],
+    ["Implantation", "Entreprise française (SASU Firmsup, RCS Paris 131 238 982), siège à Paris, qui intervient partout en France, en particulier dans les Hauts-de-France."],
   ]
   const jsonLd = {
     "@context": "https://schema.org",

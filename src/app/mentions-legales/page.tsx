@@ -12,21 +12,21 @@ export default function MentionsLegalesPage() {
     <LegalPage
       eyebrow="Légal"
       title="Mentions légales"
-      updated="8 décembre 2026"
+      updated="17 décembre 2026"
       sections={[
         {
           heading: "Éditeur du site",
           paragraphs: [
-            "Le site firmsup.fr (ci-après « le Site ») est édité par Firms'up, [forme juridique - À compléter], au capital de [À compléter] €, immatriculée au RCS de [ville - À compléter] sous le numéro [SIREN - À compléter].",
-            "Siège social : [adresse complète - À compléter], France.",
-            "Numéro de TVA intracommunautaire : [À compléter].",
+            "Le site firmsup.fr (ci-après « le Site ») est édité par la société Firmsup (marque Firms'up), société par actions simplifiée unipersonnelle (SASU) au capital de 100 €, immatriculée au RCS de Paris sous le numéro 131 238 982.",
+            "Siège social : 173 rue de Courcelles, 75017 Paris, France.",
+            "Numéro de TVA intracommunautaire : FR69131238982.",
             "Contact : firmsupfrance@gmail.com.",
           ],
         },
         {
           heading: "Directeur de la publication",
           paragraphs: [
-            "Le directeur de la publication est [nom et prénom - À compléter], en qualité de [fonction - À compléter] de Firms'up.",
+            "Le directeur de la publication est Loukas Mazingue, en qualité de président de Firmsup.",
           ],
         },
         {
