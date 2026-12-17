@@ -10,15 +10,17 @@ export function Compteur({
   decimales = 0,
   suffixe = "",
   className = "",
+  depuis = 0,
 }: {
   valeur: number
   decimales?: number
   suffixe?: string
   className?: string
+  depuis?: number // valeur de départ du comptage
 }) {
   const ref = useRef<HTMLSpanElement>(null)
   const reduit = useReducedMotion()
-  const brut = useMotionValue(0)
+  const brut = useMotionValue(depuis)
   const lisse = useSpring(brut, { damping: 30, stiffness: 150 })
   const visible = useInView(ref, { once: true, margin: "0px 0px -8% 0px" })
   const format = (n: number) =>

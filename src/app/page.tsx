@@ -14,6 +14,9 @@ import { FaconDeTravailler } from "@/components/site/FaconDeTravailler"
 import { Integrations } from "@/components/site/Integrations"
 import { GrilleLumiere } from "@/components/site/GrilleLumiere"
 import { Compteur } from "@/components/site/Compteur"
+import { DemoGuidee } from "@/components/site/DemoGuidee"
+import { Surligne } from "@/components/site/Surligne"
+import { Loupe } from "@/components/site/Loupe"
 import { BarreCalcul } from "@/components/site/BarreCalcul"
 import { Section, TitreSection } from "@/components/site/Section"
 import { ASSISTANTS } from "@/content/assistants"
@@ -123,6 +126,17 @@ export default function Accueil() {
 
       <Integrations />
 
+      {/* La démo guidée : le visiteur valide lui-même une relance */}
+      <Section id="demo">
+        <TitreSection
+          centre
+          surtitre="Essayez par vous-même"
+          titre="Validez votre première relance, en une minute."
+          intro="Trois gestes, comme dans le logiciel : vous ouvrez la proposition, vous la relisez, vous décidez. Aucun compte à créer."
+        />
+        <DemoGuidee />
+      </Section>
+
       {/* Les heures rendues, poste par poste */}
       <Section>
         <TitreSection
@@ -172,7 +186,11 @@ export default function Accueil() {
       <Section className="border-t border-trait">
         <TitreSection
           surtitre="Le constat"
-          titre="Un devis se perd rarement sur un non. Il se perd dans le silence."
+          titre={
+            <>
+              Un devis se perd rarement sur un non. Il se perd <Surligne>dans le silence.</Surligne>
+            </>
+          }
           intro="Vos équipes chiffrent, produisent et livrent. Le suivi passe après, et c'est là que la marge s'échappe, sans bruit."
         />
         <GrilleLumiere className="mt-12 grid gap-4 md:grid-cols-6">
@@ -191,13 +209,15 @@ export default function Accueil() {
               </div>
               {i === 0 && (
                 <figure className="hors-flux relative mt-7 lg:absolute lg:-right-8 lg:top-8 lg:mt-0 lg:w-[54%]">
-                  <Image
-                    src={menuAffaires}
-                    alt="Le menu Affaires du logiciel, avec les devis à relancer"
-                    placeholder="blur"
-                    sizes="(min-width: 1024px) 420px, 100vw"
-                    className="ombre h-auto w-full rounded-xl border border-trait"
-                  />
+                  <Loupe className="ombre rounded-xl border border-trait">
+                    <Image
+                      src={menuAffaires}
+                      alt="Le menu Affaires du logiciel, avec les devis à relancer"
+                      placeholder="blur"
+                      sizes="(min-width: 1024px) 420px, 100vw"
+                      className="h-auto w-full"
+                    />
+                  </Loupe>
                   <figcaption className="sr-only">Données de démonstration</figcaption>
                 </figure>
               )}
@@ -220,6 +240,9 @@ export default function Accueil() {
         <p className="mt-8 text-[15px]">
           <Link href="#calculateur" className="inline-flex items-center gap-1.5 font-semibold text-accent-encre hover:underline">
             Chiffrer ce que cela représente chez vous <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+          <Link href="#demo" className="ml-6 inline-flex items-center gap-1.5 font-semibold text-accent-encre hover:underline">
+            Essayer la démo <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
         </p>
       </Section>

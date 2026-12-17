@@ -6,7 +6,7 @@ export function Section({ children, className = "", id }: { children: React.Reac
   )
 }
 
-type TitreProps = { surtitre?: string; titre: string; intro?: string; niveau?: "h1" | "h2"; centre?: boolean }
+type TitreProps = { surtitre?: string; titre: React.ReactNode; intro?: string; niveau?: "h1" | "h2"; centre?: boolean }
 
 export function TitreSection({ surtitre, titre, intro, niveau = "h2", centre = false }: TitreProps) {
   const Balise = niveau

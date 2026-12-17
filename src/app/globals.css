@@ -504,3 +504,52 @@ input[type="range"].curseur { accent-color: var(--accent); height: 28px; }
 }
 .grille-lumiere:hover .carte-lumiere::before, .grille-lumiere:hover .carte-lumiere::after { opacity: 1; }
 .carte-lumiere:hover { transform: translateY(-3px); box-shadow: var(--ombre); }
+
+/* ── Mots surlignés au feutre (le constat) ── */
+.surligne {
+  background-image: linear-gradient(100deg, color-mix(in srgb, var(--succes) 0%, transparent) 0%, color-mix(in srgb, var(--succes) 34%, transparent) 6%, color-mix(in srgb, var(--succes) 26%, transparent) 94%, transparent 100%);
+  background-repeat: no-repeat;
+  background-position: 0 88%;
+  border-radius: 0.2em;
+  padding: 0 0.12em;
+  margin: 0 -0.12em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* ── Encart du résultat : halo sous la souris et faisceau qui parcourt le bord ── */
+@property --faisceau-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+.encart-lumiere { position: relative; isolation: isolate; overflow: hidden; }
+.encart-lumiere > * { position: relative; z-index: 2; }
+.encart-lumiere::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(380px circle at var(--mx, -500px) var(--my, -500px), rgba(140, 102, 242, 0.3), transparent 70%);
+  pointer-events: none;
+}
+.encart-lumiere::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(from var(--faisceau-angle), transparent 0deg, transparent 280deg, #8c66f2 320deg, #2ecc8a 352deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: faisceau-tour 7s linear infinite;
+  pointer-events: none;
+}
+@keyframes faisceau-tour { to { --faisceau-angle: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .encart-lumiere::after { animation: none; } }
+
+/* ── Démo guidée : la proposition à ouvrir respire doucement ── */
+.demo-pouls { animation: demo-pouls 2.4s ease-in-out infinite; }
+@keyframes demo-pouls {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 0%, transparent); }
+  50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 16%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) { .demo-pouls { animation: none; } }

@@ -124,7 +124,14 @@ export function Calculateur({ suite }: { suite?: React.ReactNode }) {
   )
 
   const resultat = (
-    <div className={`flex flex-col justify-between bg-nuit p-7 text-white md:p-8 ${suite ? "rounded-2xl shadow-[0_30px_60px_-30px_rgba(22,17,58,0.6)]" : ""}`}>
+    <div
+      className={`encart-lumiere flex flex-col justify-between bg-nuit p-7 text-white md:p-8 ${suite ? "rounded-2xl shadow-[0_30px_60px_-30px_rgba(22,17,58,0.6)]" : ""}`}
+      onPointerMove={(e) => {
+        const r = e.currentTarget.getBoundingClientRect()
+        e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`)
+        e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`)
+      }}
+    >
       <div>
         <p className="text-[15px] font-semibold text-vert">Votre résultat</p>
         <p className="mt-4 font-titre text-[clamp(44px,5vw,60px)] font-semibold leading-none">
