@@ -59,7 +59,7 @@ export function HeroResultat() {
         </p>
       </div>
 
-      <dl data-ligne="chiffres" className="mt-24 grid gap-px overflow-hidden rounded-2xl border border-trait bg-trait sm:grid-cols-3 md:mt-32">
+      <dl data-ligne="chiffres" className="mt-24 grid gap-px overflow-hidden rounded-2xl border border-trait bg-trait sm:grid-cols-3 md:mt-36">
         {[
           { v: TOTAL, d: 1, s: " h", t: "rendues chaque semaine à une équipe de cinq postes" },
           { v: 90, d: 0, s: " jours", t: "pour mesurer le résultat sur vos chiffres" },

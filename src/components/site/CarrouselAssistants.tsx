@@ -26,7 +26,7 @@ function Carte({ a, i, pos, glisse }: { a: Assistant; i: number; pos: MotionValu
   const z = useTransform(pos, (p) => -Math.abs(ecart(i, p)) * 90)
   const opacity = useTransform(pos, (p) => {
     const d = Math.abs(ecart(i, p))
-    return d < 3.2 ? 1 : Math.max(0, 1 - (d - 3.2) / 1.2)
+    return d < 2.4 ? 1 : Math.max(0, 1 - (d - 2.4) / 0.7)
   })
   const zIndex = useTransform(pos, (p) => 100 - Math.round(Math.abs(ecart(i, p)) * 10))
 
@@ -69,7 +69,7 @@ export function CarrouselAssistants() {
 
   return (
     <div
-      className="relative mx-auto h-[270px] max-w-[1200px] cursor-grab touch-pan-y select-none active:cursor-grabbing"
+      className="relative mx-auto h-[270px] max-w-[1160px] cursor-grab touch-pan-y select-none active:cursor-grabbing"
       style={{ perspective: 1100 }}
       onMouseEnter={() => (pause.current = true)}
       onMouseLeave={() => (pause.current = false)}

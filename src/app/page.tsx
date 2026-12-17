@@ -103,7 +103,7 @@ export default function Accueil() {
         <section>
           <HeroResultat />
         </section>
-        <section aria-labelledby="titre-equipe-carrousel" className="pb-28 pt-24 md:pb-40 md:pt-32">
+        <section aria-labelledby="titre-equipe-carrousel" className="pb-28 pt-24 md:pb-44 md:pt-36">
           <div className="mx-auto mb-10 flex max-w-[1200px] flex-wrap items-end justify-between gap-4 px-5 md:px-8">
             <h2 id="titre-equipe-carrousel" className="text-[clamp(26px,3vw,36px)] font-semibold">
               Onze assistants, un métier chacun

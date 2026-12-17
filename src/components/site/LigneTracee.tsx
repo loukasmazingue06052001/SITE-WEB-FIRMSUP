@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion"
 
-// Fil épais qui forme un nœud derrière le titre, puis suit la page au défilement jusque sous le carrousel.
+// Fil fin, vert puis violet, qui forme un nœud derrière le titre, puis suit la page au défilement jusque sous le carrousel.
 // Mise en scène reprise de « SVG follow scroll » (Skiper UI) ; le tracé est le nôtre, calculé à partir de la page.
 
 type Pt = [number, number]
@@ -74,36 +74,53 @@ export function LigneTracee({ children }: { children: React.ReactNode }) {
 
   let traceNoeud = ""
   let traceSuite = ""
-  let epaisseur = 14
+  let epaisseur = 3.5
+  let yVert = 0
+  let yViolet = 1
   if (geo) {
     const { l, h, titre, haut, bas } = geo
     const large = l >= 1024
-    epaisseur = large ? Math.min(18, Math.max(13, l * 0.0115)) : 9
+    epaisseur = large ? 3.5 : 2.5
     const R = large ? Math.min(240, l * 0.17) : l * 0.26
     const n = noeud(large ? l * 0.72 : l * 0.74, titre + (large ? 10 : -10), R)
     traceNoeud = lisser(n)
+    // Dégradé le long de la page : vert sur le nœud, violet à partir des chiffres
+    yVert = titre + R * 0.4
+    yViolet = haut + 40
 
     const fin = n[n.length - 1]!
     const avant = n[n.length - 2]!
-    const yA = haut - (large ? 44 : 30) // couloir au-dessus des chiffres
-    const yB = bas + (large ? 50 : 34) // couloir sous les chiffres
-    const yFin = h - (large ? 44 : 26)
-    const bord = large ? Math.max(40, (l - 1136) / 2 - 70) : -14
-    const suite: Pt[] = [
-      avant,
-      fin,
-      [l - bord + 10, (fin[1] + yA) / 2 + 40],
-      [l * 0.72, yA],
-      [l * 0.3, yA + 4],
-      [bord - 20, (yA + yB) / 2],
-      [l * 0.3, yB - 4],
-      [l * 0.7, yB + 8],
-      [l - bord + 16, yB + (yFin - yB) * 0.48],
-      [l * 0.76, yFin - 8],
-      [l * 0.5, yFin],
-    ]
-    // Le premier point ne sert qu'à garder la direction de sortie du nœud
-    traceSuite = lisser(suite).replace(/^M [\d.-]+ [\d.-]+ C [^C]+/, `M ${fin[0]} ${fin[1]} `)
+    // Le fil contourne les blocs : il passe dans les couloirs vides et dans les marges, jamais derrière un composant
+    const yA = haut - (large ? 62 : 34) // couloir au-dessus des chiffres
+    const yB = bas + (large ? 64 : 34) // couloir sous les chiffres
+    const yFin = h - (large ? 56 : 26)
+    if (large) {
+      const cg = (l - Math.min(l, 1200)) / 2 + 32 // bord gauche du contenu
+      const cd = l - cg
+      // Dans les marges quand l'écran est assez large, sinon le fil sort de l'écran et revient plus bas
+      const xMin = l >= 1320 ? 46 : -36
+      const xMax = l - xMin
+      const kG = (cg + 60 - xMin) / 0.75
+      const kD = (xMax - (cd - 60)) / 0.75
+      const entree = lisser([avant, fin, [xMax - 10, (fin[1] + yA) / 2 + 10], [cd - 80, yA], [cd - 260, yA]]).replace(
+        /^M [\d.-]+ [\d.-]+ C [^C]+/,
+        `M ${fin[0]} ${fin[1]} `,
+      )
+      traceSuite = [
+        entree,
+        `L ${cg + 60} ${yA}`,
+        `C ${cg + 60 - kG} ${yA}, ${cg + 60 - kG} ${yB}, ${cg + 60} ${yB}`, // contourne les chiffres par la gauche
+        `L ${cd - 60} ${yB}`,
+        `C ${cd - 60 + kD} ${yB}, ${cd - 60 + kD} ${yFin}, ${cd - 60} ${yFin}`, // contourne le carrousel par la droite
+        `L ${l / 2} ${yFin}`,
+      ].join(" ")
+    } else {
+      // Sur téléphone, pas de marge libre : le fil s'arrête dans le couloir, avant les chiffres
+      traceSuite = lisser([avant, fin, [l * 0.8, (fin[1] + yA) / 2], [l * 0.5, yA]]).replace(
+        /^M [\d.-]+ [\d.-]+ C [^C]+/,
+        `M ${fin[0]} ${fin[1]} `,
+      )
+    }
   }
 
   return (
@@ -117,9 +134,15 @@ export function LigneTracee({ children }: { children: React.ReactNode }) {
           fill="none"
           aria-hidden="true"
         >
+          <defs>
+            <linearGradient id="fil-degrade" gradientUnits="userSpaceOnUse" x1="0" y1={yVert} x2="0" y2={yViolet}>
+              <stop offset="0" stopColor="#2ECC8A" />
+              <stop offset="1" stopColor="var(--accent)" />
+            </linearGradient>
+          </defs>
           <motion.path
             d={traceNoeud}
-            stroke="var(--fil)"
+            stroke="url(#fil-degrade)"
             strokeWidth={epaisseur}
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -129,7 +152,7 @@ export function LigneTracee({ children }: { children: React.ReactNode }) {
           />
           <motion.path
             d={traceSuite}
-            stroke="var(--fil)"
+            stroke="url(#fil-degrade)"
             strokeWidth={epaisseur}
             strokeLinecap="round"
             strokeLinejoin="round"
