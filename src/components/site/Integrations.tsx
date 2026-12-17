@@ -4,7 +4,6 @@ import { useEffect, useRef } from "react"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { OUTILS_GESTION, OUTILS_QUOTIDIEN, type Outil } from "@/content/outils"
-import { Marque } from "./Logo"
 
 // Les intégrations en deux encarts : un système solaire en 3D (outils de gestion autour de Firms'up)
 // et un nuage de logos qui tourne (outils du quotidien). Peu de texte, une seule phrase dessous.
@@ -39,8 +38,19 @@ const ORBITES = [
 ]
 
 function SystemeSolaire() {
+  const ref = useRef<HTMLDivElement>(null)
+  // L'ensemble (orbites, logos et libellés) fait 640 px de large : on le réduit pour qu'il tienne toujours dans l'encart.
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const regler = () => el.style.setProperty("--k", String(Math.min(1, el.clientWidth / 640)))
+    regler()
+    const ro = new ResizeObserver(regler)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
   return (
-    <div className="solaire" role="img" aria-label={`Outils de gestion compatibles : ${OUTILS_GESTION.map((o) => o.nom).join(", ")}`}>
+    <div ref={ref} className="solaire" role="img" aria-label={`Outils de gestion compatibles : ${OUTILS_GESTION.map((o) => o.nom).join(", ")}`}>
       <div className="solaire-plan">
         {ORBITES.map((o, n) => (
           <div
@@ -71,9 +81,8 @@ function SystemeSolaire() {
           </div>
         ))}
         <span className="solaire-centre">
-          <span className="inline-flex size-[64px] items-center justify-center rounded-[20px] bg-nuit ring-1 ring-white/25 shadow-[0_0_0_6px_var(--surface),0_0_44px_6px_rgba(108,60,225,0.45)]">
-            <Marque className="size-8" />
-          </span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/firmsup-icone.webp" alt="" width={72} height={72} className="size-[72px] max-w-none drop-shadow-[0_0_26px_rgba(108,60,225,0.5)]" />
         </span>
       </div>
     </div>

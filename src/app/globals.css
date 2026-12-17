@@ -370,8 +370,7 @@ input[type="range"].curseur { accent-color: var(--accent); height: 28px; }
 .bouton-verre-plein::before { background-image: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.35) 48%, transparent 62%); }
 
 /* ── Système solaire des intégrations : trois orbites inclinées en 3D, en CSS seul ── */
-.solaire { position: relative; height: 400px; perspective: 1200px; --k: 1; }
-@media (max-width: 640px) { .solaire { height: 280px; --k: 0.54; } }
+.solaire { position: relative; height: calc(330px * var(--k) + 36px); perspective: 1200px; --k: 1; }
 .solaire-plan {
   position: absolute;
   left: 50%;
