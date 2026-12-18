@@ -47,12 +47,25 @@ const ENGAGEMENTS = [
 ] as const
 
 export default function PageMethode() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "HowTo",
-    name: "Mettre en place les assistants Firms'up dans une PME",
-    step: ETAPES.map((e, i) => ({ "@type": "HowToStep", position: i + 1, name: e.titre, text: e.texte })),
-  }
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      name: "Mettre en place les assistants Firms'up dans une PME",
+      step: ETAPES.map((e, i) => ({ "@type": "HowToStep", position: i + 1, name: e.titre, text: e.texte })),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: "Mise en place des assistants Firms'up",
+      serviceType: "Mise en place d'assistants pour le processus commercial des PME",
+      description: "Diagnostic, mise en place faite pour vous sur vos outils actuels, puis 90 jours mesurés sur vos chiffres.",
+      provider: { "@id": "https://www.firmsup.fr/#organisation" },
+      areaServed: { "@type": "Country", name: "France" },
+      audience: { "@type": "BusinessAudience", name: "PME qui vendent sur devis" },
+      url: "https://www.firmsup.fr/methode",
+    },
+  ]
   return (
     <main>
       <EnTetePage

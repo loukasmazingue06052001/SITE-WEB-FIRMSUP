@@ -13,6 +13,7 @@ import { TexteDecoupe } from "@/components/site/TexteDecoupe"
 import { Section } from "@/components/site/Section"
 import { ASSISTANTS, assistant } from "@/content/assistants"
 import { FICHES, SOURCES } from "@/content/fiches"
+import { POSTES, formatHeures } from "@/content/postes"
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -48,6 +49,8 @@ export default async function FicheAssistant({ params }: Props) {
       Icone: Gauge,
     },
   ]
+
+  const postes = POSTES.filter((p) => p.assistants.includes(a.slug))
 
   const colonnes = [
     { titre: "Agit seul", icone: Check, couleur: "text-succes", items: a.autonome },
@@ -149,6 +152,23 @@ export default async function FicheAssistant({ params }: Props) {
             </div>
           ))}
         </GrilleLumiere>
+
+        {postes.length > 0 && (
+          <div className="mt-16">
+            <h3 className="text-[19px] font-semibold">{postes.length > 1 ? `Les postes que ${a.prenom} soulage` : `Le poste que ${a.prenom} soulage`}</h3>
+            <div className="mt-5 flex flex-col gap-4 md:flex-row">
+              {postes.map((p) => (
+                <Link key={p.slug} href={`/postes/${p.slug}`} className="group flex flex-1 items-center justify-between gap-4 rounded-2xl border border-trait bg-surface p-5 transition-colors hover:border-accent">
+                  <span>
+                    <span className="block text-[16px] font-semibold">{p.nom}</span>
+                    <span className="mt-1 block text-[14.5px] text-doux">Environ {formatHeures(p.parSemaine)} rendues par semaine avec toute l&apos;équipe</span>
+                  </span>
+                  <ArrowRight className="size-4 shrink-0 text-doux transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
 
         <div className="apparait mt-16 grid gap-8 rounded-[22px] border border-trait bg-surface p-7 md:p-9 lg:grid-cols-[0.8fr_2fr]">
           <div>

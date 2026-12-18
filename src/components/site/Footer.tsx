@@ -46,6 +46,13 @@ export function Footer() {
           <p className="mt-4 max-w-[300px] text-[15px] text-doux">
             Onze assistants spécialisés et un cockpit pour les PME qui vendent sur devis. L&apos;IA propose, votre équipe décide.
           </p>
+          <address className="mt-5 text-[14px] not-italic leading-relaxed text-doux">
+            Firmsup SASU
+            <br />
+            173 rue de Courcelles, 75017 Paris
+            <br />
+            <Link href="/contact" className="underline underline-offset-4 hover:text-encre">Nous écrire</Link>
+          </address>
         </div>
         {COLONNES.map((c) => (
           <div key={c.titre}>
