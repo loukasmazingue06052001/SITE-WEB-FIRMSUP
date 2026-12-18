@@ -17,6 +17,7 @@ import { Compteur } from "@/components/site/Compteur"
 import { DemoGuidee } from "@/components/site/DemoGuidee"
 import { Surligne } from "@/components/site/Surligne"
 import { Loupe } from "@/components/site/Loupe"
+import { FondLueurs } from "@/components/site/FondLueurs"
 import { BarreCalcul } from "@/components/site/BarreCalcul"
 import { Section, TitreSection } from "@/components/site/Section"
 import { ASSISTANTS } from "@/content/assistants"
@@ -104,7 +105,8 @@ const ICONES_SECURITE = [UserCheck, Lock, PauseCircle, Clock]
 
 export default function Accueil() {
   return (
-    <main>
+    <main className="avec-lueurs">
+      <FondLueurs />
       {/* Haut de page : le résultat et le logiciel, puis l'équipe. Une ligne se trace du titre jusque sous le carrousel. */}
       <LigneTracee>
         <section>

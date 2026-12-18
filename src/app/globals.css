@@ -627,3 +627,45 @@ input[type="range"].curseur { accent-color: var(--accent); height: 28px; }
 .dialogue-video[open] { animation: dialogue-ouvre 0.32s cubic-bezier(0.2, 0.7, 0.2, 1); }
 @keyframes dialogue-ouvre { from { opacity: 0; transform: scale(0.94); } }
 @media (prefers-reduced-motion: reduce) { .dialogue-video[open] { animation: none; } }
+
+/* ---------- Fond de l'accueil : lueurs en trame de points ---------- */
+.fond-lueurs {
+  --lueur: #6C3CE1;
+  --lueur-force: 0.6;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.dark .fond-lueurs {
+  --lueur: #2ECC8A;
+  --lueur-force: 0.62;
+}
+.lueur {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--lueur) calc(var(--lueur-force) * 100%), transparent) 0%, color-mix(in srgb, var(--lueur) calc(var(--lueur-force) * 45%), transparent) 45%, transparent 100%);
+  will-change: transform;
+}
+.lueur-a { left: -10%; top: -14%; width: 46vmax; height: 36vmax; animation: lueur-a 38s ease-in-out infinite alternate; }
+.lueur-b { right: -12%; top: 10%; width: 40vmax; height: 40vmax; animation: lueur-b 46s ease-in-out infinite alternate; }
+.lueur-c { left: 16%; bottom: -20%; width: 48vmax; height: 34vmax; animation: lueur-c 52s ease-in-out infinite alternate; }
+.lueur-d { left: 38%; top: 26%; width: 26vmax; height: 26vmax; opacity: 0.8; animation: lueur-d 30s ease-in-out infinite alternate; }
+@keyframes lueur-a { to { transform: translate3d(34vw, 26vh, 0) scale(1.15); } }
+@keyframes lueur-b { to { transform: translate3d(-42vw, 34vh, 0) scale(0.9); } }
+@keyframes lueur-c { to { transform: translate3d(22vw, -38vh, 0) scale(1.1); } }
+@keyframes lueur-d { to { transform: translate3d(-26vw, -20vh, 0) scale(1.25); } }
+/* La trame : le fond de page percé de points, posé sur les lueurs */
+.fond-lueurs-trame {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at center, transparent 1.1px, var(--fond) 1.7px);
+  background-size: 6px 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lueur { animation: none; }
+}
+/* Sur l'accueil, les bandes pleines laissent passer un peu du fond */
+.avec-lueurs > section.bg-surface { background: color-mix(in srgb, var(--surface) 62%, transparent); }
+.avec-lueurs > section.bg-nuit { background: color-mix(in srgb, #16113A 90%, transparent); }
