@@ -76,7 +76,7 @@ export default function PolitiqueConfidentialitePage() {
         {
           heading: "Cookies",
           paragraphs: [
-            "Le Site n'utilise pas de cookies publicitaires ni de traceurs tiers à des fins de suivi. Votre choix de thème clair ou sombre est mémorisé dans votre navigateur, sans cookie et sans être transmis à Firms'up. Seuls des cookies strictement nécessaires au fonctionnement technique peuvent être déposés ; ils sont exemptés de consentement. Si des outils de mesure d'audience étaient ajoutés à l'avenir, cette politique serait mise à jour et votre consentement recueilli au préalable.",
+            "Le Site n'utilise pas de cookies publicitaires ni de traceurs tiers à des fins de suivi. Votre choix de thème clair ou sombre est mémorisé dans votre navigateur, sans cookie et sans être transmis à Firms'up. Seuls des cookies strictement nécessaires au fonctionnement technique peuvent être déposés ; ils sont exemptés de consentement. La fréquentation du Site est mesurée avec Vercel Web Analytics, un outil fourni par notre hébergeur Vercel Inc. (États-Unis). Cet outil ne dépose aucun cookie et ne conserve aucun identifiant permettant de vous reconnaître d'une visite à l'autre : il compte les pages vues de manière agrégée (page consultée, site de provenance, type d'appareil, pays). Si un outil de mesure utilisant des cookies était ajouté à l'avenir, cette politique serait mise à jour et votre consentement recueilli au préalable.",
           ],
         },
         {

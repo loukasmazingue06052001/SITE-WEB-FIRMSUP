@@ -15,6 +15,7 @@ Registre des services tiers par lesquels passent les données des visiteurs de f
 | **Calendly** | Prise de rendez-vous pour l'audit | Nom, email, créneau choisi | États-Unis | **Oui** — encadré | ⚠️ À récupérer |
 | **Google (Gmail)** | Boîte qui reçoit les demandes | Tous les champs des formulaires | États-Unis | **Oui** | ❌ Aucun (compte Gmail personnel) |
 | **Anthropic** | Assistant FAQ (réponses générées par IA) | Questions posées dans le chat et échanges précédents de la conversation | Non précisé sur la page consultée (société américaine) | **Oui, probablement** — à documenter | ⚠️ À vérifier |
+| **Vercel Web Analytics** | Mesure d'audience sans cookie (ajoutée le 18/12/2026) | Page consultée, provenance, type d'appareil, pays ; aucun cookie, aucun identifiant conservé d'une visite à l'autre | Vercel Inc. (États-Unis) | **Oui** — à documenter | ⚠️ DPA Vercel à récupérer |
 | **Hébergeur du site** | Sert le site | Adresses IP, journaux techniques | À choisir | À vérifier | À vérifier |
 
 ---

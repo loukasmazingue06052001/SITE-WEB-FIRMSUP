@@ -81,7 +81,7 @@ export function Footer() {
       <div className="border-t border-trait">
         <div className="mx-auto flex max-w-[1200px] flex-col gap-2 px-5 py-6 text-[13px] text-doux md:flex-row md:justify-between md:px-8">
           <p>© {new Date().getFullYear()} Firms&apos;up. Entreprise française.</p>
-          <p>Ce site n&apos;utilise aucun cookie publicitaire ni de mesure d&apos;audience.</p>
+          <p>Ce site n&apos;utilise aucun cookie publicitaire. Sa mesure d&apos;audience est anonyme et sans cookie.</p>
         </div>
       </div>
     </footer>

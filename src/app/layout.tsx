@@ -1,4 +1,5 @@
 import { FondLueurs } from "@/components/site/FondLueurs"
+import { Analytics } from "@vercel/analytics/next"
 import type { Metadata, Viewport } from "next"
 import localFont from "next/font/local"
 import "./globals.css"
@@ -68,6 +69,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <Header />
           <div id="contenu">{children}</div>
           <Footer />
+          <Analytics />
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANISATION) }} />
         </ThemeProvider>
       </body>
