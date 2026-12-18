@@ -34,7 +34,7 @@ export function HeuresParPoste() {
               <span className="flex items-baseline justify-between gap-4">
                 <span className="text-[16px] font-semibold">{p.nom}</span>
                 <span className="chiffres font-titre text-[22px] font-semibold text-accent">
-                  {formatHeures(p.parSemaine)} h<span className="text-[14px] font-medium text-doux"> / semaine</span>
+                  {formatHeures(p.parSemaine)}<span className="text-[14px] font-medium text-doux"> / semaine</span>
                 </span>
               </span>
               <span className="mt-3 block h-1.5 overflow-hidden rounded-full bg-surface-2" aria-hidden="true">

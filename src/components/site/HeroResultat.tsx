@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
-import { POSTES } from "@/content/postes"
+import { POSTES, formatHeures } from "@/content/postes"
 import { TexteQuiTourne } from "./TexteQuiTourne"
 import { Compteur } from "./Compteur"
 
@@ -16,7 +16,7 @@ const A_QUI: Record<string, string> = {
   comptabilite: "à votre comptabilité",
   direction: "à la direction",
 }
-const HEURES = POSTES.map((p) => `${String(p.parSemaine).replace(".", ",")} h`)
+const HEURES = POSTES.map((p) => formatHeures(p.parSemaine))
 const POUR = POSTES.map((p) => A_QUI[p.slug] ?? p.nom)
 const TOTAL = Math.round(POSTES.reduce((s, p) => s + p.parSemaine, 0) * 10) / 10
 
@@ -61,13 +61,13 @@ export function HeroResultat() {
 
       <dl data-ligne="chiffres" className="mt-24 grid gap-px overflow-hidden rounded-2xl border border-trait bg-trait sm:grid-cols-3 md:mt-36">
         {[
-          { v: TOTAL, d: 1, s: " h", t: "rendues chaque semaine à une équipe de cinq postes" },
-          { v: 90, d: 0, s: " jours", t: "pour mesurer le résultat sur vos chiffres" },
-          { v: 0, d: 0, s: " envoi", t: "sans l'accord d'une personne de votre équipe" },
+          { v: TOTAL, d: 0, s: "", h: true, t: "rendues chaque semaine à une équipe de cinq postes" },
+          { v: 90, d: 0, s: " jours", h: false, t: "pour mesurer le résultat sur vos chiffres" },
+          { v: 0, d: 0, s: " envoi", h: false, t: "sans l'accord d'une personne de votre équipe" },
         ].map((c) => (
           <div key={c.t} className="bg-surface px-6 py-6">
             <dd className="font-titre text-[clamp(30px,3.4vw,42px)] font-semibold leading-none">
-              <Compteur valeur={c.v} decimales={c.d} suffixe={c.s} />
+              <Compteur valeur={c.v} decimales={c.d} suffixe={c.s} heures={c.h} />
             </dd>
             <dt className="mt-2 text-[15px] leading-snug text-doux">{c.t}</dt>
           </div>

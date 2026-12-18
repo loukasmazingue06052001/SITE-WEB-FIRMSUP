@@ -140,7 +140,7 @@ export default async function PagePosteMetier({ params }: Props) {
               <li key={p.slug}>
                 <Link href={`/postes/${p.slug}`} className="carte-lumiere group flex h-full flex-col p-5">
                   <span className="text-[16px] font-semibold">{p.nom}</span>
-                  <span className="chiffres mt-1 text-[14px] text-doux">{formatHeures(p.parSemaine)} h rendues par semaine</span>
+                  <span className="chiffres mt-1 text-[14px] text-doux">{formatHeures(p.parSemaine)} rendues par semaine</span>
                   <ArrowRight className="mt-4 size-4 text-accent transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                 </Link>
               </li>

@@ -57,7 +57,7 @@ export function CalculPoste({
         <div className="rounded-2xl bg-white/[0.07] p-5">
           <dt className="text-[13px] text-white/65">Rendues par semaine</dt>
           <dd className="mt-1 font-titre text-[clamp(30px,3.4vw,40px)] font-semibold leading-none text-vert">
-            <Compteur valeur={semaine} decimales={1} suffixe=" h" />
+            <Compteur valeur={semaine} heures />
           </dd>
         </div>
         <div className="rounded-2xl bg-white/[0.07] p-5">

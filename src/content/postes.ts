@@ -20,7 +20,7 @@ export const POSTES: Poste[] = [
     slug: "adv",
     nom: "Administration des ventes",
     parSemaine: 11.8,
-    fourchette: "4,6 à 18,5 h",
+    fourchette: "4 h 36 à 18 h 30",
     coutHoraire: 32,
     effectifType: 1,
     assistants: ["paul", "ines", "alex"],
@@ -36,7 +36,7 @@ export const POSTES: Poste[] = [
     slug: "commercial",
     nom: "Commercial",
     parSemaine: 7.4,
-    fourchette: "3,1 à 11,1 h",
+    fourchette: "3 h 06 à 11 h 06",
     coutHoraire: 45,
     effectifType: 2,
     assistants: ["lea", "max", "nina", "jules", "sarah"],
@@ -52,7 +52,7 @@ export const POSTES: Poste[] = [
     slug: "chiffreur",
     nom: "Chiffreur",
     parSemaine: 3.7,
-    fourchette: "1,6 à 5,5 h",
+    fourchette: "1 h 36 à 5 h 30",
     coutHoraire: 40,
     effectifType: 1,
     assistants: ["hugo", "paul"],
@@ -66,7 +66,7 @@ export const POSTES: Poste[] = [
     slug: "comptabilite",
     nom: "Comptabilité",
     parSemaine: 2.7,
-    fourchette: "1,2 à 4 h",
+    fourchette: "1 h 12 à 4 h",
     coutHoraire: 35,
     effectifType: 1,
     assistants: ["victor"],
@@ -81,7 +81,7 @@ export const POSTES: Poste[] = [
     slug: "direction",
     nom: "Direction",
     parSemaine: 1.9,
-    fourchette: "1,1 à 2,4 h",
+    fourchette: "1 h 06 à 2 h 24",
     coutHoraire: 80,
     effectifType: 1,
     assistants: ["alex", "camille"],
@@ -97,5 +97,10 @@ export const POSTES: Poste[] = [
 // Heures rendues pour toute une PME de 20 à 50 salariés, scénario moyen (modèle du 12/12/2026)
 export const HEURES_ENTREPRISE_SEMAINE = 35
 
-export const formatHeures = (h: number) => h.toLocaleString("fr-FR", { maximumFractionDigits: 1 })
+// Les durées se lisent en heures et minutes (3 h 42), jamais en heures décimales (3,7 h) : demande de Loukas, 18/12/2026.
+export const formatHeures = (h: number) => {
+  const minutes = Math.round(h * 60)
+  const reste = minutes % 60
+  return reste === 0 ? `${Math.floor(minutes / 60)}\u00a0h` : `${Math.floor(minutes / 60)}\u00a0h\u00a0${String(reste).padStart(2, "0")}`
+}
 export const formatEuros = (n: number) => `${Math.round(n).toLocaleString("fr-FR")} €`

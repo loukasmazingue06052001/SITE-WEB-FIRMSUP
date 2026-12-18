@@ -66,7 +66,7 @@ export default function PageRentabilite() {
                             <th scope="row" className="px-4 py-3.5 font-medium">
                               <Link href={`/postes/${p.slug}`} className="hover:text-accent-encre hover:underline">{p.nom}</Link>
                             </th>
-                            <td className="px-4 py-3.5 text-right">{formatHeures(p.parSemaine)} h</td>
+                            <td className="px-4 py-3.5 text-right">{formatHeures(p.parSemaine)}</td>
                             <td className="px-4 py-3.5 text-right text-doux">{p.fourchette}</td>
                             <td className="px-4 py-3.5 text-right">{p.coutHoraire} €</td>
                             <td className="px-4 py-3.5 text-right font-semibold">{formatEuros(p.parSemaine * SEMAINES_PAR_AN * p.coutHoraire)}</td>

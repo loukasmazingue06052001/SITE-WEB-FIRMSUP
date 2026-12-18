@@ -16,7 +16,7 @@ export const PAGES_POSTES: PagePoste[] = [
     slug: "adv",
     titreSeo: "Administration des ventes : moins de saisie",
     descriptionSeo:
-      "Commandes, accusés de réception, retards fournisseurs : les assistants Firms'up préparent la saisie et les relances de l'ADV. Environ 11,8 heures rendues par semaine.",
+      "Commandes, accusés de réception, retards fournisseurs : les assistants Firms'up préparent la saisie et les relances de l'ADV. Environ 11 h 48 rendues par semaine.",
     accroche: "Moins de ressaisie, plus de temps pour vos clients.",
     intro:
       "L'administration des ventes passe une grande partie de sa semaine à recopier des documents et à courir après des informations. Paul, Inès et Alex reprennent cette part répétitive. Votre ADV relit, corrige si besoin et valide.",
@@ -36,7 +36,7 @@ export const PAGES_POSTES: PagePoste[] = [
     slug: "commercial",
     titreSeo: "Commerciaux : devis relancés, rendez-vous préparés",
     descriptionSeo:
-      "Relance des devis à 3, 7 et 14 jours, clients dormants, prospects, brief avant rendez-vous : environ 7,4 heures rendues par commercial et par semaine avec Firms'up.",
+      "Relance des devis à 3, 7 et 14 jours, clients dormants, prospects, brief avant rendez-vous : environ 7 h 24 rendues par commercial et par semaine avec Firms'up.",
     accroche: "Vendre, plutôt que relancer et préparer.",
     intro:
       "Un commercial relance les gros devis quand il y pense, prépare ses rendez-vous dans la voiture et découvre trop tard qu'un client a cessé de commander. Léa, Max, Nina, Jules et Sarah s'en occupent. Le commercial garde la relation et décide.",
@@ -56,7 +56,7 @@ export const PAGES_POSTES: PagePoste[] = [
     slug: "chiffreur",
     titreSeo: "Chiffreur : pré-chiffrage et prix passés retrouvés",
     descriptionSeo:
-      "Demandes de prix lues, fiche de pré-chiffrage, prix déjà faits pour la même référence, portails acheteurs surveillés : environ 3,7 heures rendues par semaine au chiffreur.",
+      "Demandes de prix lues, fiche de pré-chiffrage, prix déjà faits pour la même référence, portails acheteurs surveillés : environ 3 h 42 rendues par semaine au chiffreur.",
     accroche: "Chiffrer, plutôt que chercher.",
     intro:
       "Le chiffreur perd du temps à relire des demandes incomplètes et à retrouver ce qui a déjà été chiffré. Hugo et Paul préparent le terrain. Le prix reste l'affaire du chiffreur.",
@@ -75,7 +75,7 @@ export const PAGES_POSTES: PagePoste[] = [
     slug: "comptabilite",
     titreSeo: "Comptabilité : relance des factures impayées",
     descriptionSeo:
-      "Relance avant et après échéance, litiges suivis, acomptes rappelés, livraisons non facturées signalées : environ 2,7 heures rendues par semaine à la comptabilité.",
+      "Relance avant et après échéance, litiges suivis, acomptes rappelés, livraisons non facturées signalées : environ 2 h 42 rendues par semaine à la comptabilité.",
     accroche: "Des factures payées à l'heure, sans relance gênante.",
     intro:
       "Relancer un bon client gêne, alors la relance attend. Victor s'en charge au bon moment et sur le bon ton, et s'arrête dès qu'un litige est ouvert. Votre comptable valide.",

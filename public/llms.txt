@@ -12,11 +12,11 @@
 
 ## Heures rendues par poste (scénario moyen, PME de 20 à 50 salariés, calcul vérifié sur les chiffres du client pendant les 90 premiers jours)
 
-- Administration des ventes : environ 11,8 h par semaine et par personne.
-- Commercial : environ 7,4 h par semaine.
-- Chiffreur : environ 3,7 h par semaine.
-- Comptabilité : environ 2,7 h par semaine.
-- Direction : environ 1,9 h par semaine.
+- Administration des ventes : environ 11 h 48 par semaine et par personne.
+- Commercial : environ 7 h 24 par semaine.
+- Chiffreur : environ 3 h 42 par semaine.
+- Comptabilité : environ 2 h 42 par semaine.
+- Direction : environ 1 h 54 par semaine.
 
 ## Tarifs (hors taxes, par utilisateur et par mois, minimum 3 utilisateurs)
 

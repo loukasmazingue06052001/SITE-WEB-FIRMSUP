@@ -26,3 +26,5 @@ Cible : dirigeants de PME. Registre 100 % professionnel.
 - Exemples chiffrés : toujours marqués « Exemple illustratif, entreprise fictive ». Captures du logiciel : « données de démonstration ».
 - Firms'up n'a pas encore de clients : aucun témoignage, aucun logo client, aucun nombre d'utilisateurs.
 - Tout nouveau prestataire qui reçoit des données de visiteurs doit être ajouté à `docs/rgpd-prestataires.md` et à la politique de confidentialité.
+
+- Durées : toujours en heures et minutes (« 3 h 42 »), jamais en heures décimales (« 3,7 h »). Utiliser `formatHeures` de src/content/postes.ts ou `<Compteur heures />`.

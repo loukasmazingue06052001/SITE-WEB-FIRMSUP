@@ -38,7 +38,7 @@ export default function PagePostes() {
                     </span>
                   </div>
                   <p className="mt-3 font-titre text-[clamp(40px,4.4vw,54px)] font-semibold leading-none text-accent">
-                    <Compteur valeur={p.parSemaine} decimales={1} suffixe=" h" />
+                    <Compteur valeur={p.parSemaine} heures />
                     <span className="ml-2 font-sans text-[15px] font-normal text-doux">par semaine</span>
                   </p>
                   {/* Barre de comparaison entre les postes : pleine largeur pour le poste qui gagne le plus */}
