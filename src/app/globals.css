@@ -61,7 +61,7 @@
   --surface: #0E0C15;
   --surface-2: #171422;
   --encre: #F2F0FB;
-  --doux: #A9A3C8;
+  --doux: #BDB8D6;
   --trait: rgba(242, 240, 251, 0.11);
   --accent: #8C66F2;
   --accent-encre: #B39BFF;
@@ -631,7 +631,7 @@ input[type="range"].curseur { accent-color: var(--accent); height: 28px; }
 /* ---------- Fond de l'accueil : lueurs en trame de points ---------- */
 .fond-lueurs {
   --lueur: #6C3CE1;
-  --lueur-force: 0.6;
+  --lueur-force: 0.36;
   position: fixed;
   inset: 0;
   z-index: -1;
@@ -640,7 +640,7 @@ input[type="range"].curseur { accent-color: var(--accent); height: 28px; }
 }
 .dark .fond-lueurs {
   --lueur: #2ECC8A;
-  --lueur-force: 0.62;
+  --lueur-force: 0.4;
 }
 .lueur {
   position: absolute;
@@ -660,7 +660,7 @@ input[type="range"].curseur { accent-color: var(--accent); height: 28px; }
 .fond-lueurs-trame {
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(circle at center, transparent 1.1px, var(--fond) 1.7px);
+  background-image: radial-gradient(circle at center, transparent 0.7px, var(--fond) 1.3px);
   background-size: 6px 6px;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -672,3 +672,8 @@ input[type="range"].curseur { accent-color: var(--accent); height: 28px; }
 /* En thème sombre, les bandes « nuit » suivent le noir du thème au lieu du bleu marine */
 .dark section.bg-nuit { background: var(--surface); }
 .dark #contenu section.bg-nuit { background: color-mix(in srgb, var(--surface) 62%, transparent); }
+
+/* Lisibilité des textes posés directement sur le fond de lueurs : un halo de la couleur du fond efface les points juste derrière les lettres.
+   Thème sombre seulement (en clair, le texte foncé reste net sur la trame pâle). Les boutons, pastilles et encarts (tout ce qui a son propre fond) gardent leur rendu. */
+.dark #contenu { text-shadow: 0 0 2px var(--fond), 0 0 6px var(--fond), 0 0 14px var(--fond); }
+.dark #contenu :is(.bouton-verre, button, [class*="rounded"], [class*="carte-"], [class*="encart"]) { text-shadow: none; }
