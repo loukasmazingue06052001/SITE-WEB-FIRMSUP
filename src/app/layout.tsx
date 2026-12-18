@@ -1,3 +1,4 @@
+import { FondLueurs } from "@/components/site/FondLueurs"
 import type { Metadata, Viewport } from "next"
 import localFont from "next/font/local"
 import "./globals.css"
@@ -62,6 +63,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           >
             Aller au contenu
           </a>
+          <FondLueurs />
           <Header />
           <div id="contenu">{children}</div>
           <Footer />

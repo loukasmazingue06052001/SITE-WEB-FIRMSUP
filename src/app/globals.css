@@ -666,9 +666,9 @@ input[type="range"].curseur { accent-color: var(--accent); height: 28px; }
 @media (prefers-reduced-motion: reduce) {
   .lueur { animation: none; }
 }
-/* Sur l'accueil, les bandes pleines laissent passer un peu du fond */
-.avec-lueurs > section.bg-surface { background: color-mix(in srgb, var(--surface) 62%, transparent); }
-.avec-lueurs > section.bg-nuit { background: color-mix(in srgb, #16113A 90%, transparent); }
+/* Sur toutes les pages, les bandes pleines laissent passer un peu du fond */
+#contenu section.bg-surface { background: color-mix(in srgb, var(--surface) 62%, transparent); }
+#contenu section.bg-nuit { background: color-mix(in srgb, #16113A 90%, transparent); }
 /* En thème sombre, les bandes « nuit » suivent le noir du thème au lieu du bleu marine */
 .dark section.bg-nuit { background: var(--surface); }
-.dark .avec-lueurs > section.bg-nuit { background: color-mix(in srgb, var(--surface) 62%, transparent); }
+.dark #contenu section.bg-nuit { background: color-mix(in srgb, var(--surface) 62%, transparent); }
