@@ -9,7 +9,8 @@ import { TexteRevele } from "@/components/site/TexteRevele"
 import { EnTetePage, Section, TitreSection } from "@/components/site/Section"
 import { FAQ_CLES } from "@/content/faq"
 import { GARANTIES, PARCOURS } from "@/content/offre"
-import { LIGNES_COMPARAISON, PACKS } from "@/content/packs"
+import { Fragment } from "react"
+import { GROUPES_COMPARAISON, PACKS } from "@/content/packs"
 
 export const metadata: Metadata = {
   title: "Tarifs : prix par utilisateur, 3 packs",
@@ -108,21 +109,30 @@ export default function PageTarifs() {
               </tr>
             </thead>
             <tbody className="divide-y divide-trait">
-              {LIGNES_COMPARAISON.map((l) => (
-                <tr key={l.label} className="bg-fond">
-                  <th scope="row" className="px-5 py-3.5 font-medium">{l.label}</th>
-                  {l.valeurs.map((v, i) => (
-                    <td key={i} className={`px-5 py-3.5 ${i === 0 ? "bg-violet/[0.04]" : ""}`}>
-                      {v === "Oui" ? (
-                        <Check className="size-4 text-succes" aria-label="Oui" />
-                      ) : v === "Non" ? (
-                        <X className="size-4 text-doux/60" aria-label="Non" />
-                      ) : (
-                        <span className="chiffres">{v}</span>
-                      )}
-                    </td>
+              {GROUPES_COMPARAISON.map((g) => (
+                <Fragment key={g.titre}>
+                  <tr className="bg-surface-2/60">
+                    <th scope="colgroup" colSpan={4} className="px-5 pb-2.5 pt-5 text-[12.5px] font-semibold uppercase tracking-[0.08em] text-doux">
+                      {g.titre}
+                    </th>
+                  </tr>
+                  {g.lignes.map((l) => (
+                    <tr key={l.label} className="bg-fond">
+                      <th scope="row" className="px-5 py-3.5 font-medium">{l.label}</th>
+                      {l.valeurs.map((v, i) => (
+                        <td key={i} className={`px-5 py-3.5 ${i === 0 ? "bg-violet/[0.04]" : ""}`}>
+                          {v === "Oui" ? (
+                            <Check className="size-4 text-succes" aria-label="Oui" />
+                          ) : v === "Non" ? (
+                            <X className="size-4 text-doux/60" aria-label="Non" />
+                          ) : (
+                            <span className="chiffres">{v}</span>
+                          )}
+                        </td>
+                      ))}
+                    </tr>
                   ))}
-                </tr>
+                </Fragment>
               ))}
             </tbody>
           </table>
