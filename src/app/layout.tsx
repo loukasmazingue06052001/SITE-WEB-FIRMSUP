@@ -27,6 +27,7 @@ const ORGANISATION = {
   description:
     "Firms'up équipe les PME qui vendent sur devis de onze assistants spécialisés dans le processus commercial, réunis dans un cockpit où l'équipe valide chaque proposition.",
   legalName: "Firmsup",
+  telephone: "+33685188084",
   taxID: "131238982",
   vatID: "FR69131238982",
   address: { "@type": "PostalAddress", streetAddress: "173 rue de Courcelles", postalCode: "75017", addressLocality: "Paris", addressCountry: "FR" },

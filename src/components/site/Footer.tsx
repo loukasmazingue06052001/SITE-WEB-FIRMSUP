@@ -52,6 +52,8 @@ export function Footer() {
             <br />
             173 rue de Courcelles, 75017 Paris
             <br />
+            <a href="tel:+33685188084" className="hover:text-encre">06 85 18 80 84</a>
+            <br />
             <Link href="/contact" className="underline underline-offset-4 hover:text-encre">Nous écrire</Link>
           </address>
         </div>

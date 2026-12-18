@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Mail, MapPin } from "lucide-react"
+import { Mail, MapPin, Phone } from "lucide-react"
 import { Formulaire } from "@/components/site/Formulaire"
 import { CONTACT_EMAIL } from "@/lib/forms"
 
@@ -23,6 +23,10 @@ export default function PageContact() {
             <li className="flex gap-4">
               <Mail className="mt-0.5 size-5 shrink-0 text-accent" aria-hidden="true" />
               <span>{CONTACT_EMAIL}</span>
+            </li>
+            <li className="flex gap-4">
+              <Phone className="mt-0.5 size-5 shrink-0 text-accent" aria-hidden="true" />
+              <a href="tel:+33685188084" className="hover:text-accent-encre">06 85 18 80 84</a>
             </li>
             <li className="flex gap-4">
               <MapPin className="mt-0.5 size-5 shrink-0 text-accent" aria-hidden="true" />
