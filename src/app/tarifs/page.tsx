@@ -147,7 +147,7 @@ export default function PageTarifs() {
                   <h3 className="mt-2 text-[21px] font-semibold">{e.titre}</h3>
                   <p className="chiffres mt-4 font-titre text-[26px] font-semibold text-accent">{["2 000 €", "Selon le pack", "Inclus"][i]}</p>
                   <p className="mt-1 text-[14px] text-doux">
-                    {["Déduit de la mise en place si vous signez sous 15 jours", "10 000 €, 6 000 € ou 3 900 €, une seule fois", e.duree][i]}
+                    {["Déduit de la mise en place si vous signez sous 15 jours", "Complet à partir de 8 000 €, Commercial 6 000 €, Relance 3 900 €. Une seule fois", e.duree][i]}
                   </p>
                   <p className="mt-5 text-[15px] leading-relaxed text-doux">{e.texte}</p>
                 </div>

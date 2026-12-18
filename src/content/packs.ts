@@ -10,6 +10,8 @@ export type Pack = {
   annuel: number
   mensuel: number
   miseEnPlace: number
+  // Vrai quand le prix de mise en place est un point de départ (selon les outils et les postes à brancher)
+  aPartirDe?: boolean
   assistants: string[]
   essentiel: string[]
   logiciel: string[]
@@ -28,7 +30,9 @@ export const PACKS: Pack[] = [
     recommande: true,
     annuel: 99,
     mensuel: 119,
-    miseEnPlace: 10000,
+    // Décision de Loukas du 18/12/2026 : « à partir de 8 000 €, selon les outils et postes à brancher »
+    miseEnPlace: 8000,
+    aPartirDe: true,
     assistants: ["alex", "hugo", "paul", "lea", "max", "nina", "jules", "sarah", "victor", "ines", "camille"],
     essentiel: [
       "Les 11 assistants, du tri des e-mails à l'encaissement",
@@ -94,5 +98,5 @@ export const LIGNES_COMPARAISON: { label: string; valeurs: [string, string, stri
   { label: "Formation", valeurs: ["Par poste", "Équipe commerciale", "Non"] },
   { label: "Revues de valeur", valeurs: ["Chaque trimestre", "Chaque trimestre", "3 pendant 90 jours"] },
   { label: "Assistance", valeurs: ["Prioritaire : 4 h, 1 h si un envoi est bloqué", "4 heures ouvrées", "4 heures ouvrées"] },
-  { label: "Mise en place (une fois)", valeurs: ["10 000 €", "6 000 €", "3 900 €"] },
+  { label: "Mise en place (une fois)", valeurs: ["À partir de 8 000 €, selon les outils et les postes à brancher", "6 000 €", "3 900 €"] },
 ]

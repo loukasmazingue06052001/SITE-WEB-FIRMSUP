@@ -154,8 +154,12 @@ function CartePack({ p, annuel, utilisateurs, rang }: { p: Pack; annuel: boolean
             </dd>
           </div>
           <div className="flex justify-between gap-3">
-            <dt className={doux}>Mise en place, une fois</dt>
-            <dd className="font-semibold">
+            <dt className={doux}>
+              Mise en place, une fois
+              {p.aPartirDe && <span className="mt-0.5 block text-[12.5px] leading-snug">Selon les outils et les postes à brancher</span>}
+            </dt>
+            <dd className="whitespace-nowrap font-semibold">
+              {p.aPartirDe && <span className="font-normal">à partir de </span>}
               <Compteur valeur={p.miseEnPlace} suffixe=" €" />
             </dd>
           </div>

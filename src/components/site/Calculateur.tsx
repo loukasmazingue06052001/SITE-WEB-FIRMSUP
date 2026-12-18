@@ -150,7 +150,7 @@ export function Calculateur({ suite }: { suite?: React.ReactNode }) {
         <div className={`border-t border-white/12 ${suite ? "mt-6 pt-5" : "mt-8 pt-7"}`}>
           <Jauge ratio={ratio} />
           <p className="mt-4 text-center text-[14.5px] leading-relaxed text-white/75">
-            le prix de votre première année avec {PACK.nom}, mise en place comprise.
+            le prix de votre première année avec {PACK.nom}, mise en place comprise{PACK.aPartirDe ? ` (à partir de ${new Intl.NumberFormat("fr-FR").format(PACK.miseEnPlace)} €)` : ""}.
             {personnes > 0 && ratio < SEUIL && " Un pack plus léger sera plus adapté, nous le vérifions ensemble au diagnostic."}
           </p>
         </div>
