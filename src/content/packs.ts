@@ -130,6 +130,7 @@ export const GROUPES_COMPARAISON: { titre: string; lignes: LigneComparaison[] }[
     lignes: [
       { label: "Validation humaine de tout envoi", valeurs: ["Oui", "Oui", "Oui"] },
       { label: "Une instance isolée par client", valeurs: ["Oui", "Oui", "Oui"] },
+      { label: "Données hébergées en Europe, sur des serveurs Hetzner", valeurs: ["Oui", "Oui", "Oui"] },
       { label: "Connexion protégée par double authentification", valeurs: ["Oui", "Oui", "Oui"] },
       { label: "Vos outils lus, jamais modifiés", valeurs: ["Oui", "Oui", "Oui"] },
       { label: "Données exportables à tout moment", valeurs: ["Oui", "Oui", "Oui"] },

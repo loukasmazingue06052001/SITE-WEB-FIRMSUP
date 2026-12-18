@@ -33,7 +33,7 @@
 - [Heures gagnées par poste](https://www.firmsup.fr/postes)
 - [Rentabilité et méthode de calcul](https://www.firmsup.fr/rentabilite)
 - [Notre méthode](https://www.firmsup.fr/methode)
-- [Sécurité et données](https://www.firmsup.fr/securite)
+- [Sécurité et données](https://www.firmsup.fr/securite) : données hébergées en Europe, sur des serveurs Hetzner
 - [Réserver un diagnostic](https://www.firmsup.fr/diagnostic)
 - [Intégrations](https://www.firmsup.fr/integrations)
 - [Secteurs](https://www.firmsup.fr/secteurs)

@@ -1,18 +1,19 @@
 import type { Metadata } from "next"
-import { Eye, FileLock, History, Lock, MailX, PauseCircle, ShieldCheck, UserCheck } from "lucide-react"
+import { Eye, FileLock, History, Lock, MailX, PauseCircle, Server, ShieldCheck, UserCheck } from "lucide-react"
 import { AppelFinal } from "@/components/site/AppelFinal"
 import { EnTetePage, Section, TitreSection } from "@/components/site/Section"
 
 export const metadata: Metadata = {
   title: "Sécurité et données : l'IA propose, votre équipe décide",
   description:
-    "Instance isolée par client, validation humaine de tout envoi, outils en lecture seule, journal de chaque action, données exportables : comment Firms'up protège vos données.",
+    "Instance isolée par client, données hébergées en Europe, validation humaine de tout envoi, outils en lecture seule, journal de chaque action, données exportables : comment Firms'up protège vos données.",
   alternates: { canonical: "/securite" },
 }
 
 const POINTS = [
   { icone: UserCheck, titre: "Validation humaine", texte: "Rien d'irréversible ne part sans la validation d'un membre de votre équipe. Une proposition non validée sous 48 heures ouvrées expire : elle n'est jamais envoyée." },
   { icone: Lock, titre: "Une instance par client", texte: "Vos données ne sont jamais mélangées à celles d'une autre entreprise. Vos plans, vos prix et vos contacts restent les vôtres." },
+  { icone: Server, titre: "Un hébergement en Europe", texte: "Vos données sont hébergées en Europe, sur des serveurs Hetzner. Le détail figure dans le dossier de sécurité remis à votre prestataire informatique." },
   { icone: Eye, titre: "Vos outils en lecture", texte: "Firms'up lit votre logiciel de gestion sans le modifier. Les factures restent émises par votre logiciel ; le cockpit les affiche en lecture seule." },
   { icone: History, titre: "Un journal de chaque action", texte: "Chaque proposition, chaque validation et chaque envoi sont notés : qui, quoi, quand. Vous savez toujours ce qui est parti et pourquoi." },
   { icone: MailX, titre: "Des envois mesurés", texte: "Envois en heures de bureau, au plus un message tous les 3 jours ouvrés par contact. Une réponse du client arrête la séquence. « Stop » vaut désinscription." },
@@ -32,7 +33,7 @@ export default function PageSecurite() {
       <Section>
         <ul className="apparait-serie grid gap-6 md:grid-cols-2">
           {POINTS.map((p) => (
-            <li key={p.titre} className="flex gap-5 rounded-xl border border-trait bg-surface p-7">
+            <li key={p.titre} className="flex gap-5 rounded-xl border border-trait bg-surface p-7 md:last:col-span-2">
               <p.icone className="size-7 shrink-0 text-accent" aria-hidden="true" />
               <div>
                 <h2 className="text-[20px] font-semibold">{p.titre}</h2>
