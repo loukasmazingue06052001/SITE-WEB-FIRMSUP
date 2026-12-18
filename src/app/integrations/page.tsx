@@ -6,7 +6,7 @@ import { EnTetePage, Section, TitreSection } from "@/components/site/Section"
 import { OUTILS_GESTION, OUTILS_QUOTIDIEN } from "@/content/outils"
 
 export const metadata: Metadata = {
-  title: "Intégrations : ERP, logiciels de gestion, messagerie, CRM",
+  title: "Intégrations : ERP, logiciel de gestion, CRM",
   description:
     "Firms'up se branche sur votre logiciel de gestion (Sage, EBP, Cegid, Odoo, Divalto…), votre messagerie et votre CRM, en lecture, sans rien modifier. Connexion directe ou par export.",
   alternates: { canonical: "/integrations" },

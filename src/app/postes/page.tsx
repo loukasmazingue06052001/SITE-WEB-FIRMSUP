@@ -10,7 +10,7 @@ import { POSTES, SEMAINES_PAR_AN } from "@/content/postes"
 import { pagePoste } from "@/content/postes-pages"
 
 export const metadata: Metadata = {
-  title: "Heures gagnées par poste : ADV, commerciaux, comptabilité",
+  title: "Heures gagnées par poste : ADV, commercial, compta",
   description:
     "Administration des ventes, commerciaux, chiffreur, comptabilité, direction : ce que les assistants Firms'up reprennent à chaque poste, et combien d'heures cela rend.",
   alternates: { canonical: "/postes" },

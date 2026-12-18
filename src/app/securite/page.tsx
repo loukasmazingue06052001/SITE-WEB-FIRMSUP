@@ -4,9 +4,9 @@ import { AppelFinal } from "@/components/site/AppelFinal"
 import { EnTetePage, Section, TitreSection } from "@/components/site/Section"
 
 export const metadata: Metadata = {
-  title: "Sécurité et données : l'IA propose, votre équipe décide",
+  title: "Sécurité et données : votre équipe décide",
   description:
-    "Instance isolée par client, données hébergées en Europe, validation humaine de tout envoi, outils en lecture seule, journal de chaque action, données exportables : comment Firms'up protège vos données.",
+    "Instance isolée par client, données hébergées en Europe, validation humaine de tout envoi, outils en lecture seule, journal de chaque action.",
   alternates: { canonical: "/securite" },
 }
 

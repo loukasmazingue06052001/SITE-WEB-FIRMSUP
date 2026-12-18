@@ -1,3 +1,4 @@
+import { FilAriane } from "@/components/site/FilAriane"
 import Image from "next/image"
 import Link from "next/link"
 import type { Metadata } from "next"
@@ -56,6 +57,7 @@ export default async function FicheAssistant({ params }: Props) {
 
   return (
     <main>
+      <FilAriane etapes={[["Nos assistants", "/assistants"], [`${a.prenom}, ${a.poste.toLowerCase()}`, `/assistants/${a.slug}`]]} />
       <section className="border-b border-trait">
         <div className="mx-auto max-w-[1200px] px-5 pb-16 pt-10 md:px-8 md:pb-20">
           <Link href="/assistants" className="inline-flex items-center gap-1.5 text-[14px] font-medium text-doux hover:text-encre">

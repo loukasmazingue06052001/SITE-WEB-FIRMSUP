@@ -4,7 +4,7 @@ import { AppelFinal } from "@/components/site/AppelFinal"
 import { EnTetePage, Section, TitreSection } from "@/components/site/Section"
 
 export const metadata: Metadata = {
-  title: "Notre méthode : vos process d'abord, l'automatisation ensuite",
+  title: "Méthode : vos process avant l'automatisation",
   description:
     "Firms'up s'adapte à chaque PME : écoute des process poste par poste, simplification, réglage des assistants sur vos règles, puis 90 jours mesurés face à un groupe témoin.",
   alternates: { canonical: "/methode" },

@@ -4,7 +4,7 @@ import { Formulaire } from "@/components/site/Formulaire"
 import { CONTACT_EMAIL } from "@/lib/forms"
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: "Contact et prise de rendez-vous",
   alternates: { canonical: "/contact" },
   description: "Une question sur les assistants, le cockpit ou les tarifs : écrivez-nous, nous répondons sous un jour ouvré.",
 }

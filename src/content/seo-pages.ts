@@ -36,7 +36,7 @@ export const SECTEURS: PageSecteur[] = [
   {
     slug: "batiment",
     nom: "Bâtiment et second œuvre",
-    titreSeo: "Entreprises du bâtiment : relance des devis et des factures",
+    titreSeo: "Bâtiment : relance des devis et des factures",
     descriptionSeo:
       "Pour les entreprises du bâtiment : devis relancés, rendez-vous préparés, acomptes et situations suivis, factures relancées sans gêne. Firms'up se branche sur votre logiciel de devis.",
     titre: "Pour les entreprises du bâtiment qui vivent de leurs devis.",
@@ -56,7 +56,7 @@ export const SECTEURS: PageSecteur[] = [
   {
     slug: "negoce",
     nom: "Négoce et distribution",
-    titreSeo: "Négoce et distribution : clients dormants et relance des devis",
+    titreSeo: "Négoce : clients dormants et relance des devis",
     descriptionSeo:
       "Pour le négoce B2B : clients qui ralentissent repérés, devis relancés, commandes saisies, questions sur les délais traitées. Firms'up rend du temps à vos commerciaux sédentaires.",
     titre: "Pour les négociants qui suivent des centaines de clients.",
@@ -76,7 +76,7 @@ export const SECTEURS: PageSecteur[] = [
   {
     slug: "services",
     nom: "Services aux entreprises",
-    titreSeo: "Services B2B : propositions commerciales suivies, factures payées",
+    titreSeo: "Services B2B : propositions et factures suivies",
     descriptionSeo:
       "Pour les entreprises de services B2B : propositions relancées, prospects suivis, rendez-vous préparés, factures encaissées à temps. Firms'up s'adapte à votre cycle de vente.",
     titre: "Pour les entreprises de services qui vendent sur proposition.",
@@ -111,7 +111,7 @@ export const COMPARATIFS: PageComparatif[] = [
   {
     slug: "embaucher-une-adv",
     alternative: "Embaucher à l'administration des ventes",
-    titreSeo: "Firms'up ou embaucher une ADV : comparatif pour une PME",
+    titreSeo: "Firms'up ou embaucher une ADV : le comparatif",
     descriptionSeo:
       "Embaucher une personne à l'administration des ventes ou équiper l'équipe actuelle de Firms'up : coût, délai, disponibilité, suivi. Le comparatif pour décider.",
     titre: "Firms'up ou une embauche à l'administration des ventes ?",
@@ -131,7 +131,7 @@ export const COMPARATIFS: PageComparatif[] = [
   {
     slug: "logiciel-de-relance",
     alternative: "Un logiciel de relance",
-    titreSeo: "Firms'up ou un logiciel de relance de devis et factures",
+    titreSeo: "Firms'up ou un logiciel de relance de devis",
     descriptionSeo:
       "Logiciel de relance automatique ou équipe d'assistants spécialisés : différence de périmètre, de mise en place et de résultat. Le comparatif Firms'up.",
     titre: "Firms'up ou un logiciel de relance ?",

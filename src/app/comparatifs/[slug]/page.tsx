@@ -1,3 +1,4 @@
+import { FilAriane } from "@/components/site/FilAriane"
 import Link from "next/link"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
@@ -26,6 +27,7 @@ export default async function PageComparatif({ params }: Props) {
   const autres = COMPARATIFS.filter((x) => x.slug !== slug)
   return (
     <main>
+      <FilAriane etapes={[["Comparatifs", "/comparatifs"], [c.titreSeo, `/comparatifs/${c.slug}`]]} />
       <section className="border-b border-trait">
         <div className="mx-auto max-w-[1200px] px-5 pb-16 pt-10 md:px-8 md:pb-20 md:pt-14">
           <Link href="/comparatifs" className="inline-flex items-center gap-1.5 text-[14px] font-medium text-doux hover:text-encre">

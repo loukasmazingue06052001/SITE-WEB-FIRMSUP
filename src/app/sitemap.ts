@@ -4,7 +4,7 @@ import { POSTES } from "@/content/postes"
 import { COMPARATIFS, SECTEURS } from "@/content/seo-pages"
 
 const BASE = "https://www.firmsup.fr"
-const MAJ = new Date("2026-12-16")
+const MAJ = new Date("2026-12-18")
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const principales = ["", "/tarifs", "/assistants", "/postes", "/cockpit", "/rentabilite", "/methode", "/securite", "/integrations", "/secteurs", "/comparatifs", "/firmsup-en-bref", "/diagnostic"]

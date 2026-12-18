@@ -14,7 +14,7 @@ export type PagePoste = {
 export const PAGES_POSTES: PagePoste[] = [
   {
     slug: "adv",
-    titreSeo: "Administration des ventes : moins de saisie, plus de suivi",
+    titreSeo: "Administration des ventes : moins de saisie",
     descriptionSeo:
       "Commandes, accusés de réception, retards fournisseurs : les assistants Firms'up préparent la saisie et les relances de l'ADV. Environ 11,8 heures rendues par semaine.",
     accroche: "Moins de ressaisie, plus de temps pour vos clients.",
@@ -34,7 +34,7 @@ export const PAGES_POSTES: PagePoste[] = [
   },
   {
     slug: "commercial",
-    titreSeo: "Commerciaux : chaque devis relancé, chaque rendez-vous préparé",
+    titreSeo: "Commerciaux : devis relancés, rendez-vous préparés",
     descriptionSeo:
       "Relance des devis à 3, 7 et 14 jours, clients dormants, prospects, brief avant rendez-vous : environ 7,4 heures rendues par commercial et par semaine avec Firms'up.",
     accroche: "Vendre, plutôt que relancer et préparer.",
@@ -54,7 +54,7 @@ export const PAGES_POSTES: PagePoste[] = [
   },
   {
     slug: "chiffreur",
-    titreSeo: "Chiffreur : pré-chiffrage préparé, prix passés retrouvés",
+    titreSeo: "Chiffreur : pré-chiffrage et prix passés retrouvés",
     descriptionSeo:
       "Demandes de prix lues, fiche de pré-chiffrage, prix déjà faits pour la même référence, portails acheteurs surveillés : environ 3,7 heures rendues par semaine au chiffreur.",
     accroche: "Chiffrer, plutôt que chercher.",
@@ -73,7 +73,7 @@ export const PAGES_POSTES: PagePoste[] = [
   },
   {
     slug: "comptabilite",
-    titreSeo: "Comptabilité : relance des factures impayées, sans gêne",
+    titreSeo: "Comptabilité : relance des factures impayées",
     descriptionSeo:
       "Relance avant et après échéance, litiges suivis, acomptes rappelés, livraisons non facturées signalées : environ 2,7 heures rendues par semaine à la comptabilité.",
     accroche: "Des factures payées à l'heure, sans relance gênante.",

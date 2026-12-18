@@ -17,7 +17,7 @@ import bureau3d from "../../../public/cockpit/bureau-3d.webp"
 import menuAffaires from "../../../public/cockpit/menu-affaires.webp"
 
 export const metadata: Metadata = {
-  title: "Le cockpit : un écran pour valider le travail des assistants",
+  title: "Le cockpit : un écran pour valider et décider",
   alternates: { canonical: "/cockpit" },
   description:
     "Ma journée, Valider, Affaires, Apport de valeur : le cockpit Firms'up réunit tout ce que préparent les assistants, sur ordinateur et sur téléphone.",
