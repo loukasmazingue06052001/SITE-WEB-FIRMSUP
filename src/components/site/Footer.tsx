@@ -21,6 +21,7 @@ const COLONNES = [
       { label: "Notre méthode", href: "/methode" },
       { label: "Secteurs", href: "/secteurs" },
       { label: "Comparatifs", href: "/comparatifs" },
+      { label: "Ressources", href: "/ressources" },
       { label: "Sécurité et données", href: "/securite" },
       { label: "À propos", href: "/about" },
       { label: "Contact", href: "/contact" },
