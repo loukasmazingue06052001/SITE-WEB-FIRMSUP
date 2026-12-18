@@ -57,9 +57,9 @@
 }
 
 .dark {
-  --fond: #0D0A22;
-  --surface: #16113A;
-  --surface-2: #1E1849;
+  --fond: #060509;
+  --surface: #0E0C15;
+  --surface-2: #171422;
   --encre: #F2F0FB;
   --doux: #A9A3C8;
   --trait: rgba(242, 240, 251, 0.11);
@@ -669,3 +669,6 @@ input[type="range"].curseur { accent-color: var(--accent); height: 28px; }
 /* Sur l'accueil, les bandes pleines laissent passer un peu du fond */
 .avec-lueurs > section.bg-surface { background: color-mix(in srgb, var(--surface) 62%, transparent); }
 .avec-lueurs > section.bg-nuit { background: color-mix(in srgb, #16113A 90%, transparent); }
+/* En thème sombre, les bandes « nuit » suivent le noir du thème au lieu du bleu marine */
+.dark section.bg-nuit { background: var(--surface); }
+.dark .avec-lueurs > section.bg-nuit { background: color-mix(in srgb, var(--surface) 62%, transparent); }
