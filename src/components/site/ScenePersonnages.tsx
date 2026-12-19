@@ -15,7 +15,7 @@ import { Personnage3D } from "./Personnage3D"
 
 const N = ASSISTANTS.length
 
-// Personnages en pied déjà livrés. Les autres gardent leur portrait en attendant leur visuel.
+// Les onze personnages en pied. Un assistant ajouté sans visuel garderait son portrait.
 // x, y, l : position et largeur de la retouche « yeux fermés », en pourcentage de l'image.
 const PIED: Record<string, { x: number; y: number; l: number }> = {
   paul: { x: 39.688, y: 6.583, l: 14.688 },
@@ -23,6 +23,12 @@ const PIED: Record<string, { x: number; y: number; l: number }> = {
   hugo: { x: 38.594, y: 6.583, l: 16.25 },
   nina: { x: 40.312, y: 7.833, l: 17.969 },
   lea: { x: 40.625, y: 6.917, l: 17.969 },
+  jules: { x: 40.625, y: 6.583, l: 14.688 },
+  alex: { x: 42.656, y: 6.167, l: 14.375 },
+  victor: { x: 43.594, y: 5.167, l: 13.594 },
+  sarah: { x: 39.531, y: 7.583, l: 18.125 },
+  max: { x: 36.094, y: 6.167, l: 14.375 },
+  ines: { x: 36.406, y: 8.833, l: 16.25 },
 }
 
 const ecart = (i: number, p: number) => {
