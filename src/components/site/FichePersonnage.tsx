@@ -99,7 +99,7 @@ export function EnteteFiche({ a }: { a: Assistant }) {
 
             <div className="mt-6 flex flex-wrap gap-3">
               <Link href="/diagnostic" className="group bouton-verre bouton-verre-plein">
-                Réserver mon diagnostic
+                Recruter {a.prenom}
                 <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
               </Link>
               <Link href="/rentabilite" className="group bouton-verre">
