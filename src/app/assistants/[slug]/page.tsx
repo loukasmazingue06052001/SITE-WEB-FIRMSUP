@@ -1,15 +1,14 @@
 import { FilAriane } from "@/components/site/FilAriane"
-import Image from "next/image"
 import Link from "next/link"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
-import { ArrowLeft, ArrowRight, Check, Gauge, MessageCircle, UserCheck, Users, X, Zap } from "lucide-react"
+import { ArrowRight, Check, Gauge, MessageCircle, UserCheck, Users, X, Zap } from "lucide-react"
 import { AppelFinal } from "@/components/site/AppelFinal"
 import { CockpitEssai } from "@/components/site/CockpitEssai"
+import { AutresAssistants, EnteteFiche } from "@/components/site/FichePersonnage"
 import { Faisceaux } from "@/components/site/Faisceaux"
 import { Frise } from "@/components/site/Frise"
 import { GrilleLumiere } from "@/components/site/GrilleLumiere"
-import { TexteDecoupe } from "@/components/site/TexteDecoupe"
 import { Section } from "@/components/site/Section"
 import { ASSISTANTS, assistant } from "@/content/assistants"
 import { FICHES, SOURCES } from "@/content/fiches"
@@ -34,9 +33,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function FicheAssistant({ params }: Props) {
   const a = assistant((await params).slug)
   if (!a) notFound()
-  const i = ASSISTANTS.findIndex((x) => x.slug === a.slug)
-  const prec = ASSISTANTS[(i - 1 + ASSISTANTS.length) % ASSISTANTS.length]!
-  const suiv = ASSISTANTS[(i + 1) % ASSISTANTS.length]!
 
   const f = FICHES[a.slug]!
   const sources = SOURCES[a.slug] ?? [f.lit]
@@ -61,34 +57,27 @@ export default async function FicheAssistant({ params }: Props) {
   return (
     <main>
       <FilAriane etapes={[["Nos assistants", "/assistants"], [`${a.prenom}, ${a.poste.toLowerCase()}`, `/assistants/${a.slug}`]]} />
-      <section className="border-b border-trait">
-        <div className="mx-auto max-w-[1200px] px-5 pb-16 pt-10 md:px-8 md:pb-20">
-          <Link href="/assistants" className="inline-flex items-center gap-1.5 text-[14px] font-medium text-doux hover:text-encre">
-            <ArrowLeft className="size-4" aria-hidden="true" /> Tous les assistants
-          </Link>
-          <div className="mt-10 grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:items-center">
-            <div className="entree">
-              <div className="flex items-center gap-5">
-                <Image src={`/assistants/${a.slug}.webp`} alt={`Avatar de ${a.prenom}`} width={88} height={88} priority className="rounded-full" />
-                <div>
-                  <h1 className="text-[clamp(36px,4.6vw,52px)] font-semibold">{a.prenom}</h1>
-                  <p className="text-[17px] font-medium" style={{ color: a.couleur }}>{a.poste}</p>
-                </div>
-              </div>
-              <TexteDecoupe texte={`« ${a.phrase} »`} className="mt-8 font-titre text-[clamp(22px,2.4vw,28px)] font-medium leading-snug" />
-              <p className="mt-5 max-w-[600px] text-[18px] leading-relaxed text-doux">{a.mission}</p>
-            </div>
-            <div className="entree entree-2">
-              <CockpitEssai slug={a.slug} prenom={a.prenom} exemple={a.exemple} aValider={!!a.valide[0] && !a.valide[0].startsWith("Rien")} />
-            </div>
-          </div>
+      <section className="scene-assistants relative overflow-hidden border-b border-trait pb-14 pt-8 md:pb-16 md:pt-10" style={{ "--teinte": a.couleur } as React.CSSProperties}>
+        <span aria-hidden="true" className="scene-halo" />
+        <div className="relative">
+          <EnteteFiche a={a} />
         </div>
       </section>
 
       <Section>
         <h2 className="text-[clamp(26px,3vw,34px)] font-semibold">Sa fiche de poste</h2>
 
-        <h3 className="mt-10 text-[19px] font-semibold">Quand {a.prenom} intervient</h3>
+        <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+          <div>
+            <h3 className="text-[19px] font-semibold">Essayez : validez une proposition de {a.prenom}</h3>
+            <p className="mt-3 max-w-[480px] text-[15.5px] leading-relaxed text-doux">
+              Voici ce que {a.prenom} dépose dans le logiciel. Rien ne part chez un client sans votre accord.
+            </p>
+          </div>
+          <CockpitEssai slug={a.slug} prenom={a.prenom} exemple={a.exemple} aValider={!!a.valide[0] && !a.valide[0].startsWith("Rien")} />
+        </div>
+
+        <h3 className="mt-16 text-[19px] font-semibold">Quand {a.prenom} intervient</h3>
         <GrilleLumiere className="mt-5 flex flex-col gap-4 md:flex-row">
           {f.declencheurs.map((t) => (
             <div key={t} className="carte-lumiere flex flex-1 items-start gap-3.5 p-5">
@@ -192,25 +181,8 @@ export default async function FicheAssistant({ params }: Props) {
         </div>
       </Section>
 
-      <section className="border-t border-trait">
-        <div className="mx-auto grid max-w-[1200px] grid-cols-2 px-5 md:px-8">
-          <Link href={`/assistants/${prec.slug}`} className="group flex items-center gap-3 border-r border-trait py-8 pr-4">
-            <ArrowLeft className="size-4 text-doux transition-transform group-hover:-translate-x-0.5" aria-hidden="true" />
-            <Image src={`/assistants/${prec.slug}.webp`} alt="" width={40} height={40} className="hidden rounded-full sm:block" />
-            <span className="leading-tight">
-              <span className="block text-[13px] text-doux">Précédent</span>
-              <span className="block font-semibold">{prec.prenom}, {prec.poste.toLowerCase()}</span>
-            </span>
-          </Link>
-          <Link href={`/assistants/${suiv.slug}`} className="group flex items-center justify-end gap-3 py-8 pl-4 text-right">
-            <span className="leading-tight">
-              <span className="block text-[13px] text-doux">Suivant</span>
-              <span className="block font-semibold">{suiv.prenom}, {suiv.poste.toLowerCase()}</span>
-            </span>
-            <Image src={`/assistants/${suiv.slug}.webp`} alt="" width={40} height={40} className="hidden rounded-full sm:block" />
-            <ArrowRight className="size-4 text-doux transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-          </Link>
-        </div>
+      <section className="border-t border-trait py-12 md:py-14">
+        <AutresAssistants actuel={a.slug} />
       </section>
 
       <AppelFinal liens />
