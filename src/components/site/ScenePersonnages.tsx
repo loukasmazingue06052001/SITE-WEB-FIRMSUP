@@ -106,15 +106,7 @@ function Fiche({ a, fermer, choisir }: { a: Assistant; fermer: () => void; chois
         <div className="mt-8 grid items-end gap-8 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.5fr)] lg:gap-12">
           {/* Le personnage, à gauche */}
           <div className="relative mx-auto w-full max-w-[300px] lg:max-w-none">
-            <span aria-hidden="true" className="grand-mot pointer-events-none absolute inset-x-[-8%] top-[8%] select-none overflow-hidden" style={{ color: a.couleur }}>
-              <span className="grand-mot-piste font-titre text-[clamp(64px,10vw,140px)] font-bold uppercase leading-none tracking-tight">
-                {[0, 1].map((k) => (
-                  <span key={k} className="pr-[0.5em]">
-                    {a.prenom} · {a.poste} ·
-                  </span>
-                ))}
-              </span>
-            </span>
+            <span aria-hidden="true" className="aureole left-1/2 top-[30%] w-[118%]" />
             <motion.div layoutId={`perso-${a.slug}`} className={`relative mx-auto aspect-[640/1200] ${PIED[a.slug] ? "h-[340px] sm:h-[420px] lg:h-[540px]" : "h-[230px] sm:h-[280px] lg:h-[420px]"}`} transition={{ type: "spring", stiffness: 170, damping: 24 }}>
               {MODELES_3D[a.slug] ? (
                 <Personnage3D
@@ -336,9 +328,7 @@ export function ScenePersonnages() {
                 className="relative mx-auto h-[360px] max-w-[1400px] cursor-grab touch-pan-y select-none outline-none active:cursor-grabbing sm:h-[440px] lg:h-[520px]"
                 style={{ perspective: 1300 }}
               >
-                <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[4%] select-none text-center font-titre text-[clamp(72px,17vw,250px)] font-bold uppercase leading-none tracking-tight opacity-[0.07]" style={{ color: a.couleur }}>
-                  {a.prenom}
-                </span>
+                <span aria-hidden="true" className="aureole left-1/2 top-[40%] h-[86%]" />
                 <ul className="absolute inset-0" style={{ transformStyle: "preserve-3d" }}>
                   {ASSISTANTS.map((b, i) => {
                     const d = ecart(i, pos)

@@ -718,8 +718,14 @@ input[type="range"].curseur { accent-color: var(--accent); height: 28px; }
 @media (prefers-reduced-motion: reduce) {
   .perso-vivant .perso-corps, .perso-vivant .perso-clin { animation: none; }
 }
-/* Grand mot qui défile lentement derrière le personnage, décoratif */
-.grand-mot { opacity: 0.1; mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
-.grand-mot-piste { display: inline-flex; white-space: nowrap; animation: grand-mot 26s linear infinite; }
-@keyframes grand-mot { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .grand-mot-piste { animation: none; } }
+/* Auréole derrière le personnage : anneaux fins à sa couleur, sans texte */
+.scene-assistants .aureole {
+  position: absolute; aspect-ratio: 1; transform: translate(-50%, -50%); pointer-events: none; border-radius: 50%;
+  background:
+    radial-gradient(closest-side, color-mix(in srgb, var(--teinte) 26%, transparent), transparent 62%),
+    repeating-radial-gradient(circle at 50% 50%, transparent 0 13.4%, color-mix(in srgb, var(--teinte) 34%, transparent) 13.4% 13.7%);
+  mask-image: radial-gradient(closest-side, #000 30%, transparent 98%);
+  animation: aureole 9s ease-in-out infinite;
+}
+@keyframes aureole { 0%, 100% { opacity: 0.75; scale: 1; } 50% { opacity: 1; scale: 1.035; } }
+@media (prefers-reduced-motion: reduce) { .scene-assistants .aureole { animation: none; } }
