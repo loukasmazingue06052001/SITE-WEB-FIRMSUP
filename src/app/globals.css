@@ -718,3 +718,8 @@ input[type="range"].curseur { accent-color: var(--accent); height: 28px; }
 @media (prefers-reduced-motion: reduce) {
   .perso-vivant .perso-corps, .perso-vivant .perso-clin { animation: none; }
 }
+/* Grand mot qui défile lentement derrière le personnage, décoratif */
+.grand-mot { opacity: 0.1; mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
+.grand-mot-piste { display: inline-flex; white-space: nowrap; animation: grand-mot 26s linear infinite; }
+@keyframes grand-mot { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .grand-mot-piste { animation: none; } }
