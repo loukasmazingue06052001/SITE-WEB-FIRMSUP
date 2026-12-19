@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { Check, UserCheck, X } from "lucide-react"
 import { AppelFinal } from "@/components/site/AppelFinal"
-import { CarrouselAssistants } from "@/components/site/CarrouselAssistants"
+import { ScenePersonnages } from "@/components/site/ScenePersonnages"
 import { CarteProfil } from "@/components/site/CarteProfil"
 import { FilEtapes, NoeudFil } from "@/components/site/FilEtapes"
 import { LigneAnimee, ListeAnimee } from "@/components/site/ListeAnimee"
@@ -45,10 +45,8 @@ export default function PageAssistants() {
         </div>
       </EnTetePage>
 
-      {/* Les onze, en carrousel, comme sur l'accueil */}
-      <section className="overflow-hidden border-b border-trait pb-16 pt-14 md:pb-20 md:pt-16" aria-label="Les onze assistants">
-        <CarrouselAssistants />
-      </section>
+      {/* Les onze en pied : carrousel en profondeur, puis fiche sur la même page */}
+      <ScenePersonnages />
 
       {/* Les quatre étapes du parcours client, reliées par un fil qui se trace au défilement */}
       <Section>

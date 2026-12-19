@@ -677,3 +677,44 @@ input[type="range"].curseur { accent-color: var(--accent); height: 28px; }
    Thème sombre seulement (en clair, le texte foncé reste net sur la trame pâle). Les boutons, pastilles et encarts (tout ce qui a son propre fond) gardent leur rendu. */
 .dark #contenu { text-shadow: 0 0 2px var(--fond), 0 0 6px var(--fond), 0 0 14px var(--fond); }
 .dark #contenu :is(.bouton-verre, button, [class*="rounded"], [class*="carte-"], [class*="encart"]) { text-shadow: none; }
+
+/* Scène des assistants : personnages en pied, socle lumineux, mouvements naturels */
+.scene-assistants .scene-halo {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(60% 55% at 50% 38%, color-mix(in srgb, var(--teinte) 22%, transparent), transparent 72%);
+  transition: background 0.6s ease;
+}
+.dark .scene-assistants .scene-halo {
+  background: radial-gradient(60% 55% at 50% 38%, color-mix(in srgb, var(--teinte) 30%, transparent), transparent 72%);
+}
+.scene-assistants .socle {
+  background: radial-gradient(50% 50% at 50% 50%, color-mix(in srgb, var(--teinte) 70%, transparent), color-mix(in srgb, var(--teinte) 18%, transparent) 55%, transparent 72%);
+  filter: blur(6px);
+}
+/* Le poste garde la couleur de l'assistant, éclaircie en sombre et foncée en clair pour rester lisible */
+.scene-assistants .texte-teinte { color: color-mix(in srgb, var(--teinte) 72%, #000); }
+.dark .scene-assistants .texte-teinte { color: color-mix(in srgb, var(--teinte) 62%, #fff); }
+.perso { position: relative; display: block; }
+.perso-corps { position: relative; display: block; width: 100%; height: 100%; transform-origin: 50% 100%; }
+.perso-clin { position: absolute; height: auto; opacity: 0; pointer-events: none; }
+.perso-vivant .perso-corps { animation: perso-souffle 4.6s ease-in-out infinite, perso-geste 11s ease-in-out infinite; animation-composition: add; }
+.perso-vivant .perso-clin { animation: perso-clin 5.2s linear infinite; }
+@keyframes perso-souffle {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.006, 1.014); }
+}
+/* Petit balancement, puis une inclinaison de la tête et du buste, comme quelqu'un qui réfléchit */
+@keyframes perso-geste {
+  0%, 38%, 100% { transform: rotate(0deg) translateX(0); }
+  46% { transform: rotate(-1.3deg) translateX(-0.6%); }
+  58% { transform: rotate(-1.1deg) translateX(-0.5%); }
+  70% { transform: rotate(0.9deg) translateX(0.4%); }
+  82% { transform: rotate(0deg) translateX(0); }
+}
+@keyframes perso-clin {
+  0%, 46%, 49.5%, 86%, 89%, 91%, 93.5%, 100% { opacity: 0; }
+  47%, 48.6%, 87%, 88.2%, 91.6%, 92.8% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .perso-vivant .perso-corps, .perso-vivant .perso-clin { animation: none; }
+}
