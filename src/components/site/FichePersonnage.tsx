@@ -10,14 +10,17 @@ import { Personnage3D } from "./Personnage3D"
 // En-tête de la fiche d'un assistant : le personnage à gauche, sa carte de poste en tableau de bord à droite.
 // Une seule fiche par assistant, à l'adresse /assistants/<prénom>.
 
-function Tuile({ icone, valeur, libelle, teinte }: { icone: React.ReactNode; valeur: string; libelle: string; teinte?: string }) {
+// Quatre encarts strictement identiques : pastille, valeur, libellé sur une seule ligne
+function Tuile({ icone, valeur, libelle, teinte }: { icone: React.ReactNode; valeur: string; libelle: string; teinte: string }) {
   return (
-    <div className="rounded-[18px] border border-trait bg-fond px-4 py-4">
-      <div className="flex items-center gap-2 text-[13px] font-medium text-doux">
-        <span style={teinte ? { color: teinte } : undefined}>{icone}</span>
-        {libelle}
+    <div className="flex min-h-[132px] flex-col justify-between rounded-[18px] border border-trait bg-fond p-4 sm:p-5">
+      <span className="grid size-9 place-items-center rounded-[11px]" style={{ color: teinte, background: `color-mix(in srgb, ${teinte} 15%, transparent)` }}>
+        {icone}
+      </span>
+      <div>
+        <p className="chiffres font-titre text-[26px] font-semibold leading-none">{valeur}</p>
+        <p className="mt-2 whitespace-nowrap text-[13px] font-medium leading-none text-doux">{libelle}</p>
       </div>
-      <p className="chiffres mt-2 font-titre text-[28px] font-semibold leading-none">{valeur}</p>
     </div>
   )
 }
@@ -51,7 +54,7 @@ export function EnteteFiche({ a }: { a: Assistant }) {
 
           {/* Sa carte de poste, en tableau de bord */}
           <div
-            className="entree entree-2 ombre rounded-[28px] border border-trait bg-surface p-5 md:p-8"
+            className="entree entree-2 encart-lumiere rounded-[28px] bg-surface p-5 shadow-[inset_0_0_0_1px_var(--trait)] md:p-8"
           >
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <h1 className="font-titre text-[clamp(32px,4vw,46px)] font-semibold leading-none">{a.prenom}</h1>
@@ -64,14 +67,14 @@ export function EnteteFiche({ a }: { a: Assistant }) {
               <span className="font-semibold text-encre">Sa mission.</span> {a.mission}
             </p>
 
-            <div className="mt-6 grid grid-cols-2 gap-3 xl:grid-cols-4">
-              <Tuile icone={<Check className="size-4" aria-hidden="true" />} teinte="var(--succes)" valeur={String(a.autonome.length)} libelle="Tâches menées seul" />
-              <Tuile icone={<UserCheck className="size-4" aria-hidden="true" />} teinte="var(--accent)" valeur={String(a.valide.length)} libelle="Soumises à validation" />
+            <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
+              <Tuile icone={<Check className="size-4" aria-hidden="true" />} teinte="var(--succes)" valeur={String(a.autonome.length)} libelle="En autonomie" />
+              <Tuile icone={<UserCheck className="size-4" aria-hidden="true" />} teinte="var(--accent)" valeur={String(a.valide.length)} libelle="À valider" />
               <Tuile icone={<X className="size-4" aria-hidden="true" />} teinte="#D63B3B" valeur={String(a.jamais.length)} libelle={a.jamais.length > 1 ? "Limites fixes" : "Limite fixe"} />
-              <Tuile icone={<Gauge className="size-4" aria-hidden="true" />} teinte={a.couleur} valeur={a.gain === "argent" ? "Du chiffre" : "Du temps"} libelle="Il vous rend" />
+              <Tuile icone={<Gauge className="size-4" aria-hidden="true" />} teinte={a.couleur} valeur={a.gain === "argent" ? "Chiffre" : "Temps"} libelle="Vous rend" />
             </div>
 
-            <div className="mt-5 rounded-[18px] border border-trait bg-fond px-4 py-4">
+            <div className="mt-3 rounded-[18px] border border-trait bg-fond p-4 sm:mt-4 sm:p-5">
               <p className="text-[13px] font-medium text-doux">Mesuré dans l&apos;onglet Apport de valeur</p>
               <p className="mt-1 text-[15.5px] leading-relaxed">{a.mesure}</p>
             </div>
