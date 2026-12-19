@@ -5,7 +5,9 @@ import Link from "next/link"
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
 import { ArrowLeft, ArrowRight, Check, ChevronLeft, ChevronRight, Gauge, UserCheck, X } from "lucide-react"
 import { ASSISTANTS, type Assistant } from "@/content/assistants"
+import { MODELES_3D } from "@/content/modeles3d"
 import { POSTES, formatHeures } from "@/content/postes"
+import { Personnage3D } from "./Personnage3D"
 
 // Scène des onze assistants : carrousel en profondeur, puis fiche sur la même page.
 // Construction originale, mise en scène inspirée de « Depth Carousel » (React Bits) : pas de 3D en direct,
@@ -108,7 +110,16 @@ function Fiche({ a, fermer, choisir }: { a: Assistant; fermer: () => void; chois
               {a.prenom}
             </span>
             <motion.div layoutId={`perso-${a.slug}`} className={`relative mx-auto aspect-[640/1200] ${PIED[a.slug] ? "h-[340px] sm:h-[420px] lg:h-[540px]" : "h-[230px] sm:h-[280px] lg:h-[420px]"}`} transition={{ type: "spring", stiffness: 170, damping: 24 }}>
-              <Personnage a={a} vivant className="size-full" />
+              {MODELES_3D[a.slug] ? (
+                <Personnage3D
+                  src={MODELES_3D[a.slug]!}
+                  libelle={`${a.prenom} en 3D, à faire tourner en glissant`}
+                  repli={<Personnage a={a} vivant className="size-full" />}
+                  className="absolute inset-y-0 left-1/2 w-[150%] -translate-x-1/2"
+                />
+              ) : (
+                <Personnage a={a} vivant className="size-full" />
+              )}
             </motion.div>
             <span aria-hidden="true" className="socle mx-auto -mt-5 block h-9 w-[78%]" style={{ "--teinte": a.couleur } as React.CSSProperties} />
           </div>
