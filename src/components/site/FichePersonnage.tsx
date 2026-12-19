@@ -1,5 +1,6 @@
 "use client"
 
+import { useEffect } from "react"
 import Link from "next/link"
 import { ArrowLeft, ArrowRight, Check, Gauge, UserCheck, X } from "lucide-react"
 import { ASSISTANTS, type Assistant } from "@/content/assistants"
@@ -26,10 +27,27 @@ function Tuile({ icone, valeur, libelle, teinte }: { icone: React.ReactNode; val
 }
 
 export function EnteteFiche({ a }: { a: Assistant }) {
+  // Retenu pour que le carrousel se rouvre sur cet assistant
+  useEffect(() => {
+    try {
+      sessionStorage.setItem("assistant-vu", a.slug)
+    } catch {}
+  }, [a.slug])
   return (
     <div>
       <div className="mx-auto max-w-[1200px] px-5 md:px-8">
-        <Link href="/assistants" className="inline-flex items-center gap-2 rounded-full border border-trait bg-surface px-4 py-2 text-[14px] font-semibold transition-colors hover:bg-surface-2">
+        <Link
+          href="/assistants#equipe"
+          onClick={(e) => {
+            // Venu du carrousel : on revient en arrière, sans empiler une page de plus dans l'historique
+            try {
+              if (sessionStorage.getItem("venu-de-equipe") === "1" && window.history.length > 1) {
+                e.preventDefault()
+                window.history.back()
+              }
+            } catch {}
+          }}
+          className="inline-flex items-center gap-2 rounded-full border border-trait bg-surface px-4 py-2 text-[14px] font-semibold transition-colors hover:bg-surface-2">
           <ArrowLeft className="size-4" aria-hidden="true" /> Toute l&apos;équipe
         </Link>
 
@@ -107,6 +125,7 @@ export function AutresAssistants({ actuel }: { actuel: string }) {
               <li key={b.slug}>
                 <Link
                   href={`/assistants/${b.slug}`}
+                  replace
                   aria-current={b.slug === a.slug ? "page" : undefined}
                   className="group flex w-[76px] flex-col items-center gap-1.5 text-[13px] font-medium"
                 >

@@ -33,12 +33,39 @@ export function ScenePersonnages() {
   const teinte = a.couleur
   const router = useRouter()
 
+  // Écart entre deux personnages, d'après la largeur réelle de la scène. Une mesure nulle (page encore
+  // masquée au retour d'une fiche) est ignorée, sinon les personnages se resserrent.
   useEffect(() => {
     const el = scene.current
     if (!el) return
-    const ro = new ResizeObserver((es) => setPas(Math.max(112, Math.min(230, (es[0]?.contentRect.width ?? 1100) / 5.4))))
+    const mesurer = () => {
+      const l = el.getBoundingClientRect().width
+      if (l > 200) setPas(Math.max(112, Math.min(230, l / 5.4)))
+    }
+    mesurer()
+    const image = requestAnimationFrame(mesurer)
+    const ro = new ResizeObserver(mesurer)
     ro.observe(el)
-    return () => ro.disconnect()
+    window.addEventListener("resize", mesurer)
+    window.addEventListener("pageshow", mesurer)
+    return () => {
+      cancelAnimationFrame(image)
+      ro.disconnect()
+      window.removeEventListener("resize", mesurer)
+      window.removeEventListener("pageshow", mesurer)
+    }
+  }, [])
+
+  // Au retour d'une fiche, l'assistant que l'on vient de consulter est au centre
+  useEffect(() => {
+    const image = requestAnimationFrame(() => {
+      try {
+        sessionStorage.removeItem("venu-de-equipe")
+        const i = ASSISTANTS.findIndex((x) => x.slug === sessionStorage.getItem("assistant-vu"))
+        if (i >= 0) setPos(i)
+      } catch {}
+    })
+    return () => cancelAnimationFrame(image)
   }, [])
 
   // Anciennes adresses /assistants#lea : elles mènent à la fiche de Léa
@@ -48,12 +75,22 @@ export function ScenePersonnages() {
   }, [router])
 
   // La fiche de chaque assistant a sa propre adresse : on y va au clic sur le personnage du centre
-  const choisir = useCallback((slug: string) => router.push(`/assistants/${slug}`), [router])
+  const choisir = useCallback(
+    (slug: string) => {
+      try {
+        // La fiche saura que « Toute l'équipe » doit simplement revenir en arrière
+        sessionStorage.setItem("venu-de-equipe", "1")
+      } catch {}
+      router.push(`/assistants/${slug}`)
+    },
+    [router],
+  )
 
   const aller = (d: number) => setPos((p) => (((p + d) % N) + N) % N)
 
   return (
     <section
+      id="equipe"
       aria-label="Les onze assistants"
       className="scene-assistants relative scroll-mt-20 overflow-hidden border-b border-trait pb-16 pt-10 md:pb-20 md:pt-14"
       style={{ "--teinte": teinte } as React.CSSProperties}
