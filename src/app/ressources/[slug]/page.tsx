@@ -42,7 +42,9 @@ function Contenu({ b }: { b: Bloc }) {
       <ol className="mt-7 space-y-4">
         {b.items.map((e, i) => (
           <li key={e.titre} className="rounded-2xl border border-trait bg-surface p-6">
-            <p className="chiffres font-titre text-[14px] font-semibold text-accent">Relance {i + 1}</p>
+            <p className="chiffres font-titre text-[14px] font-semibold text-accent">
+              {b.libelle ?? "Relance"} {i + 1}
+            </p>
             <h3 className="mt-1.5 text-[19px] font-semibold leading-snug">{e.titre}</h3>
             <p className="mt-2.5 text-[16px] leading-relaxed text-doux">{e.texte}</p>
           </li>
@@ -116,11 +118,13 @@ export default async function PageArticle({ params }: Props) {
           </section>
         ))}
 
-        <Link href="/assistants/lea" className="group mt-12 flex items-center gap-4 rounded-2xl border border-trait bg-surface p-5 transition-colors hover:border-accent">
-          <Image src="/assistants/lea.webp" alt="Avatar de Léa" width={56} height={56} className="rounded-full" />
+        <Link href={`/assistants/${a.assistant.slug}`} className="group mt-12 flex items-center gap-4 rounded-2xl border border-trait bg-surface p-5 transition-colors hover:border-accent">
+          <Image src={`/assistants/${a.assistant.slug}.webp`} alt={`Avatar de ${a.assistant.prenom}`} width={56} height={56} className="rounded-full" />
           <span className="flex-1">
-            <span className="block text-[16px] font-semibold">Léa, relance des devis</span>
-            <span className="mt-0.5 block text-[14.5px] text-doux">Sa fiche de poste : ce qu&apos;elle prépare, ce que vous validez, ce qu&apos;elle ne fait jamais.</span>
+            <span className="block text-[16px] font-semibold">
+              {a.assistant.prenom}, {a.assistant.poste}
+            </span>
+            <span className="mt-0.5 block text-[14.5px] text-doux">Sa fiche de poste : ce qui est préparé, ce que vous validez, ce qui n&apos;est jamais envoyé sans vous.</span>
           </span>
           <ArrowRight className="size-4 shrink-0 text-doux transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
         </Link>
@@ -136,6 +140,21 @@ export default async function PageArticle({ params }: Props) {
             ))}
           </dl>
         </section>
+
+        {a.sources && a.sources.length > 0 && (
+          <section className="mt-12">
+            <h2 className="text-[17px] font-semibold">Sources</h2>
+            <ul className="mt-3 space-y-2 text-[14.5px] leading-relaxed text-doux">
+              {a.sources.map((x) => (
+                <li key={x.url}>
+                  <a href={x.url} target="_blank" rel="noopener noreferrer" className="underline decoration-trait underline-offset-4 hover:text-encre">
+                    {x.nom}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </article>
       <AppelFinal liens />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
