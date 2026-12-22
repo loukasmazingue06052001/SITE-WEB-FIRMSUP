@@ -25,6 +25,126 @@ export type Article = {
 
 export const ARTICLES: Article[] = [
   {
+    slug: "reconquerir-clients-dormants",
+    assistant: { slug: "max", prenom: "Max", poste: "clients dormants" },
+    titre: "Reconquérir les clients qui ne commandent plus",
+    titreSeo: "Client qui ne commande plus : le repérer et le reconquérir",
+    descriptionSeo:
+      "Repérer les clients dormants à partir de leur propre rythme d'achat, écarter ceux qu'il ne faut pas contacter, comprendre pourquoi ils sont partis et leur écrire un message qui obtient une réponse.",
+    resume:
+      "Dans une PME qui vend sur devis, un client régulier qui cesse de commander ne prévient pas. Personne ne s'en aperçoit avant le bilan annuel. Voici comment repérer ces clients chaque semaine dans votre logiciel de gestion, et comment reprendre contact sans passer pour un vendeur insistant.",
+    date: "2026-12-22",
+    lecture: "6 min de lecture",
+    auteur: "Loukas Mazingue",
+    enBref: [
+      "Un client est dormant par rapport à son propre rythme d'achat, pas après une durée fixe identique pour tous.",
+      "Avant tout contact, écartez les clients en retard de paiement, en litige ou qui ont demandé à ne plus être sollicités.",
+      "Cherchez la raison du silence avant d'écrire. Elle décide du message.",
+      "Un message court, écrit par la personne qui connaît le client, avec une seule question. Puis un appel une semaine plus tard.",
+    ],
+    sections: [
+      {
+        titre: "Pourquoi personne ne voit partir ces clients",
+        blocs: [
+          { type: "p", texte: "Un client qui part avec fracas, après une réclamation, se remarque. Un client qui cesse simplement de commander ne fait aucun bruit. Il ne demande plus de devis, ne répond plus aux e-mails généraux, et son absence n'apparaît dans aucun tableau de bord au quotidien." },
+          { type: "p", texte: "Les commerciaux, eux, sont occupés par les demandes qui arrivent. Ils traitent ce qui est devant eux. Personne n'a pour mission de regarder ce qui n'arrive plus. Le constat tombe à la clôture de l'exercice, quand le chiffre d'affaires d'un client a fondu, souvent parce qu'il est parti chez un concurrent qui l'a sollicité au bon moment." },
+          {
+            type: "cas",
+            entreprise: "Un fabricant de mobilier technique de 35 salariés",
+            avant: "Un client hospitalier commandait chaque mois depuis quatre ans. Après le départ à la retraite de son acheteur, plus aucune commande. Le chargé d'affaires s'en rend compte neuf mois plus tard, en préparant le bilan.",
+            apres: "La nouvelle acheteuse ne connaissait pas l'entreprise et avait consulté trois autres fournisseurs. Un appel dans le premier mois de silence aurait suffi à se présenter à elle avant ses concurrents.",
+          },
+        ],
+      },
+      {
+        titre: "Repérer un client dormant à partir de son propre rythme",
+        blocs: [
+          { type: "p", texte: "Une règle unique, comme « sans commande depuis douze mois », ne fonctionne pas. Un client qui commandait chaque mois et ne commande plus depuis trois mois est déjà en train de partir. Un client qui commande une fois par an n'est pas dormant au bout de dix mois." },
+          { type: "p", texte: "La règle la plus simple consiste à comparer le délai depuis la dernière commande au délai habituel entre deux commandes de ce client. Quand le silence dépasse le double de son rythme habituel, le client mérite un contact." },
+          {
+            type: "etapes",
+            libelle: "Étape",
+            items: [
+              { titre: "Exporter les ventes par client", texte: "Depuis votre logiciel de gestion, exportez les factures des trois dernières années : client, date et montant. Un tableur suffit pour la suite." },
+              { titre: "Calculer le rythme de chaque client", texte: "Pour chaque client, notez la date de la dernière commande, le nombre de commandes sur la période et le délai moyen entre deux commandes. Ne gardez que les clients qui ont commandé au moins trois fois : en dessous, il n'y a pas de rythme à comparer." },
+              { titre: "Repérer les silences anormaux", texte: "Marquez chaque client dont le délai depuis la dernière commande dépasse le double de son délai moyen. Classez-les par chiffre d'affaires annuel passé. Les dix premiers de la liste sont ceux à traiter cette semaine." },
+            ],
+          },
+          { type: "p", texte: "Regardez aussi les clients qui ralentissent sans s'arrêter : des commandes plus espacées ou plus petites qu'avant. C'est souvent le signe qu'un concurrent a obtenu une partie des achats." },
+        ],
+      },
+      {
+        titre: "Les clients à ne pas contacter",
+        blocs: [
+          { type: "p", texte: "Une reprise de contact maladroite fait plus de tort que le silence. Avant d'écrire, retirez de la liste :" },
+          {
+            type: "liste",
+            items: [
+              "les clients qui ont une facture en retard de paiement : la relance de la facture passe d'abord, par la personne qui en a la charge ;",
+              "les clients en litige ou dont la dernière réclamation n'a pas été soldée ;",
+              "les clients qui ont demandé à ne plus être sollicités ;",
+              "les entreprises fermées ou rachetées, à vérifier sur l'Annuaire des entreprises de l'État avant tout envoi.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: "Chercher la raison avant d'écrire",
+        blocs: [
+          { type: "p", texte: "Le silence d'un client a presque toujours une cause que vous pouvez retrouver en dix minutes : un devis perdu sur le prix, un retard de livraison, une réclamation, un interlocuteur qui a changé de poste ou quitté l'entreprise, un projet terminé. Relisez les derniers échanges, les notes du commercial et le dernier devis non signé." },
+          { type: "p", texte: "Cette raison compte. Une étude publiée en 2015 dans le Journal of Marketing, sur les clients d'un opérateur de télécommunications américain, montre que les clients partis à cause d'un service insatisfaisant étaient plus rentables une fois reconquis que ceux partis pour le prix, et que les clients qui recommandaient l'entreprise acceptaient plus facilement de revenir. Le contexte est différent d'une PME industrielle, mais la leçon tient : un client déçu ne se reconquiert pas comme un client parti pour quelques euros." },
+          {
+            type: "liste",
+            items: [
+              "Problème de service ou de délai : reconnaissez-le, expliquez ce qui a changé depuis.",
+              "Prix : ne proposez pas de remise d'emblée. Demandez si le besoin existe toujours et sur quels critères le choix se fait aujourd'hui.",
+              "Nouvel interlocuteur : présentez-vous, rappelez ce que vous faisiez pour son entreprise, proposez un rendez-vous court.",
+              "Raison inconnue : posez la question simplement.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: "Le message de reprise de contact",
+        blocs: [
+          { type: "p", texte: "Le message part de la personne qui connaissait le client, pas d'une adresse générique. Il est court, cite un fait précis et pose une seule question. Il ne contient ni catalogue, ni offre promotionnelle, ni pièce jointe." },
+          {
+            type: "cas",
+            entreprise: "Modèle de message de reprise de contact",
+            avant: "« Bonjour Madame Leroy, nous avons fabriqué pour vous les supports inox de la ligne 3 en 2025, et je n'ai plus eu de demande de votre part depuis le printemps. Avez-vous toujours ce type de besoin, ou vos projets ont-ils changé ? Je reste à votre disposition. Thomas Martin, chargé d'affaires. »",
+            apres: "Sans réponse une semaine plus tard, Thomas appelle. Il note la réponse, même négative, et la date à laquelle reprendre contact si le besoin revient plus tard.",
+          },
+        ],
+      },
+      {
+        titre: "Ce que vous pouvez mettre en place dès cette semaine",
+        blocs: [
+          {
+            type: "liste",
+            items: [
+              "Faites l'export des ventes et la liste des clients dont le silence dépasse le double de leur rythme habituel.",
+              "Retirez les clients en retard de paiement, en litige ou qui ont demandé à ne plus être sollicités.",
+              "Confiez à chaque commercial les clients qu'il connaît, cinq par semaine au maximum, avec la raison probable du silence.",
+              "Réservez 30 minutes fixes chaque semaine aux messages, et notez chaque réponse dans la fiche du client.",
+              "Refaites la liste chaque mois : un client qui ralentit aujourd'hui est le client dormant de l'an prochain.",
+            ],
+          },
+          { type: "p", texte: "C'est ce travail que Max, notre assistant des clients dormants, fait chaque jour. Il repère les clients qui ont cessé de commander ou ralentissent, écarte ceux qu'il ne faut pas contacter et prépare un message de reprise de contact dans le ton de votre entreprise. Votre commercial valide chaque message avant son envoi." },
+        ],
+      },
+    ],
+    questions: [
+      { q: "À partir de quand un client est-il considéré comme dormant ?", r: "Quand le délai depuis sa dernière commande dépasse le double de son délai habituel entre deux commandes. Une durée fixe identique pour tous les clients ne tient pas compte de leur rythme d'achat." },
+      { q: "Comment relancer un client qui ne commande plus ?", r: "Par un message court, envoyé par la personne qui le connaissait, qui cite un fait précis et pose une seule question sur son besoin actuel. Sans réponse, un appel une semaine plus tard." },
+      { q: "Faut-il proposer une remise pour faire revenir un client ?", r: "Pas d'emblée. Cherchez d'abord la raison de son silence. Une remise ne règle pas un problème de délai ou un changement d'interlocuteur." },
+      { q: "Quels clients ne faut-il pas recontacter ?", r: "Les clients en retard de paiement, en litige, qui ont demandé à ne plus être sollicités, ou dont l'entreprise a fermé." },
+    ],
+    sources: [
+      { nom: "Kumar, Bhagwat et Zhang, « Regaining \"Lost\" Customers: The Predictive Power of First-Lifetime Behavior, the Reason for Defection, and the Nature of the Win-Back Offer », Journal of Marketing, 2015", url: "https://www.eurekalert.org/news-releases/744825" },
+      { nom: "Annuaire des entreprises, service public de l'État", url: "https://annuaire-entreprises.data.gouv.fr" },
+    ],
+  },
+  {
     slug: "relancer-facture-impayee",
     assistant: { slug: "victor", prenom: "Victor", poste: "relance des factures" },
     titre: "Relancer une facture impayée sans abîmer la relation client",
