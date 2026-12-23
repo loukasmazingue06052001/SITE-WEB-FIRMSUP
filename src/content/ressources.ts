@@ -25,6 +25,103 @@ export type Article = {
 
 export const ARTICLES: Article[] = [
   {
+    slug: "repondre-demande-de-devis",
+    assistant: { slug: "hugo", prenom: "Hugo", poste: "accueil des demandes" },
+    titre: "Demande de devis : répondre dans l'heure, même sans le prix",
+    titreSeo: "Demande de devis : en combien de temps répondre ?",
+    descriptionSeo:
+      "Une demande de devis se refroidit en quelques heures. Accusé de réception dans l'heure, un responsable nommé, trois questions et une date de remise du devis : la méthode pour ne plus perdre de demandes.",
+    resume:
+      "Le délai qui compte n'est pas celui du devis, c'est celui de la première réponse. Une demande reçue le vendredi soir et vue le mardi est souvent déjà partie chez un concurrent. Voici comment répondre dans l'heure sans avoir encore chiffré quoi que ce soit.",
+    date: "2026-12-23",
+    lecture: "5 min de lecture",
+    auteur: "Loukas Mazingue",
+    enBref: [
+      "Répondez dans l'heure, même si le devis demandera plusieurs jours. La première réponse n'a pas besoin du prix.",
+      "Chaque demande a un responsable nommé le jour même. Une demande que tout le monde voit n'est traitée par personne.",
+      "La première réponse pose trois questions et annonce une date de remise du devis. Puis cette date est tenue.",
+      "Toutes les demandes arrivent au même endroit, et quelqu'un le regarde deux fois par jour.",
+    ],
+    sections: [
+      {
+        titre: "Le délai qui compte est celui de la première réponse",
+        blocs: [
+          { type: "p", texte: "Un acheteur qui cherche un fournisseur envoie rarement une seule demande. Il en envoie plusieurs, et il avance avec ceux qui répondent en premier. Le fournisseur qui revient trois jours plus tard, même avec un meilleur prix, arrive quand l'acheteur a déjà échangé avec deux concurrents." },
+          { type: "p", texte: "Les données publiées sur le sujet sont américaines, mais elles sont nettes. Dans une étude publiée par la Harvard Business Review en 2011, les auteurs ont envoyé une demande par le formulaire du site de 2 241 entreprises. 37 % ont répondu dans l'heure, 24 % après plus de 24 heures, et 23 % n'ont jamais répondu. Sur 1,25 million de demandes analysées dans 42 entreprises, celles contactées dans l'heure avaient environ sept fois plus de chances d'aboutir à un échange avec un décideur que celles contactées une heure plus tard." },
+          { type: "p", texte: "Dans une PME qui vend sur devis, la cause est presque toujours la même. Les demandes arrivent par le formulaire du site, l'adresse générale, le téléphone ou directement chez un commercial. Elles se mélangent aux autres e-mails, et personne n'est chargé de les voir arriver." },
+          {
+            type: "cas",
+            entreprise: "Un atelier de découpe laser de 25 salariés",
+            avant: "Une demande arrive par le formulaire du site un vendredi à 17 h : 200 pièces en acier, plan joint. Elle tombe dans l'adresse générale, lue le lundi par l'assistante, qui la transfère au commercial en déplacement. Il répond le mercredi.",
+            apres: "Le prospect avait reçu un premier appel d'un concurrent le lundi matin, avec une question sur la tolérance et une date de devis. Il a confié le travail à ce concurrent sans attendre le chiffrage des autres.",
+          },
+        ],
+      },
+      {
+        titre: "Répondre sans avoir le prix",
+        blocs: [
+          { type: "p", texte: "Le frein le plus courant est de penser qu'il faut répondre avec un devis. C'est faux. Le chiffrage peut prendre plusieurs jours. La première réponse, elle, doit seulement montrer que la demande est prise en charge, par qui, et quand le devis arrivera." },
+          {
+            type: "etapes",
+            libelle: "Étape",
+            items: [
+              { titre: "Dans l'heure : accuser réception", texte: "Un message court et personnel, signé par la personne qui suivra le dossier. Il confirme la réception, reprend l'objet de la demande en une ligne et annonce un appel ou une date de devis." },
+              { titre: "Le jour même : nommer un responsable", texte: "Une seule personne suit la demande jusqu'au devis. Son nom est dans l'accusé de réception. Le prospect sait qui appeler, et vous savez à qui demander où en est le dossier." },
+              { titre: "Sous 24 heures : poser les trois questions", texte: "Pour quand avez-vous besoin de la réponse et de la livraison ? Quelles quantités, et est-ce une commande ponctuelle ou régulière ? Qui décide, et sur quels critères ? Ces réponses servent au chiffrage et vous disent quelle demande traiter en premier." },
+              { titre: "À la date annoncée : envoyer le devis", texte: "La date promise est tenue. Si le chiffrage prend plus de temps que prévu, prévenez avant la date, pas après. Un retard annoncé reste une marque de sérieux, un silence non." },
+            ],
+          },
+          {
+            type: "cas",
+            entreprise: "Modèle d'accusé de réception",
+            avant: "« Bonjour Monsieur Durand, nous avons bien reçu votre demande pour 200 pièces en acier selon votre plan. Je suis Sophie Lambert, chargée d'affaires, et je suivrai votre dossier. Je vous appelle demain matin pour préciser vos délais et vos quantités, et vous recevrez notre devis au plus tard jeudi. »",
+            apres: "Trois lignes, un nom, une date. Le prospect sait que sa demande est entre de bonnes mains, et il a moins de raisons d'en relancer d'autres.",
+          },
+        ],
+      },
+      {
+        titre: "Ne plus perdre de demandes",
+        blocs: [
+          { type: "p", texte: "La plupart des demandes perdues ne sont pas refusées. Elles sont oubliées : restées dans une boîte de réception, transférées à quelqu'un en congés, notées sur un papier après un appel. Quelques règles simples règlent l'essentiel." },
+          {
+            type: "liste",
+            items: [
+              "Une seule adresse pour toutes les demandes, y compris le formulaire du site. Les commerciaux y transfèrent celles qu'ils reçoivent en direct.",
+              "Une personne la regarde à heures fixes, au moins le matin et en début d'après-midi, et une remplaçante est désignée pour les absences.",
+              "Une liste des demandes ouvertes, avec la date d'arrivée, le responsable et la date de devis annoncée. Une demande en sort seulement quand le devis est envoyé ou la demande refusée.",
+              "Les demandes reçues par téléphone sont saisies dans la même liste, le jour même.",
+              "Une demande que vous ne traiterez pas reçoit quand même une réponse polie. Le prospect s'en souviendra pour la suivante.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: "Ce que vous pouvez faire dès demain",
+        blocs: [
+          {
+            type: "liste",
+            items: [
+              "Envoyez une demande de devis à votre propre entreprise par le formulaire du site, un soir, et mesurez le délai de réponse.",
+              "Rédigez l'accusé de réception type et donnez-le à chaque personne qui reçoit des demandes.",
+              "Désignez la personne qui surveille l'adresse des demandes, et sa remplaçante.",
+              "Ouvrez la liste des demandes en cours et reprenez celles des deux dernières semaines restées sans réponse.",
+            ],
+          },
+          { type: "p", texte: "C'est ce travail qu'Hugo, notre assistant d'accueil des demandes, fait en continu. Il repère chaque nouvelle demande, l'évalue selon votre barème, la confie au bon commercial le jour même et envoie l'accusé de réception. Il ne promet jamais un prix, un délai ou une faisabilité : cela reste le rôle de votre équipe." },
+        ],
+      },
+    ],
+    questions: [
+      { q: "En combien de temps faut-il répondre à une demande de devis ?", r: "Dans l'heure pour la première réponse, qui accuse réception et nomme le responsable du dossier. Le devis lui-même peut prendre plusieurs jours, à condition d'annoncer une date et de la tenir." },
+      { q: "Que mettre dans la première réponse à une demande de devis ?", r: "La confirmation de réception, l'objet de la demande en une ligne, le nom de la personne qui suit le dossier et la date à laquelle le devis sera envoyé." },
+      { q: "Quelles questions poser avant de chiffrer un devis ?", r: "Le délai souhaité, les quantités et leur régularité, et la personne qui décide avec ses critères de choix." },
+      { q: "Comment éviter de perdre des demandes de devis ?", r: "En les regroupant toutes à une seule adresse, surveillée à heures fixes par une personne désignée, et en tenant une liste des demandes ouvertes jusqu'à l'envoi du devis." },
+    ],
+    sources: [
+      { nom: "Oldroyd, McElheran et Elkington, « The Short Life of Online Sales Leads », Harvard Business Review, 2011 (données américaines)", url: "https://scholarsarchive.byu.edu/facpub/9711" },
+    ],
+  },
+  {
     slug: "reconquerir-clients-dormants",
     assistant: { slug: "max", prenom: "Max", poste: "clients dormants" },
     titre: "Reconquérir les clients qui ne commandent plus",

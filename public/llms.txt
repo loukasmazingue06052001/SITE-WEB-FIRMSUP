@@ -38,6 +38,6 @@
 - [Intégrations](https://www.firmsup.fr/integrations)
 - [Secteurs](https://www.firmsup.fr/secteurs)
 - [Comparatifs](https://www.firmsup.fr/comparatifs)
-- [Ressources](https://www.firmsup.fr/ressources) : méthodes, dont [Relancer ses devis : quand, comment, quand arrêter](https://www.firmsup.fr/ressources/relancer-ses-devis), [Relancer une facture impayée sans froisser le client](https://www.firmsup.fr/ressources/relancer-facture-impayee) et [Client qui ne commande plus : le repérer et le reconquérir](https://www.firmsup.fr/ressources/reconquerir-clients-dormants)
+- [Ressources](https://www.firmsup.fr/ressources) : méthodes, dont [Relancer ses devis : quand, comment, quand arrêter](https://www.firmsup.fr/ressources/relancer-ses-devis), [Relancer une facture impayée sans froisser le client](https://www.firmsup.fr/ressources/relancer-facture-impayee), [Client qui ne commande plus : le repérer et le reconquérir](https://www.firmsup.fr/ressources/reconquerir-clients-dormants) et [Demande de devis : en combien de temps répondre ?](https://www.firmsup.fr/ressources/repondre-demande-de-devis)
 - [Firms'up en bref](https://www.firmsup.fr/firmsup-en-bref)
 - [À propos](https://www.firmsup.fr/about)
