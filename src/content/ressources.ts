@@ -25,6 +25,101 @@ export type Article = {
 
 export const ARTICLES: Article[] = [
   {
+    slug: "preparer-rendez-vous-client",
+    assistant: { slug: "jules", prenom: "Jules", poste: "brief avant rendez-vous" },
+    titre: "Préparer un rendez-vous client : la fiche d'une page à remplir la veille",
+    titreSeo: "Préparer un rendez-vous client : la fiche à remplir la veille",
+    descriptionSeo:
+      "Devis ouverts, factures en retard, réclamations, dernières commandes, objectif du rendez-vous : la fiche d'une page qui évite les mauvaises surprises chez un client que vous connaissez déjà.",
+    resume:
+      "Les conseils pour préparer un rendez-vous parlent surtout de nouveaux prospects. Dans une PME qui vend sur devis, la plupart des rendez-vous se passent chez des clients existants, et le risque est ailleurs : découvrir sur place une facture impayée, une réclamation en cours ou un devis oublié. Voici la fiche à remplir la veille.",
+    date: "2026-12-24",
+    lecture: "5 min de lecture",
+    auteur: "Loukas Mazingue",
+    enBref: [
+      "Chez un client existant, les informations utiles sont déjà dans votre entreprise : devis, factures, commandes, réclamations, échanges.",
+      "La fiche tient sur une page : la situation du client, ce qui peut fâcher, ce qui peut se vendre, et un objectif.",
+      "Elle se prépare la veille, pas dans la voiture. Quinze minutes suffisent quand les informations sont au même endroit.",
+      "Après le rendez-vous, trois lignes de compte rendu le jour même, rattachées au client.",
+    ],
+    sections: [
+      {
+        titre: "La mauvaise surprise vient de chez vous",
+        blocs: [
+          { type: "p", texte: "Un commercial qui rend visite à un client régulier connaît l'entreprise, l'interlocuteur et les produits. Ce qu'il ne connaît pas toujours, c'est ce qui s'est passé depuis sa dernière visite : une livraison en retard gérée par l'atelier, une facture que la comptabilité relance, un devis envoyé par un collègue, une réclamation reçue par l'assistance." },
+          { type: "p", texte: "Ces informations existent, mais elles sont dispersées entre le logiciel de gestion, la messagerie et la mémoire de chacun. Le client, lui, les a toutes en tête. Quand il les découvre avant vous en rendez-vous, vous perdez la main sur l'échange." },
+          {
+            type: "cas",
+            entreprise: "Une entreprise de maintenance industrielle de 45 salariés",
+            avant: "Le commercial arrive chez un client pour proposer un contrat annuel. Dès les premières minutes, le responsable de site lui parle de deux interventions en retard et d'une facture contestée depuis un mois. Le commercial n'en savait rien.",
+            apres: "Le rendez-vous se passe à s'excuser et à promettre de se renseigner. Le contrat annuel n'est pas abordé. Une fiche préparée la veille lui aurait permis d'arriver avec les dates des interventions et une réponse sur la facture.",
+          },
+        ],
+      },
+      {
+        titre: "La fiche d'une page",
+        blocs: [
+          { type: "p", texte: "La fiche n'est pas un dossier complet. Elle rassemble ce qui peut changer le cours du rendez-vous, en quatre blocs." },
+          {
+            type: "etapes",
+            libelle: "Bloc",
+            items: [
+              { titre: "La situation du client", texte: "Chiffre d'affaires des douze derniers mois comparé à l'année précédente, date et contenu des dernières commandes, interlocuteurs et changements de poste connus. En un coup d'œil, vous savez si le client progresse, se maintient ou ralentit." },
+              { titre: "Ce qui peut fâcher", texte: "Factures en retard ou contestées, réclamations ouvertes, livraisons en retard, devis restés sans réponse de votre part. Pour chaque point, notez où il en est et ce que vous pouvez répondre." },
+              { titre: "Ce qui peut se vendre", texte: "Devis ouverts et leur montant, produits que le client achetait et n'achète plus, besoins évoqués lors des derniers échanges. Une ou deux pistes suffisent." },
+              { titre: "L'objectif du rendez-vous", texte: "Une phrase : ce que vous voulez avoir obtenu en sortant. Un accord sur un devis, une date de décision, un rendez-vous avec un autre décideur. Sans objectif écrit, le rendez-vous se termine souvent sur « on se rappelle »." },
+            ],
+          },
+        ],
+      },
+      {
+        titre: "Où trouver chaque information",
+        blocs: [
+          {
+            type: "liste",
+            items: [
+              "Logiciel de gestion : chiffre d'affaires par période, commandes, factures et leur état de paiement, devis ouverts.",
+              "Messagerie : derniers échanges avec le client, y compris ceux reçus par vos collègues. Une recherche sur le nom de domaine du client les fait tous apparaître.",
+              "Comptabilité : factures relancées, litiges en cours, promesses de paiement.",
+              "Atelier ou service technique : livraisons et interventions en retard, réclamations qualité.",
+              "Le profil professionnel de votre interlocuteur et le site du client : changement de poste, nouvelle implantation, rachat.",
+            ],
+          },
+          { type: "p", texte: "Si la préparation prend plus de quinze minutes, ce n'est pas un problème de méthode : c'est que les informations ne sont pas rassemblées. Notez celles qui vous ont pris le plus de temps à trouver. C'est la première chose à organiser." },
+        ],
+      },
+      {
+        titre: "Après le rendez-vous : trois lignes le jour même",
+        blocs: [
+          { type: "p", texte: "Le compte rendu est la préparation du rendez-vous suivant. Écrit le soir même, il tient en trois lignes rattachées à la fiche du client : ce qui a été dit d'important, ce qui a été promis et par qui, et la prochaine étape avec sa date." },
+          { type: "p", texte: "Les promesses faites en rendez-vous sont les plus faciles à oublier, parce qu'elles ne passent par aucun outil. Un client qui attend un échantillon ou un rappel promis, et qui ne voit rien venir, s'en souviendra au rendez-vous suivant." },
+        ],
+      },
+      {
+        titre: "Ce que vous pouvez faire dès votre prochain rendez-vous",
+        blocs: [
+          {
+            type: "liste",
+            items: [
+              "Copiez les quatre blocs de la fiche dans un modèle de document ou de note.",
+              "Bloquez quinze minutes la veille de chaque rendez-vous client dans votre agenda.",
+              "Demandez à la comptabilité et à l'atelier de vous signaler, sur simple message, tout point ouvert chez le client.",
+              "Fixez un objectif écrit en une phrase avant de partir.",
+              "Rédigez les trois lignes de compte rendu avant de quitter le bureau le soir même.",
+            ],
+          },
+          { type: "p", texte: "C'est ce travail que Jules, notre assistant de brief avant rendez-vous, fait pour chaque commercial. La veille à 17 h, il rassemble les devis, les factures et les échanges du client et envoie un brief d'une page. Le brief reste interne : Jules n'écrit jamais au client et ne touche pas à votre agenda." },
+        ],
+      },
+    ],
+    questions: [
+      { q: "Comment préparer un rendez-vous avec un client existant ?", r: "En rassemblant la veille, sur une page, la situation du client, ce qui peut fâcher (factures, réclamations, retards), ce qui peut se vendre (devis ouverts, besoins évoqués) et un objectif écrit pour le rendez-vous." },
+      { q: "Combien de temps faut-il pour préparer un rendez-vous client ?", r: "Environ quinze minutes la veille, à condition que les informations du client soient accessibles. Au-delà, c'est le signe qu'elles sont trop dispersées." },
+      { q: "Que mettre dans un compte rendu de rendez-vous commercial ?", r: "Trois lignes le jour même : ce qui a été dit d'important, ce qui a été promis et par qui, et la prochaine étape avec sa date." },
+      { q: "Pourquoi vérifier les factures avant un rendez-vous commercial ?", r: "Pour ne pas découvrir en rendez-vous une facture impayée ou contestée. Le client y pensera, et vous devez pouvoir y répondre avant de parler d'une nouvelle affaire." },
+    ],
+  },
+  {
     slug: "repondre-demande-de-devis",
     assistant: { slug: "hugo", prenom: "Hugo", poste: "accueil des demandes" },
     titre: "Demande de devis : répondre dans l'heure, même sans le prix",
