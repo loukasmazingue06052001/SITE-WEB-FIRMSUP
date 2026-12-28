@@ -25,6 +25,101 @@ export type Article = {
 
 export const ARTICLES: Article[] = [
   {
+    slug: "verifier-commande-client",
+    assistant: { slug: "paul", prenom: "Paul", poste: "documents" },
+    titre: "Commande reçue : les six points à comparer au devis avant de lancer la production",
+    titreSeo: "Commande client : les points à vérifier avant de la lancer",
+    descriptionSeo:
+      "Référence, quantité, prix, délai, conditions de paiement, conditions générales du client : les six points à comparer entre la commande et le devis, puis l'accusé de réception qui fixe l'accord.",
+    resume:
+      "La commande du client ne reprend pas toujours le devis à l'identique. Une quantité arrondie, un ancien tarif, un délai raccourci ou des conditions d'achat glissées en bas de page : l'écart se découvre à la livraison ou à la facture. Voici les six points à comparer, et le message qui fixe l'accord avant de lancer quoi que ce soit.",
+    date: "2026-12-28",
+    lecture: "5 min de lecture",
+    auteur: "Loukas Mazingue",
+    enBref: [
+      "Chaque commande se compare au devis, ligne à ligne, avant d'être saisie dans le logiciel de gestion.",
+      "Six points suffisent : références, quantités, prix, délai, conditions de paiement, conditions générales du client.",
+      "Un écart ne se corrige pas en silence. Il se signale au client par écrit, avant le lancement.",
+      "L'accusé de réception de commande reprend ce qui a été convenu. Il sert de référence écrite en cas de désaccord.",
+    ],
+    sections: [
+      {
+        titre: "Pourquoi la commande diffère du devis",
+        blocs: [
+          { type: "p", texte: "Le client ne recopie pas votre devis. Son service achats saisit la commande dans son propre logiciel, avec ses propres références, parfois à partir d'une version précédente du devis. Le bon de commande arrive en pièce jointe, et la personne qui le reçoit chez vous le ressaisit dans votre logiciel de gestion." },
+          { type: "p", texte: "Les écarts naissent à ces deux étapes. Ils passent inaperçus parce que la ressaisie se fait vite, souvent entre deux appels, et que personne ne compare la commande au devis. L'écart se découvre plus tard, quand il coûte le plus : à la livraison, quand le client refuse une quantité, ou à la facturation, quand il conteste un prix." },
+          {
+            type: "cas",
+            entreprise: "Un atelier d'usinage de 30 salariés",
+            avant: "Le devis porte sur 500 pièces à 14,20 €, avec un délai de six semaines. La commande du client indique 500 pièces à 13,80 €, le prix d'un devis précédent, et une livraison en quatre semaines. Elle est saisie telle quelle.",
+            apres: "L'atelier livre en retard selon la commande et facture au prix du devis. Le client conteste les deux. Une vérification à réception aurait permis de corriger le prix et de négocier le délai avant de lancer la production.",
+          },
+        ],
+      },
+      {
+        titre: "Les six points à comparer",
+        blocs: [
+          {
+            type: "etapes",
+            libelle: "Point",
+            items: [
+              { titre: "Les références et les désignations", texte: "Chaque ligne de la commande correspond-elle à une ligne du devis ? Vérifiez l'indice du plan ou la version du cahier des charges : une pièce commandée sur un plan plus récent que celui chiffré n'est pas la même pièce." },
+              { titre: "Les quantités", texte: "Les quantités sont-elles celles du devis ? Un client qui commande moins que la quantité chiffrée ne bénéficie pas forcément du même prix unitaire. Un client qui commande plus attend parfois une remise." },
+              { titre: "Les prix", texte: "Le prix unitaire et le total correspondent-ils au devis en vigueur, et le devis est-il encore dans sa durée de validité ? Un client qui reprend un ancien tarif le fait rarement exprès, mais l'écart reste à votre charge s'il n'est pas relevé." },
+              { titre: "Le délai et le lieu de livraison", texte: "La date demandée est-elle compatible avec le délai annoncé dans le devis et avec la charge actuelle de l'atelier ? L'adresse de livraison est-elle la bonne, notamment pour un client qui a plusieurs sites ?" },
+              { titre: "Les conditions de paiement", texte: "Le délai de paiement et le mode de règlement sont-ils ceux du devis ? Un client qui impose un délai plus long change votre trésorerie, même si le prix est juste." },
+              { titre: "Les conditions générales du client", texte: "Le bon de commande renvoie-t-il à des conditions générales d'achat ? Lisez au moins les clauses de pénalités de retard, de garantie et de propriété des outillages. En cas de doute sur leur portée, demandez conseil avant d'accepter." },
+            ],
+          },
+        ],
+      },
+      {
+        titre: "Quand vous trouvez un écart",
+        blocs: [
+          { type: "p", texte: "Un écart ne se corrige jamais en silence, ni dans un sens ni dans l'autre. Saisir votre prix à la place de celui de la commande, ou accepter un délai que vous savez intenable, prépare un litige." },
+          {
+            type: "liste",
+            items: [
+              "Signalez l'écart par écrit au client, le jour même, en citant la ligne concernée, la valeur de la commande et celle du devis.",
+              "Proposez une solution : maintien du prix du devis, nouveau délai, livraison partielle.",
+              "Mettez la commande en attente dans votre logiciel tant que l'écart n'est pas réglé, pour qu'elle ne parte pas en production par erreur.",
+              "Une fois l'accord trouvé, demandez une commande rectifiée ou confirmez le point dans l'accusé de réception.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: "L'accusé de réception de commande",
+        blocs: [
+          { type: "p", texte: "L'accusé de réception de commande est le document qui confirme au client ce que vous allez livrer, à quel prix et quand. Il reprend chaque ligne de la commande telle qu'elle a été acceptée, la date de livraison confirmée, les conditions de paiement et la référence de vos conditions générales de vente." },
+          { type: "p", texte: "Envoyé sous 48 heures, il donne au client une dernière occasion de signaler un désaccord avant la production, et il sert de référence écrite si un désaccord apparaît à la livraison ou à la facture." },
+        ],
+      },
+      {
+        titre: "Ce que vous pouvez mettre en place dès demain",
+        blocs: [
+          {
+            type: "liste",
+            items: [
+              "Imprimez ou affichez la liste des six points à côté du poste qui saisit les commandes.",
+              "Ouvrez le devis à côté de la commande, à l'écran, avant toute saisie. Cochez chaque point.",
+              "Rédigez un modèle de message de signalement d'écart, avec la ligne, la valeur commandée et la valeur du devis.",
+              "Envoyez un accusé de réception pour chaque commande, y compris pour les clients réguliers.",
+              "Notez chaque écart trouvé pendant un mois. Si le même client revient souvent, parlez-en avec son service achats.",
+            ],
+          },
+          { type: "p", texte: "C'est ce travail que Paul, notre assistant des documents, prépare. Il lit le bon de commande reçu en pièce jointe, en extrait les champs utiles et les présente à côté du devis, en signalant les écarts. Votre équipe vérifie chaque champ d'un coup d'œil avant la saisie. Paul ne modifie jamais un document d'origine et ne crée jamais de facture." },
+        ],
+      },
+    ],
+    questions: [
+      { q: "Que faut-il vérifier à la réception d'une commande client ?", r: "Six points, en comparant la commande au devis : les références et leur version, les quantités, les prix et la validité du devis, le délai et le lieu de livraison, les conditions de paiement, et les conditions générales d'achat du client." },
+      { q: "Que faire si la commande ne correspond pas au devis ?", r: "Signaler l'écart par écrit au client le jour même, proposer une solution et mettre la commande en attente jusqu'à l'accord. Ne jamais corriger l'écart sans le dire." },
+      { q: "À quoi sert un accusé de réception de commande ?", r: "Il confirme au client ce qui sera livré, à quel prix, à quelle date et à quelles conditions. Il sert de référence en cas de désaccord à la livraison ou à la facturation." },
+      { q: "Faut-il lire les conditions générales d'achat du client ?", r: "Oui, au moins les clauses de pénalités de retard, de garantie et de propriété des outillages. En cas de doute sur leur portée, demandez conseil avant d'accepter la commande." },
+    ],
+  },
+  {
     slug: "preparer-rendez-vous-client",
     assistant: { slug: "jules", prenom: "Jules", poste: "brief avant rendez-vous" },
     titre: "Préparer un rendez-vous client : la fiche d'une page à remplir la veille",
