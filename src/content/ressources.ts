@@ -25,6 +25,99 @@ export type Article = {
 
 export const ARTICLES: Article[] = [
   {
+    slug: "organiser-boite-mail-commune",
+    assistant: { slug: "alex", prenom: "Alex", poste: "chef de bureau" },
+    titre: "La boîte e-mail commune de l'entreprise : qui lit quoi, et quand",
+    titreSeo: "Boîte e-mail commune en PME : comment l'organiser",
+    descriptionSeo:
+      "Six familles d'e-mails, un responsable par famille, deux passages par jour et une règle simple pour savoir qui a répondu. L'organisation d'une adresse contact@ sans changer d'outil.",
+    resume:
+      "L'adresse contact@ reçoit tout : demandes de devis, commandes, réclamations, factures de fournisseurs, sollicitations commerciales. Plusieurs personnes la lisent, et personne n'en est vraiment responsable. Voici comment l'organiser avec votre messagerie actuelle, sans acheter d'outil.",
+    date: "2026-12-29",
+    lecture: "5 min de lecture",
+    auteur: "Loukas Mazingue",
+    enBref: [
+      "Une boîte lue par tout le monde n'est sous la responsabilité de personne. Chaque famille d'e-mails a un responsable nommé.",
+      "Six familles suffisent dans une PME qui vend sur devis. Le tri se fait par un dossier ou une étiquette, pas par la mémoire.",
+      "La boîte se traite à heures fixes, deux fois par jour, avec une remplaçante en cas d'absence.",
+      "Un e-mail traité change d'état. Personne ne doit se demander si quelqu'un d'autre a déjà répondu.",
+    ],
+    sections: [
+      {
+        titre: "Le problème n'est pas le volume, c'est la responsabilité",
+        blocs: [
+          { type: "p", texte: "L'e-mail occupe une part importante du temps de travail. Une étude du McKinsey Global Institute publiée en 2012 estimait que les salariés américains dont le métier repose sur les échanges consacraient environ 28 % de leur semaine de travail à gérer leurs e-mails. Le chiffre est ancien et américain, mais il donne un ordre de grandeur." },
+          { type: "p", texte: "Dans une PME, la boîte commune ajoute un problème particulier. Trois ou quatre personnes y ont accès. Chacune l'ouvre quand elle a un moment, lit ce qui la concerne et laisse le reste. Un e-mail lu par tout le monde paraît traité. Une réclamation reste sans réponse parce que chacun pense qu'un collègue s'en est chargé." },
+          {
+            type: "cas",
+            entreprise: "Une entreprise de chaudronnerie de 28 salariés",
+            avant: "L'adresse contact@ est lue par l'assistante, le dirigeant et deux commerciaux. Un client y signale un défaut sur une livraison. Le message est ouvert trois fois, puis oublié. Le client relance au bout de dix jours, directement auprès du dirigeant, sur un ton nettement plus froid.",
+            apres: "Avec une famille « réclamations » confiée à une personne nommée, le message aurait été transmis le jour même au responsable qualité, et le client aurait reçu une réponse dans la journée.",
+          },
+        ],
+      },
+      {
+        titre: "Six familles d'e-mails et leurs responsables",
+        blocs: [
+          { type: "p", texte: "La plupart des e-mails reçus par une PME qui vend sur devis entrent dans six familles. Créez un dossier ou une étiquette pour chacune dans votre messagerie, et nommez un responsable." },
+          {
+            type: "etapes",
+            libelle: "Famille",
+            items: [
+              { titre: "Demandes de devis et nouveaux prospects", texte: "Responsable : le commercial de permanence ou le responsable commercial. Ce sont les e-mails les plus urgents : une demande qui attend perd de sa valeur d'heure en heure." },
+              { titre: "Commandes et confirmations", texte: "Responsable : l'administration des ventes. Chaque commande est comparée au devis puis saisie dans le logiciel de gestion." },
+              { titre: "Réclamations et questions de clients", texte: "Responsable : la personne chargée de l'assistance ou de la qualité. Une réclamation reçoit au moins un accusé de réception le jour même." },
+              { titre: "Factures et relances de fournisseurs", texte: "Responsable : la comptabilité. Elles sont transférées ou classées directement, sans attendre." },
+              { titre: "Administration et partenaires", texte: "Banque, assurances, organismes sociaux, expert-comptable. Responsable : le dirigeant ou la personne qui gère l'administratif." },
+              { titre: "Sollicitations non demandées", texte: "Offres commerciales, lettres d'information, prospection reçue. Personne n'en est responsable : elles sont archivées sans réponse, ou désinscrites une fois pour toutes." },
+            ],
+          },
+        ],
+      },
+      {
+        titre: "Les règles qui évitent les oublis",
+        blocs: [
+          {
+            type: "liste",
+            items: [
+              "Une personne trie la boîte à heures fixes, par exemple à 9 h et à 14 h. Une remplaçante est nommée pour les absences et les congés.",
+              "Trier, c'est classer chaque e-mail dans sa famille et prévenir son responsable. Celui qui trie ne répond pas à la place du responsable.",
+              "Un e-mail traité est classé ou marqué comme fait. Un e-mail qui reste dans la boîte de réception n'est pas traité.",
+              "Le responsable qui répond met la boîte commune en copie ou répond depuis elle. Ses collègues voient que la réponse est partie.",
+              "Un e-mail qui ne rentre dans aucune famille remonte au dirigeant. S'il en arrive souvent du même type, c'est qu'il manque une famille.",
+              "Les messageries courantes permettent des règles de classement automatique. Utilisez-les pour les factures de fournisseurs et les lettres d'information, dont l'expéditeur est toujours le même.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: "Ce que vous pouvez faire cette semaine",
+        blocs: [
+          {
+            type: "liste",
+            items: [
+              "Comptez les e-mails reçus sur la boîte commune pendant une journée et rangez-les dans les six familles. Vous saurez où va le volume.",
+              "Créez les six dossiers ou étiquettes dans votre messagerie.",
+              "Écrivez sur une page qui est responsable de chaque famille, qui trie et à quelle heure, et qui remplace en cas d'absence. Envoyez-la à l'équipe.",
+              "Videz la boîte de réception actuelle une première fois, en classant tout ce qui y traîne. Repérez les e-mails restés sans réponse.",
+              "Au bout de deux semaines, faites le point : quels e-mails ont encore attendu, et pourquoi.",
+            ],
+          },
+          { type: "p", texte: "C'est ce travail qu'Alex, notre chef de bureau, fait en continu. Il trie chaque e-mail entrant, le confie à l'assistant ou à la personne concernée et prépare chaque matin la liste des priorités de chacun. Alex n'écrit jamais à un client ni à un prospect : il organise, votre équipe répond." },
+        ],
+      },
+    ],
+    questions: [
+      { q: "Comment organiser une boîte e-mail partagée en entreprise ?", r: "En classant les e-mails en quelques familles (demandes de devis, commandes, réclamations, factures de fournisseurs, administration, sollicitations), avec un responsable par famille, un tri à heures fixes et une règle claire pour marquer un e-mail comme traité." },
+      { q: "Qui doit lire l'adresse contact@ d'une PME ?", r: "Une personne désignée qui la trie à heures fixes, avec une remplaçante. Les autres membres de l'équipe reçoivent les e-mails qui les concernent, sans avoir à parcourir toute la boîte." },
+      { q: "Comment savoir si un collègue a déjà répondu à un e-mail de la boîte commune ?", r: "En répondant depuis la boîte commune ou en la mettant en copie, et en classant chaque e-mail traité. Un e-mail encore dans la boîte de réception est considéré comme non traité." },
+      { q: "Faut-il un logiciel pour gérer une boîte e-mail commune ?", r: "Pas pour commencer. Des dossiers ou des étiquettes, des règles de classement automatique et une répartition écrite des responsabilités suffisent dans la plupart des PME." },
+    ],
+    sources: [
+      { nom: "McKinsey Global Institute, « The social economy: Unlocking value and productivity through social technologies », 2012 (données américaines)", url: "https://www.mckinsey.com/industries/high-tech/our-insights/the-social-economy" },
+    ],
+  },
+  {
     slug: "verifier-commande-client",
     assistant: { slug: "paul", prenom: "Paul", poste: "documents" },
     titre: "Commande reçue : les six points à comparer au devis avant de lancer la production",
