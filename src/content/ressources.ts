@@ -25,6 +25,104 @@ export type Article = {
 
 export const ARTICLES: Article[] = [
   {
+    slug: "mesurer-satisfaction-client",
+    assistant: { slug: "sarah", prenom: "Sarah", poste: "accueil et fidélisation" },
+    titre: "Mesurer la satisfaction client après une livraison : deux questions, et un appel",
+    titreSeo: "Mesurer la satisfaction client en PME : deux questions suffisent",
+    descriptionSeo:
+      "Une note de 0 à 10, une question ouverte, envoyées une semaine après la livraison. Puis un appel le jour même pour chaque note basse. La méthode simple pour repérer les clients à risque avant qu'ils partent.",
+    resume:
+      "Les questionnaires de satisfaction longs restent sans réponse, et les réponses obtenues dorment dans un tableur. Une PME qui vend sur devis a besoin d'autre chose : savoir vite quel client est déçu, et pourquoi, pour le rappeler avant qu'il ne consulte un concurrent. Voici une méthode en deux questions.",
+    date: "2026-12-30",
+    lecture: "5 min de lecture",
+    auteur: "Loukas Mazingue",
+    enBref: [
+      "Deux questions suffisent : une note de 0 à 10, et « qu'est-ce qui justifie cette note ? ».",
+      "Le message part une semaine après la livraison ou la fin du chantier, envoyé au nom de la personne qui suit le client.",
+      "La valeur de la mesure est dans ce qui suit : chaque note de 6 ou moins entraîne un appel le jour même.",
+      "La note sert à repérer les clients à risque. Elle ne remplace ni le chiffre d'affaires ni les réclamations comme indicateurs.",
+    ],
+    sections: [
+      {
+        titre: "Pourquoi les questionnaires de satisfaction ne servent à rien",
+        blocs: [
+          { type: "p", texte: "Le questionnaire classique compte quinze questions, arrive une fois par an et mesure une moyenne. Les clients qui répondent sont souvent les plus satisfaits ou les plus en colère. Les résultats sont présentés en réunion des semaines plus tard, quand plus personne ne peut agir sur la livraison concernée." },
+          { type: "p", texte: "Dans une PME qui vend sur devis, chaque client compte. Ce qui est utile n'est pas une moyenne, c'est la liste des clients déçus cette semaine, avec la raison. Un client mécontent d'un délai qui reçoit un appel dans la journée garde une bonne image de l'entreprise. Le même client qui n'a aucune nouvelle consulte ailleurs pour la commande suivante." },
+          {
+            type: "cas",
+            entreprise: "Un fabricant de menuiseries industrielles de 40 salariés",
+            avant: "Un questionnaire de douze questions est envoyé chaque année en janvier à tous les clients. Une quinzaine répondent. Un client qui a reçu en octobre une livraison incomplète donne 3 sur 10. Personne ne le rappelle : le résultat est lu en mars, en moyenne.",
+            apres: "Avec une question envoyée une semaine après la livraison d'octobre, la note de 3 serait arrivée le jour même, avec le motif. Un appel du chargé d'affaires aurait réglé la pièce manquante et évité que le client consulte un concurrent pour sa commande de printemps.",
+          },
+        ],
+      },
+      {
+        titre: "Les deux questions, et le bon moment",
+        blocs: [
+          {
+            type: "etapes",
+            libelle: "Étape",
+            items: [
+              { titre: "Une semaine après la livraison : envoyer le message", texte: "Assez tôt pour que la livraison soit présente à l'esprit, assez tard pour que le client ait utilisé ou posé ce qu'il a reçu. Le message part au nom de la personne qui suit le client, pas d'une adresse générique." },
+              { titre: "Première question : la note", texte: "« Sur une échelle de 0 à 10, dans quelle mesure recommanderiez-vous notre entreprise à un confrère ? » C'est la question du Net Promoter Score. Vous pouvez aussi demander « êtes-vous satisfait de cette commande ? » sur la même échelle. L'essentiel est de garder la même question dans le temps." },
+              { titre: "Deuxième question : la raison", texte: "« Qu'est-ce qui justifie cette note ? » C'est la réponse la plus utile. Elle vous dit sur quoi agir : délai, qualité, prix, contact, facturation." },
+            ],
+          },
+          { type: "p", texte: "Pas de troisième question. Chaque question ajoutée fait baisser le nombre de réponses, et vous n'aurez pas le temps de traiter les réponses à quinze questions chaque semaine." },
+        ],
+      },
+      {
+        titre: "Ce qu'il faut faire de chaque réponse",
+        blocs: [
+          { type: "p", texte: "La mesure ne vaut que par ce qui la suit. Fixez à l'avance ce que déclenche chaque niveau de note, et qui s'en charge." },
+          {
+            type: "liste",
+            items: [
+              "De 0 à 6 : un appel le jour même par le responsable du client. L'objectif est de comprendre et de proposer une solution, pas de se justifier. Notez le motif et ce qui a été convenu.",
+              "7 ou 8 : un message de remerciement. Si la raison donnée signale un point à améliorer, transmettez-la au service concerné.",
+              "9 ou 10 : un message de remerciement personnel. C'est le bon moment pour demander si le client accepterait de recommander l'entreprise à un confrère.",
+              "Une fois par mois, regroupez les motifs des notes basses. Le même motif qui revient (délai, emballage, facture erronée) désigne le problème à régler en priorité.",
+              "Pas de réponse : ne relancez pas plus d'une fois. Le silence n'est pas un signal fiable dans un sens ou dans l'autre.",
+            ],
+          },
+        ],
+      },
+      {
+        titre: "Ce que la note dit, et ce qu'elle ne dit pas",
+        blocs: [
+          { type: "p", texte: "Le Net Promoter Score a été présenté en 2003 dans la Harvard Business Review par Frederick Reichheld, de Bain, comme lié à la croissance des entreprises. Une étude publiée en 2007 dans le Journal of Marketing a contesté ce point : sur les données examinées, il ne prédisait pas mieux la croissance que d'autres mesures de satisfaction." },
+          { type: "p", texte: "La conclusion pratique pour une PME est simple. La note n'est pas un indicateur de performance à suivre à la décimale près. C'est un outil de détection : elle signale rapidement quel client est déçu et pourquoi. Le chiffre d'affaires par client, les réclamations et les clients qui cessent de commander restent les indicateurs qui comptent." },
+        ],
+      },
+      {
+        titre: "Ce que vous pouvez mettre en place dès la semaine prochaine",
+        blocs: [
+          {
+            type: "liste",
+            items: [
+              "Rédigez le message avec les deux questions, et un lien vers un formulaire gratuit ou une simple réponse par e-mail.",
+              "Chaque lundi, sortez la liste des livraisons de la semaine précédente et envoyez le message aux clients concernés.",
+              "Nommez qui appelle en cas de note de 6 ou moins, et dans quel délai.",
+              "Tenez un tableau simple : client, date, note, motif, action menée.",
+              "Faites le point des motifs chaque mois avec la production et l'administration des ventes.",
+            ],
+          },
+          { type: "p", texte: "C'est ce travail que Sarah, notre assistante d'accueil et de fidélisation, fait après chaque livraison. Elle envoie la mesure de satisfaction, lit les réponses et signale chaque client à risque avec son motif, pour un rappel le jour même. Elle ne sollicite jamais un client mécontent pour autre chose que régler son problème, et chaque message d'accueil est validé par votre équipe." },
+        ],
+      },
+    ],
+    questions: [
+      { q: "Comment mesurer la satisfaction client dans une PME ?", r: "Avec deux questions envoyées une semaine après chaque livraison : une note de 0 à 10 et la raison de cette note. Chaque note basse entraîne un appel le jour même." },
+      { q: "Quand envoyer un questionnaire de satisfaction à un client professionnel ?", r: "Environ une semaine après la livraison ou la fin de la prestation, quand le client a pu utiliser ce qu'il a reçu, plutôt qu'une fois par an." },
+      { q: "Que faire d'une mauvaise note de satisfaction ?", r: "Appeler le client le jour même, comprendre le motif et proposer une solution. Noter le motif, puis regrouper chaque mois les motifs qui reviennent." },
+      { q: "Le Net Promoter Score est-il fiable ?", r: "Son lien avec la croissance est discuté par la recherche. Il reste utile comme outil de détection des clients déçus, à condition de lire la raison donnée et d'agir sur chaque note basse." },
+    ],
+    sources: [
+      { nom: "Reichheld, « The One Number You Need to Grow », Harvard Business Review, 2003", url: "https://hbr.org/2003/12/the-one-number-you-need-to-grow" },
+      { nom: "Keiningham, Cooil, Andreassen et Aksoy, « A Longitudinal Examination of Net Promoter and Firm Revenue Growth », Journal of Marketing, 2007", url: "https://www.ipsos.com/en-us/net-promoter-debate" },
+    ],
+  },
+  {
     slug: "organiser-boite-mail-commune",
     assistant: { slug: "alex", prenom: "Alex", poste: "chef de bureau" },
     titre: "La boîte e-mail commune de l'entreprise : qui lit quoi, et quand",
