@@ -25,6 +25,110 @@ export type Article = {
 
 export const ARTICLES: Article[] = [
   {
+    slug: "adv-plus-de-commandes-sans-recruter",
+    assistant: { slug: "paul", prenom: "Paul", poste: "documents" },
+    titre: "Absorber plus de commandes sans recruter à l'administration des ventes",
+    titreSeo: "Administration des ventes débordée : absorber plus de commandes sans recruter",
+    descriptionSeo:
+      "Avant de recruter un second poste à l'administration des ventes, mesurez une semaine de travail, supprimez ce qui ne sert pas, simplifiez le reste et prévenez les appels au lieu de les subir. La méthode en cinq étapes.",
+    resume:
+      "Les commandes augmentent, l'administration des ventes ne suit plus, et le premier réflexe est de recruter. Mais une bonne partie du temps de ce poste part dans des tâches qui peuvent disparaître ou être simplifiées. Voici comment le vérifier en une semaine, et dégager de la capacité avant d'embaucher.",
+    date: "2026-12-31",
+    lecture: "6 min de lecture",
+    auteur: "Loukas Mazingue",
+    enBref: [
+      "Mesurez d'abord une semaine de travail réel du poste, tâche par tâche. Les surprises sont fréquentes.",
+      "Appliquez l'ordre suivant : questionner, supprimer, simplifier, accélérer, puis seulement automatiser.",
+      "Les appels « où en est ma commande ? » se réduisent en prévenant le client avant qu'il appelle.",
+      "Recruter reste la bonne réponse quand le temps restant, une fois le travail inutile retiré, dépasse vraiment la capacité du poste.",
+    ],
+    sections: [
+      {
+        titre: "Pourquoi le réflexe du recrutement coûte cher",
+        blocs: [
+          { type: "p", texte: "Quand l'administration des ventes est débordée, les signes sont connus : commandes saisies avec retard, accusés de réception qui tardent, clients qui appellent pour connaître leur date de livraison, heures supplémentaires en fin de mois. Le dirigeant pense à un second poste." },
+          { type: "p", texte: "Recruter prend du temps et n'est pas garanti. Selon l'enquête Besoins en main-d'œuvre 2026 de France Travail, les employeurs jugeaient difficiles 43,8 % de leurs projets de recrutement. Une fois la personne trouvée, il faut encore la former à vos produits, à vos clients et à votre logiciel de gestion." },
+          { type: "p", texte: "Surtout, un recrutement ajoute de la capacité sans changer la façon de travailler. Si une partie du temps du poste part dans des ressaisies et des réponses à des questions évitables, le second poste en héritera aussi." },
+        ],
+      },
+      {
+        titre: "La méthode en cinq étapes",
+        blocs: [
+          {
+            type: "etapes",
+            libelle: "Étape",
+            items: [
+              { titre: "Mesurer une semaine réelle", texte: "Pendant cinq jours, la personne note ce qu'elle fait par tranches de quinze minutes : saisie de commande, accusé de réception, appel client, relance fournisseur, correction de facture, recherche d'information. Une semaine ordinaire suffit, pas une semaine de fin d'exercice." },
+              { titre: "Questionner chaque tâche", texte: "Pour chaque ligne, posez la question : pourquoi cette tâche existe-t-elle, et qui utilise ce qu'elle produit ? Un tableau de suivi tenu à la main que personne ne lit, une validation demandée par habitude, un double contrôle sur des commandes de faible montant." },
+              { titre: "Supprimer ce qui ne sert pas", texte: "Ce qui n'a pas d'utilisateur s'arrête. C'est l'étape la plus rentable, et la plus souvent oubliée : il ne sert à rien d'accélérer une tâche qui ne devrait pas exister." },
+              { titre: "Simplifier et accélérer le reste", texte: "Modèles d'accusé de réception et de réponse, une seule saisie au lieu de deux, relances fournisseurs regroupées une fois par jour plutôt qu'au fil de l'eau, informations rangées à un seul endroit." },
+              { titre: "Automatiser en dernier", texte: "Une fois le travail allégé, ce qui reste de répétitif peut être confié à un outil. Automatiser une tâche mal conçue ne fait que produire des erreurs plus vite." },
+            ],
+          },
+        ],
+      },
+      {
+        titre: "Les trois gisements de temps les plus courants",
+        blocs: [
+          { type: "p", texte: "Dans les PME qui vendent sur devis, trois familles de tâches reviennent souvent en tête du relevé." },
+          {
+            type: "liste",
+            items: [
+              "La ressaisie. Une commande reçue en pièce jointe est recopiée à la main dans le logiciel de gestion, parfois dans un tableau en plus. Chaque ressaisie prend du temps et crée un risque d'erreur.",
+              "Les questions des clients sur les délais. Chaque appel « où en est ma commande ? » interrompt le travail et demande une recherche. Prévenir le client dès qu'un retard est connu, avec une nouvelle date, supprime une partie de ces appels.",
+              "La recherche d'informations. Date promise par le commercial, version du plan, conditions particulières du client : quand ces informations sont dispersées entre plusieurs boîtes e-mail, chaque réponse commence par une enquête.",
+            ],
+          },
+          {
+            type: "cas",
+            entreprise: "Un fabricant de pièces plastiques de 35 salariés",
+            avant: "L'assistante de l'administration des ventes fait des heures supplémentaires chaque fin de mois. Le dirigeant prépare une offre d'emploi. Le relevé d'une semaine montre qu'environ un tiers de son temps part en ressaisies et en réponses à des appels sur les délais.",
+            apres: "Un modèle de message pour prévenir les clients des retards et la fin d'un tableau de suivi tenu en double suffisent à passer la période chargée sans heures supplémentaires. Le recrutement est reporté et réexaminé six mois plus tard, chiffres en main.",
+          },
+        ],
+      },
+      {
+        titre: "Du temps gagné au chiffre d'affaires",
+        blocs: [
+          { type: "p", texte: "Le temps libéré à l'administration des ventes a une valeur directe. C'est de la capacité pour traiter plus de commandes avec la même équipe, des accusés de réception envoyés le jour même, des clients prévenus avant de s'impatienter. Pour une PME de 20 à 50 salariés, notre modèle de calcul retient environ 11 h 48 rendues par semaine sur ce poste dans le scénario moyen, avec une fourchette de 4 h 36 à 18 h 30 selon l'organisation de départ. Le détail de la méthode figure sur notre page consacrée à l'administration des ventes." },
+          { type: "p", texte: "Le chiffre qui compte reste le vôtre : le relevé d'une semaine vous dit combien d'heures partent dans des tâches à supprimer ou à simplifier, et donc combien de commandes supplémentaires votre équipe actuelle peut absorber." },
+        ],
+      },
+      {
+        titre: "Quand recruter quand même",
+        blocs: [
+          { type: "p", texte: "La méthode ne remplace pas un recrutement nécessaire. Si, une fois les tâches inutiles retirées et le reste simplifié, la charge dépasse encore durablement la capacité du poste, il faut renforcer l'équipe. La différence est que vous recrutez pour un poste allégé, mieux décrit, et que la nouvelle personne apprend une organisation déjà propre." },
+        ],
+      },
+      {
+        titre: "Ce que vous pouvez lancer dès lundi",
+        blocs: [
+          {
+            type: "liste",
+            items: [
+              "Préparez une grille de relevé par tranches de quinze minutes, avec les cinq ou six familles de tâches du poste.",
+              "Expliquez à la personne concernée que le but est d'alléger son travail, pas de la contrôler.",
+              "À la fin de la semaine, classez chaque tâche : à supprimer, à simplifier, à garder telle quelle.",
+              "Rédigez un modèle de message pour prévenir un client d'un retard, avec la nouvelle date.",
+              "Refaites le relevé un mois plus tard pour mesurer le temps réellement gagné.",
+            ],
+          },
+          { type: "p", texte: "C'est une partie de ce travail que Paul, notre assistant des documents, prend en charge à l'administration des ventes. Il lit les commandes, bons de livraison et certificats reçus, en extrait les champs utiles et les présente pour vérification, sans ressaisie. Il ne modifie jamais un document d'origine et ne crée jamais de facture." },
+        ],
+      },
+    ],
+    questions: [
+      { q: "Comment soulager une administration des ventes débordée sans recruter ?", r: "En mesurant une semaine de travail réel, en supprimant les tâches sans utilité, en simplifiant le reste (modèles, saisie unique, relances regroupées) et en prévenant les clients des retards avant qu'ils appellent. L'automatisation vient en dernier." },
+      { q: "Comment savoir s'il faut recruter à l'administration des ventes ?", r: "Quand la charge dépasse encore durablement la capacité du poste une fois les tâches inutiles retirées et les autres simplifiées. Le relevé d'une semaine donne la réponse chiffrée." },
+      { q: "Quelles tâches font perdre le plus de temps à l'administration des ventes ?", r: "Le plus souvent : la ressaisie des commandes reçues, les appels des clients sur les délais et la recherche d'informations dispersées entre plusieurs boîtes e-mail." },
+      { q: "Faut-il automatiser l'administration des ventes ?", r: "Oui, mais en dernier : après avoir supprimé et simplifié. Automatiser une tâche mal conçue reproduit ses défauts plus vite." },
+    ],
+    sources: [
+      { nom: "France Travail, enquête Besoins en main-d'œuvre 2026", url: "https://www.francetravail.fr/candidat/decouvrir-le-marche-du-travail/besoins-en-main-doeuvre.html" },
+      { nom: "Firms'up, heures rendues à l'administration des ventes : méthode de calcul", url: "https://www.firmsup.fr/postes/adv" },
+    ],
+  },
+  {
     slug: "mesurer-satisfaction-client",
     assistant: { slug: "sarah", prenom: "Sarah", poste: "accueil et fidélisation" },
     titre: "Mesurer la satisfaction client après une livraison : deux questions, et un appel",
